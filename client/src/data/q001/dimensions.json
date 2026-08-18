@@ -1,0 +1,56 @@
+{
+  "schema_version": "1.0",
+  "unit": "mm",
+  "coordinate_system": {
+    "handedness": "right",
+    "origin": "cylinder_center",
+    "x_axis": "cylinder_axis_right",
+    "y_axis": "vertical_up",
+    "z_axis": "depth_toward_front",
+    "front_view_direction": "-Z",
+    "top_view_direction": "-Y",
+    "left_view_direction": "+X"
+  },
+  "cylinder": {
+    "length_x": 120,
+    "outer_diameter": 100,
+    "outer_radius": 50,
+    "inner_diameter": 60,
+    "inner_radius": 30,
+    "center": [0, 0, 0],
+    "x_min": -60,
+    "x_max": 60
+  },
+  "square_boss": {
+    "outer_size_x": 80,
+    "outer_size_z": 80,
+    "x_min": -40,
+    "x_max": 40,
+    "z_min": -40,
+    "z_max": 40,
+    "bottom_y": 30,
+    "top_y": 65,
+    "height": 35,
+    "cylinder_join_rule": "bottom_y^2 + (outer_size_z/2)^2 = cylinder.outer_radius^2"
+  },
+  "square_recess": {
+    "size_x": 50,
+    "size_z": 50,
+    "x_min": -25,
+    "x_max": 25,
+    "z_min": -25,
+    "z_max": 25,
+    "bottom_y": 35,
+    "top_y": 65,
+    "depth": 30,
+    "minimum_wall_to_cylinder_bore": 5
+  },
+  "drawing": {
+    "grid_mm": 5,
+    "view_margin_mm": 10,
+    "render_unit": "px",
+    "line_width_visible_px": 2.2,
+    "line_width_hidden_px": 1.4,
+    "line_width_center_px": 1.0
+  }
+}

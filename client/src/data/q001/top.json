@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "question_id": "Q001",
+  "view": "top",
+  "role": "given",
+  "coordinate_axes": { "u": "X", "v": "Z" },
+  "view_direction": "-Y",
+  "bounds_mm": { "min_x": -70, "min_y": -60, "max_x": 70, "max_y": 60 },
+  "entities": [
+    { "id": "T-V01", "type": "line", "line_type": "visible", "start": [-60, -50], "end": [60, -50], "feature_id": "feature-cylinder-outer", "label": "圆筒后轮廓", "score_weight": 0 },
+    { "id": "T-V02", "type": "line", "line_type": "visible", "start": [-60, 50], "end": [60, 50], "feature_id": "feature-cylinder-outer", "label": "圆筒前轮廓", "score_weight": 0 },
+    { "id": "T-V03", "type": "line", "line_type": "visible", "start": [-60, -50], "end": [-60, 50], "feature_id": "feature-cylinder-outer", "label": "圆筒左端", "score_weight": 0 },
+    { "id": "T-V04", "type": "line", "line_type": "visible", "start": [60, -50], "end": [60, 50], "feature_id": "feature-cylinder-outer", "label": "圆筒右端", "score_weight": 0 },
+    { "id": "T-V05", "type": "line", "line_type": "visible", "start": [-40, -40], "end": [40, -40], "feature_id": "feature-square-boss", "label": "方形凸台后轮廓", "score_weight": 0 },
+    { "id": "T-V06", "type": "line", "line_type": "visible", "start": [-40, 40], "end": [40, 40], "feature_id": "feature-square-boss", "label": "方形凸台前轮廓", "score_weight": 0 },
+    { "id": "T-V07", "type": "line", "line_type": "visible", "start": [-40, -40], "end": [-40, 40], "feature_id": "feature-square-boss", "label": "方形凸台左轮廓", "score_weight": 0 },
+    { "id": "T-V08", "type": "line", "line_type": "visible", "start": [40, -40], "end": [40, 40], "feature_id": "feature-square-boss", "label": "方形凸台右轮廓", "score_weight": 0 },
+    { "id": "T-V09", "type": "line", "line_type": "visible", "start": [-25, -25], "end": [25, -25], "feature_id": "feature-square-recess", "label": "方孔后边", "score_weight": 0 },
+    { "id": "T-V10", "type": "line", "line_type": "visible", "start": [-25, 25], "end": [25, 25], "feature_id": "feature-square-recess", "label": "方孔前边", "score_weight": 0 },
+    { "id": "T-V11", "type": "line", "line_type": "visible", "start": [-25, -25], "end": [-25, 25], "feature_id": "feature-square-recess", "label": "方孔左边", "score_weight": 0 },
+    { "id": "T-V12", "type": "line", "line_type": "visible", "start": [25, -25], "end": [25, 25], "feature_id": "feature-square-recess", "label": "方孔右边", "score_weight": 0 },
+    { "id": "T-H01", "type": "line", "line_type": "hidden", "start": [-60, -30], "end": [60, -30], "feature_id": "feature-cylinder-bore", "label": "圆筒内孔后边界", "score_weight": 0 },
+    { "id": "T-H02", "type": "line", "line_type": "hidden", "start": [-60, 30], "end": [60, 30], "feature_id": "feature-cylinder-bore", "label": "圆筒内孔前边界", "score_weight": 0 },
+    { "id": "T-C01", "type": "line", "line_type": "center", "start": [-70, 0], "end": [70, 0], "feature_id": "feature-axis", "label": "圆筒轴线", "score_weight": 0 },
+    { "id": "T-C02", "type": "line", "line_type": "center", "start": [0, -55], "end": [0, 55], "feature_id": "feature-axis", "label": "方孔中心线", "score_weight": 0 }
+  ]
+}

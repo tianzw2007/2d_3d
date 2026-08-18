@@ -1,0 +1,54 @@
+{
+  "schema_version": "1.0",
+  "question_id": "Q001",
+  "title": "空心圆筒方孔凸台——作主视图",
+  "category": "cylindrical_body_with_square_boss",
+  "difficulty": 2,
+  "projection_method": "first_angle",
+  "unit": "mm",
+  "given_views": ["top", "left"],
+  "target_view": "front",
+  "instruction": "根据俯视图和左视图，在电子画板中补画主视图。",
+  "knowledge_points": [
+    "projection_correspondence",
+    "three_view_alignment",
+    "cylindrical_bore_projection",
+    "hidden_line",
+    "centerline",
+    "square_recess_projection"
+  ],
+  "assets": {
+    "dimensions": "dimensions.json",
+    "front_answer": "views/front.json",
+    "front_svg": "views/front.svg",
+    "top_view": "views/top.json",
+    "top_svg": "views/top.svg",
+    "left_view": "views/left.json",
+    "left_svg": "views/left.svg",
+    "model_spec": "model/model-spec.json",
+    "feature_map": "mapping/feature-map.json",
+    "hints": "guidance/hints.json",
+    "correct_sample": "samples/correct-front.json",
+    "wrong_sample": "samples/wrong-front.json",
+    "reference_image": "reference/source.png",
+    "preview": "preview.png"
+  },
+  "grading": {
+    "max_score": 100,
+    "snap_grid_mm": 5,
+    "endpoint_tolerance_mm": 1,
+    "position_error_threshold_mm": 6,
+    "normalize_reversed_lines": true,
+    "ignore_construction_lines": true,
+    "weight_mode": "normalize_entity_weights"
+  },
+  "display": {
+    "default_3d_camera": [170, 135, 170],
+    "default_3d_target": [0, 15, 0],
+    "answer_overlay_color": "#7c3aed",
+    "correct_color": "#16a34a",
+    "wrong_color": "#dc2626",
+    "missing_color": "#2563eb",
+    "extra_color": "#f97316"
+  }
+}

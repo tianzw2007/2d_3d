@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "question_id": "Q001",
+  "view": "left",
+  "role": "given",
+  "coordinate_axes": { "u": "Z", "v": "Y" },
+  "view_direction": "+X",
+  "bounds_mm": { "min_x": -60, "min_y": -60, "max_x": 60, "max_y": 75 },
+  "entities": [
+    { "id": "L-V01", "type": "circle", "line_type": "visible", "center": [0, 0], "radius": 50, "feature_id": "feature-cylinder-outer", "label": "圆筒外圆", "score_weight": 0 },
+    { "id": "L-V02", "type": "circle", "line_type": "visible", "center": [0, 0], "radius": 30, "feature_id": "feature-cylinder-bore", "label": "圆筒内孔", "score_weight": 0 },
+    { "id": "L-V03", "type": "line", "line_type": "visible", "start": [-40, 65], "end": [40, 65], "feature_id": "feature-square-boss", "label": "方形凸台顶边", "score_weight": 0 },
+    { "id": "L-V04", "type": "line", "line_type": "visible", "start": [-40, 30], "end": [-40, 65], "feature_id": "feature-square-boss", "label": "方形凸台左侧轮廓", "score_weight": 0 },
+    { "id": "L-V05", "type": "line", "line_type": "visible", "start": [40, 30], "end": [40, 65], "feature_id": "feature-square-boss", "label": "方形凸台右侧轮廓", "score_weight": 0 },
+    { "id": "L-H01", "type": "line", "line_type": "hidden", "start": [-25, 35], "end": [-25, 65], "feature_id": "feature-square-recess", "label": "方孔左内壁投影", "score_weight": 0 },
+    { "id": "L-H02", "type": "line", "line_type": "hidden", "start": [25, 35], "end": [25, 65], "feature_id": "feature-square-recess", "label": "方孔右内壁投影", "score_weight": 0 },
+    { "id": "L-H03", "type": "line", "line_type": "hidden", "start": [-25, 35], "end": [25, 35], "feature_id": "feature-square-recess", "label": "方孔底面投影", "score_weight": 0 },
+    { "id": "L-C01", "type": "line", "line_type": "center", "start": [-60, 0], "end": [60, 0], "feature_id": "feature-axis", "label": "圆筒水平中心线", "score_weight": 0 },
+    { "id": "L-C02", "type": "line", "line_type": "center", "start": [0, -60], "end": [0, 75], "feature_id": "feature-axis", "label": "竖直中心线", "score_weight": 0 }
+  ]
+}

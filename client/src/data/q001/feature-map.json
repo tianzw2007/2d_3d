@@ -1,0 +1,61 @@
+{
+  "schema_version": "1.0",
+  "question_id": "Q001",
+  "features": [
+    {
+      "feature_id": "feature-cylinder-outer",
+      "label": "圆筒外轮廓",
+      "model_node_ids": ["cylinder_shell"],
+      "view_entities": {
+        "front": ["F-V01", "F-V02", "F-V03", "F-V04", "F-V05"],
+        "top": ["T-V01", "T-V02", "T-V03", "T-V04"],
+        "left": ["L-V01"]
+      },
+      "teaching_note": "圆筒轴线沿 X。主视图和俯视图中投影为矩形轮廓，左视图中投影为圆。"
+    },
+    {
+      "feature_id": "feature-cylinder-bore",
+      "label": "圆筒内孔",
+      "model_node_ids": ["cylinder_bore"],
+      "view_entities": {
+        "front": ["F-H01", "F-H02", "F-H03"],
+        "top": ["T-H01", "T-H02"],
+        "left": ["L-V02"]
+      },
+      "teaching_note": "左视图能直接看到圆孔，所以画实线圆；主视图和俯视图看不到孔壁，使用虚线。"
+    },
+    {
+      "feature_id": "feature-square-boss",
+      "label": "方形凸台",
+      "model_node_ids": ["square_boss_outer", "boss_cylinder_joint"],
+      "view_entities": {
+        "front": ["F-V06", "F-V07", "F-V08", "F-V09"],
+        "top": ["T-V05", "T-V06", "T-V07", "T-V08"],
+        "left": ["L-V03", "L-V04", "L-V05"]
+      },
+      "teaching_note": "凸台在圆筒长度方向居中。主视图宽度由俯视图投影，高度由左视图投影。"
+    },
+    {
+      "feature_id": "feature-square-recess",
+      "label": "方形盲孔",
+      "model_node_ids": ["square_recess_walls", "square_recess_bottom"],
+      "view_entities": {
+        "front": ["F-H04", "F-H05", "F-H06"],
+        "top": ["T-V09", "T-V10", "T-V11", "T-V12"],
+        "left": ["L-H01", "L-H02", "L-H03"]
+      },
+      "teaching_note": "俯视图能看到方孔口，使用实线；主视图和左视图中的内壁与底面不可见，使用虚线。"
+    },
+    {
+      "feature_id": "feature-axis",
+      "label": "中心轴线",
+      "model_node_ids": ["cylinder_axis_helper", "boss_axis_helper"],
+      "view_entities": {
+        "front": ["F-C01", "F-C02"],
+        "top": ["T-C01", "T-C02"],
+        "left": ["L-C01", "L-C02"]
+      },
+      "teaching_note": "圆筒与对称方形结构都需要用中心线表达轴线或对称位置。"
+    }
+  ]
+}
