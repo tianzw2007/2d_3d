@@ -1,16 +1,32 @@
 // 按 model-spec.json 的分组 fallback 方案构建三维模型（不依赖 CSG，保持稳定）
 import * as THREE from 'three';
+import {
+  createOpenedTubeSide,
+  createRecessWallAtX,
+  createRecessWallAtZ,
+} from './openedTubeGeometry';
+import { createSquareBossGeometry } from './bossGeometry';
 
 export interface ModelPartSpec {
   nodeName: string;
   geometry: THREE.BufferGeometry;
   position?: [number, number, number];
+  rotation?: [number, number, number];
   materialColor: string;
+  materialSide?: THREE.Side;
+  showEdges?: boolean;
+  hiddenByDefault?: boolean;
 }
 
-const DEFAULT_COLOR = '#9ca3af';
-const BORE_COLOR = '#4b5563';
-const AXIS_COLOR = '#64748b';
+export interface QuestionModelDefinition {
+  buildParts: () => ModelPartSpec[];
+}
+
+const CYLINDER_COLOR = '#52738c';
+const BOSS_COLOR = '#7f9f9a';
+const RECESS_COLOR = '#3f5d68';
+const BORE_COLOR = '#263b49';
+const AXIS_COLOR = '#38bdf8';
 
 /** 沿 X 轴的圆柱几何 */
 function cylinderAlongX(radius: number, length: number, segments = 96): THREE.CylinderGeometry {
@@ -22,92 +38,101 @@ function cylinderAlongX(radius: number, length: number, segments = 96): THREE.Cy
 export function buildModelParts(): ModelPartSpec[] {
   const parts: ModelPartSpec[] = [];
 
-  // 圆筒外壳
-  parts.push({
-    nodeName: 'cylinder_shell',
-    geometry: cylinderAlongX(50, 120),
-    materialColor: DEFAULT_COLOR,
-  });
+  const tubeLength = 170;
+  const outerRadius = 50;
+  const boreRadius = 35;
+  const openingHalfLength = 25;
+  const openingHalfWidth = 25;
+  const bossTopY = 70;
 
-  // 内孔（稍长以露出两端开口）
+  // 中空圆筒：顶部方孔同时切开外圆柱面和内孔面，真正连通圆筒内腔。
+  parts.push({
+    nodeName: 'cylinder_outer_side',
+    geometry: createOpenedTubeSide({
+      radius: outerRadius,
+      length: tubeLength,
+      openingHalfLength,
+      openingHalfWidth,
+    }),
+    materialColor: CYLINDER_COLOR,
+  });
   parts.push({
     nodeName: 'cylinder_bore',
-    geometry: cylinderAlongX(30, 124),
+    geometry: createOpenedTubeSide({
+      radius: boreRadius,
+      length: tubeLength + 0.2,
+      openingHalfLength,
+      openingHalfWidth,
+      inward: true,
+    }),
     materialColor: BORE_COLOR,
+    showEdges: false,
   });
-
-  // 方形凸台主体（y: 30 ~ 65）
   parts.push({
-    nodeName: 'square_boss_outer',
-    geometry: new THREE.BoxGeometry(80, 35, 80),
-    position: [0, 47.5, 0],
-    materialColor: DEFAULT_COLOR,
+    nodeName: 'cylinder_end_left',
+    geometry: new THREE.RingGeometry(boreRadius, outerRadius, 96),
+    position: [-85, 0, 0],
+    rotation: [0, -Math.PI / 2, 0],
+    materialColor: CYLINDER_COLOR,
   });
-
-  // 凸台与圆筒相交段（y: 30 ~ 45）
   parts.push({
-    nodeName: 'boss_cylinder_joint',
-    geometry: new THREE.BoxGeometry(80, 15, 80),
-    position: [0, 37.5, 0],
-    materialColor: DEFAULT_COLOR,
+    nodeName: 'cylinder_end_right',
+    geometry: new THREE.RingGeometry(boreRadius, outerRadius, 96),
+    position: [85, 0, 0],
+    rotation: [0, Math.PI / 2, 0],
+    materialColor: CYLINDER_COLOR,
   });
 
-  // 方孔四壁（y: 35 ~ 65）
-  const wallThickness = 2;
-  const wallSpecs: Array<[string, number, number, [number, number, number]]> = [
-    ['square_recess_walls_x1', 2, 30, [-25, 50, 0]],
-    ['square_recess_walls_x2', 2, 30, [25, 50, 0]],
-    ['square_recess_walls_z1', 30, 2, [0, 50, -25]],
-    ['square_recess_walls_z2', 30, 2, [0, 50, 25]],
+  // 凸台是一个完整的带孔拉伸体，不再由四块盒子拼接。
+  parts.push({
+    nodeName: 'boss_body',
+    geometry: createSquareBossGeometry({
+      outerSizeX: 100,
+      outerSizeZ: 80,
+      openingSizeX: 50,
+      openingSizeZ: 50,
+      topY: bossTopY,
+      cylinderRadius: outerRadius,
+    }),
+    materialColor: BOSS_COLOR,
+    // 顶面由多个共面区域组成；自动描边会把内部拓扑边误画成黑色拼缝。
+    showEdges: false,
+  });
+
+  // 方孔内壁从凸台顶面一直延伸到圆筒内孔，底边随内孔圆弧变化。
+  const recessWalls: Array<[string, THREE.BufferGeometry]> = [
+    ['square_recess_walls_x1', createRecessWallAtX(-openingHalfLength, openingHalfWidth, bossTopY, boreRadius)],
+    ['square_recess_walls_x2', createRecessWallAtX(openingHalfLength, openingHalfWidth, bossTopY, boreRadius)],
+    ['square_recess_walls_z1', createRecessWallAtZ(-openingHalfWidth, openingHalfLength, bossTopY, boreRadius)],
+    ['square_recess_walls_z2', createRecessWallAtZ(openingHalfWidth, openingHalfLength, bossTopY, boreRadius)],
   ];
-  for (const [name, sx, sz, pos] of wallSpecs) {
+  for (const [name, geometry] of recessWalls) {
     parts.push({
       nodeName: name,
-      geometry: new THREE.BoxGeometry(
-        sx === 2 ? wallThickness : 50,
-        30,
-        sz === 2 ? wallThickness : 50,
-      ),
-      position: pos,
-      materialColor: BORE_COLOR,
+      geometry,
+      materialColor: RECESS_COLOR,
+      materialSide: THREE.DoubleSide,
+      showEdges: false,
     });
   }
-
-  // 方孔底面（y = 35）
-  parts.push({
-    nodeName: 'square_recess_bottom',
-    geometry: new THREE.BoxGeometry(50, 2, 50),
-    position: [0, 36, 0],
-    materialColor: BORE_COLOR,
-  });
-
-  // 轴线辅助（用于 feature-axis 高亮）
+  // 轴线默认隐藏，仅在二维中心线被选中时显示。
   parts.push({
     nodeName: 'cylinder_axis_helper',
-    geometry: cylinderAlongX(1.2, 124, 12),
+    geometry: cylinderAlongX(0.8, 182, 12),
     materialColor: AXIS_COLOR,
+    hiddenByDefault: true,
   });
   parts.push({
     nodeName: 'boss_axis_helper',
-    geometry: new THREE.CylinderGeometry(1.2, 1.2, 50, 12),
-    position: [0, 45, 0],
+    geometry: new THREE.CylinderGeometry(0.8, 0.8, 78, 12),
+    position: [0, 30, 0],
     materialColor: AXIS_COLOR,
+    hiddenByDefault: true,
   });
 
   return parts;
 }
 
-/** 高亮组：featureId -> 节点名列表 */
-export const modelHighlightGroups: Record<string, string[]> = {
-  'feature-cylinder-outer': ['cylinder_shell'],
-  'feature-cylinder-bore': ['cylinder_bore'],
-  'feature-square-boss': ['square_boss_outer', 'boss_cylinder_joint'],
-  'feature-square-recess': [
-    'square_recess_walls_x1',
-    'square_recess_walls_x2',
-    'square_recess_walls_z1',
-    'square_recess_walls_z2',
-    'square_recess_bottom',
-  ],
-  'feature-axis': ['cylinder_axis_helper', 'boss_axis_helper'],
+export const q001Model: QuestionModelDefinition = {
+  buildParts: buildModelParts,
 };

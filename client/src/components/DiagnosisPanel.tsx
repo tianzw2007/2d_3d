@@ -1,9 +1,9 @@
 // 诊断结果面板：分数、错误列表、标准答案叠加开关
-import type { DiagnosticItem, GradeResult } from '../types/drawing';
-import { questionQ001 } from '../data/questionQ001';
+import type { DiagnosticItem, GradeResult, Question } from '../types/drawing';
 import { CheckCircle2, AlertTriangle, Eye, EyeOff, CircleOff, Filter } from 'lucide-react';
 
 interface Props {
+  question: Question;
   gradeResult: GradeResult | null;
   submitted: boolean;
   showOverlay: boolean;
@@ -23,6 +23,7 @@ const codeMeta: Record<string, { label: string; cls: string; icon: React.ReactNo
 
 export function DiagnosisPanel(props: Props) {
   const {
+    question,
     gradeResult,
     submitted,
     showOverlay,
@@ -39,20 +40,20 @@ export function DiagnosisPanel(props: Props) {
 
       {!submitted ? (
         <p className="panel-empty">
-          尚未提交。在画板中完成主视图后点击「提交答案」，系统将逐线比对并给出诊断。
+          尚未提交。在画板中完成目标视图后点击「提交答案」，系统将逐线比对并给出诊断。
         </p>
       ) : gradeResult ? (
         <>
           <div className="score-box" aria-live="polite">
             <span className="score-num">{gradeResult.score}</span>
-            <span className="score-max">/ {questionQ001.maxScore} 分</span>
+            <span className="score-max">/ {question.maxScore} 分</span>
           </div>
 
           <div className="legend-row" aria-label="判题颜色图例">
-            <span className="legend-item"><i style={{ background: questionQ001.colors.correct }} />正确</span>
-            <span className="legend-item"><i style={{ background: questionQ001.colors.wrong }} />错误</span>
-            <span className="legend-item"><i style={{ background: questionQ001.colors.missing }} />漏画</span>
-            <span className="legend-item"><i style={{ background: questionQ001.colors.extra }} />多余</span>
+            <span className="legend-item"><i style={{ background: question.colors.correct }} />正确</span>
+            <span className="legend-item"><i style={{ background: question.colors.wrong }} />错误</span>
+            <span className="legend-item"><i style={{ background: question.colors.missing }} />漏画</span>
+            <span className="legend-item"><i style={{ background: question.colors.extra }} />多余</span>
           </div>
 
           <div className="overlay-control">
@@ -98,7 +99,7 @@ export function DiagnosisPanel(props: Props) {
                       <span className={`diag-badge ${meta.cls}`}>{meta.icon}{meta.label}</span>
                       <span className="diag-text">
                         {d.label}
-                        <span className="diag-feature">{featureLabel(d.featureId)}</span>
+                        <span className="diag-feature">{featureLabel(question, d.featureId)}</span>
                       </span>
                       <span className="diag-deduction">-{d.deduction}</span>
                     </button>
@@ -117,7 +118,7 @@ export function DiagnosisPanel(props: Props) {
   );
 }
 
-function featureLabel(featureId: string): string {
-  const f = questionQ001.features.find((x) => x.featureId === featureId);
+function featureLabel(question: Question, featureId: string): string {
+  const f = question.features.find((x) => x.featureId === featureId);
   return f ? `（${f.label}）` : '';
 }

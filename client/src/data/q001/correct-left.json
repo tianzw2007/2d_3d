@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "question_id": "Q001",
+  "view": "left",
+  "sample_type": "correct",
+  "expected_score": 100,
+  "student_entities": [
+    { "id": "S-C01", "type": "line", "line_type": "visible", "start": [-85, -50], "end": [85, -50] },
+    { "id": "S-C02", "type": "line", "line_type": "visible", "start": [-85, -50], "end": [-85, 50] },
+    { "id": "S-C03", "type": "line", "line_type": "visible", "start": [85, 50], "end": [85, -50] },
+    { "id": "S-C04", "type": "line", "line_type": "visible", "start": [-50, 50], "end": [-85, 50] },
+    { "id": "S-C05", "type": "line", "line_type": "visible", "start": [50, 50], "end": [85, 50] },
+    { "id": "S-C06", "type": "line", "line_type": "visible", "start": [-50, 30], "end": [-50, 70] },
+    { "id": "S-C07", "type": "line", "line_type": "visible", "start": [50, 30], "end": [50, 70] },
+    { "id": "S-C08", "type": "line", "line_type": "visible", "start": [50, 70], "end": [-50, 70] },
+    { "id": "S-C09", "type": "line", "line_type": "visible", "start": [-50, 30], "end": [50, 30] },
+    { "id": "S-C10", "type": "line", "line_type": "hidden", "start": [-85, -35], "end": [85, -35] },
+    { "id": "S-C11", "type": "line", "line_type": "hidden", "start": [-85, 35], "end": [-25, 35] },
+    { "id": "S-C12", "type": "line", "line_type": "hidden", "start": [85, 35], "end": [25, 35] },
+    { "id": "S-C13", "type": "line", "line_type": "hidden", "start": [-25, 20], "end": [-25, 70] },
+    { "id": "S-C14", "type": "line", "line_type": "hidden", "start": [25, 20], "end": [25, 70] },
+    { "id": "S-C15", "type": "line", "line_type": "hidden", "start": [-25, 20], "end": [25, 20] }
+  ],
+  "expected_diagnostics": []
+}

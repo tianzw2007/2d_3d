@@ -1,13 +1,54 @@
 // 千问服务端代理：/api/health、/api/ai/explain、/api/ai/chat
 import 'dotenv/config';
-import express from 'express';
+import express, { type ErrorRequestHandler } from 'express';
 import type { DiagnosticItem } from './shared/types';
 import { chatCompletion, loadQwenEnv, QwenError } from './qwenClient';
 import { buildChatPrompt, buildExplainPrompt } from './prompts';
+import { MAX_IMAGE_BYTES, TemporaryImageStore, validateImageUpload } from './imageUploads';
 
 const app = express();
 const PORT = Number(process.env.PORT ?? 3001);
 const env = loadQwenEnv();
+export const pendingQuestionImages = new TemporaryImageStore();
+
+app.post(
+  '/api/uploads/question-image',
+  express.raw({ type: () => true, limit: MAX_IMAGE_BYTES }),
+  (req, res) => {
+    if (!Buffer.isBuffer(req.body)) {
+      res.status(400).json({ error: '没有收到图片内容' });
+      return;
+    }
+
+    const advertisedMimeType = String(req.header('content-type') ?? '').split(';')[0].toLowerCase();
+    const validation = validateImageUpload(req.body, advertisedMimeType);
+    if (!validation.ok) {
+      res.status(415).json({ error: validation.message });
+      return;
+    }
+
+    const encodedFileName = String(req.header('x-upload-filename') ?? 'question-image');
+    let fileName = 'question-image';
+    try {
+      fileName = decodeURIComponent(encodedFileName);
+    } catch {
+      // 文件名只用于界面提示，解码失败时使用安全默认值。
+    }
+    const record = pendingQuestionImages.add(req.body, validation.mimeType, fileName);
+    res.status(201).json({
+      uploadId: record.id,
+      fileName: record.fileName,
+      mimeType: record.mimeType,
+      size: record.size,
+      expiresAt: new Date(record.expiresAt).toISOString(),
+    });
+  },
+);
+
+app.delete('/api/uploads/question-image/:uploadId', (req, res) => {
+  pendingQuestionImages.delete(req.params.uploadId);
+  res.status(204).end();
+});
 
 app.use(express.json({ limit: '64kb' }));
 
@@ -47,16 +88,24 @@ app.post('/api/ai/explain', async (req, res) => {
     ? body.knowledgePoints.map((s: unknown) => String(s).slice(0, 100)).slice(0, 20)
     : [];
   const title = String(body.title ?? 'Q001').slice(0, 200);
+  const questionId = String(body.questionId ?? '').slice(0, 100);
+  const projectionMethod = body.projectionMethod === 'third_angle' ? 'third_angle' : 'first_angle';
+  const targetView = ['front', 'top', 'left'].includes(String(body.targetView)) ? String(body.targetView) : 'front';
+  const maxScore = typeof body.maxScore === 'number' ? Math.max(1, Math.min(1000, body.maxScore)) : 100;
   const studentLineSummary = String(body.studentLineSummary ?? '').slice(0, 4000);
   const selectedFeatureId = typeof body.selectedFeatureId === 'string' ? body.selectedFeatureId.slice(0, 100) : null;
-  const score = typeof body.score === 'number' ? Math.max(0, Math.min(100, body.score)) : 0;
+  const score = typeof body.score === 'number' ? Math.max(0, Math.min(maxScore, body.score)) : 0;
 
   if (!env) {
     res.status(503).json({ ok: false, error: 'AI 未配置（本地演示模式）' });
     return;
   }
   const prompt = buildExplainPrompt({
+    questionId,
     title,
+    projectionMethod,
+    targetView,
+    maxScore,
     knowledgePoints,
     score,
     diagnostics,
@@ -101,19 +150,25 @@ app.post('/api/ai/chat', async (req, res) => {
         .slice(-10)
     : [];
 
-  const views = (body.viewsSummary ?? {}) as { top?: unknown; left?: unknown };
-  const viewsSummary = {
-    top: Array.isArray(views.top) ? views.top.map((s: unknown) => String(s).slice(0, 200)).slice(0, 40) : [],
-    left: Array.isArray(views.left) ? views.left.map((s: unknown) => String(s).slice(0, 200)).slice(0, 40) : [],
-  };
+  const views = (body.viewsSummary ?? {}) as Record<string, unknown>;
+  const viewsSummary: Record<string, string[]> = {};
+  for (const view of ['front', 'top', 'left']) {
+    if (Array.isArray(views[view])) {
+      viewsSummary[view] = views[view].map((s: unknown) => String(s).slice(0, 200)).slice(0, 40);
+    }
+  }
   const studentLineSummary = String(body.studentLineSummary ?? '').slice(0, 4000);
   const selectedFeatureId = typeof body.selectedFeatureId === 'string' ? body.selectedFeatureId.slice(0, 100) : null;
   const mode = body.mode === 'socratic' ? 'socratic' : 'general';
+  const questionId = String(body.questionId ?? '').slice(0, 100);
+  const projectionMethod = body.projectionMethod === 'third_angle' ? 'third_angle' : 'first_angle';
+  const targetView = ['front', 'top', 'left'].includes(String(body.targetView)) ? String(body.targetView) : 'front';
+  const maxScore = typeof body.maxScore === 'number' ? Math.max(1, Math.min(1000, body.maxScore)) : 100;
   const rawGrade = body.grade as { score?: unknown; diagnostics?: unknown } | null | undefined;
   const grade =
     rawGrade && typeof rawGrade === 'object' && typeof rawGrade.score === 'number'
       ? {
-          score: Math.max(0, Math.min(100, rawGrade.score)),
+          score: Math.max(0, Math.min(maxScore, rawGrade.score)),
           diagnostics: Array.isArray(rawGrade.diagnostics)
             ? rawGrade.diagnostics.map(sanitizeDiag).filter((d): d is DiagnosticItem => d !== null).slice(0, 50)
             : [],
@@ -125,7 +180,11 @@ app.post('/api/ai/chat', async (req, res) => {
     return;
   }
   const prompt = buildChatPrompt({
+    questionId,
     title: String(body.title ?? 'Q001').slice(0, 200),
+    projectionMethod,
+    targetView,
+    maxScore,
     knowledgePoints: Array.isArray(body.knowledgePoints)
       ? body.knowledgePoints.map((s: unknown) => String(s).slice(0, 100)).slice(0, 20)
       : [],
@@ -145,6 +204,15 @@ app.post('/api/ai/chat', async (req, res) => {
     res.status(502).json({ ok: false, error: msg });
   }
 });
+
+const handleRequestError: ErrorRequestHandler = (error, _req, res, next) => {
+  if (error && typeof error === 'object' && 'type' in error && error.type === 'entity.too.large') {
+    res.status(413).json({ error: '图片不能超过 10 MB' });
+    return;
+  }
+  next(error);
+};
+app.use(handleRequestError);
 
 app.listen(PORT, () => {
   // 只输出配置状态，绝不输出密钥

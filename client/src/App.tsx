@@ -1,19 +1,22 @@
 // 主应用：三栏布局 + 状态管理 + 快捷键 + 判题 + 2D/3D 联动
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { RotateCcw, Send, GitBranch, CheckCircle2, FileWarning, Box, GraduationCap, Stethoscope } from 'lucide-react';
-import type { DiagnosticItem, DrawingEntity, DrawingLine, GradeResult, ToolName } from './types/drawing';
-import { questionQ001 } from './data/questionQ001';
+import { ArrowLeft, BookOpen, RotateCcw, Send, GitBranch, CheckCircle2, Box, GraduationCap, Stethoscope } from 'lucide-react';
+import type { DiagnosticItem, DrawingEntity, DrawingLine, GradeResult, Question, ToolName, ViewName } from './types/drawing';
+import { defaultQuestionPackage } from './data/questionCatalog';
 import { gradeDrawing } from './geometry/gradeDrawing';
 import { DrawingCanvas } from './components/DrawingCanvas';
 import { GivenView } from './components/GivenView';
 import { ModelViewer } from './components/ModelViewer';
 import { DiagnosisPanel } from './components/DiagnosisPanel';
 import { AiTutorPanel } from './components/AiTutorPanel';
+import { PhotoUploadPanel } from './components/PhotoUploadPanel';
 import { getHealth } from './services/aiApi';
 
 type RightTab = 'model' | 'diagnosis' | 'ai';
+const VIEW_ORDER: ViewName[] = ['front', 'top', 'left'];
 
 export default function App() {
+  const [screen, setScreen] = useState<'home' | 'example'>('home');
   const [tool, setTool] = useState<ToolName>('visible');
   const [entities, setEntities] = useState<DrawingEntity[]>([]);
   const [past, setPast] = useState<DrawingEntity[][]>([]);
@@ -29,6 +32,12 @@ export default function App() {
   const [highlightStudentId, setHighlightStudentId] = useState<string | null>(null);
   const [rightTab, setRightTab] = useState<RightTab>('model');
   const [aiOnline, setAiOnline] = useState<boolean | null>(null);
+  const activePackage = defaultQuestionPackage;
+  const question = activePackage.question;
+  const givenViewNames = useMemo(
+    () => VIEW_ORDER.filter((view) => question.givenViews[view] !== undefined),
+    [question],
+  );
 
   useEffect(() => {
     void getHealth().then((r) => setAiOnline(r.online));
@@ -99,17 +108,17 @@ export default function App() {
   const submit = useCallback(() => {
     // 判题仅针对线段；圆/矩形作为辅助图元不计分
     const studentLines = entities.filter((e): e is DrawingLine => e.type === 'line');
-    const result = gradeDrawing(studentLines, questionQ001.answerLines, {
-      tolerance: questionQ001.tolerance,
-      snapGrid: questionQ001.snapGrid,
-      positionErrorThreshold: questionQ001.positionErrorThreshold,
-      maxScore: questionQ001.maxScore,
+    const result = gradeDrawing(studentLines, question.answerLines, {
+      tolerance: question.tolerance,
+      snapGrid: question.snapGrid,
+      positionErrorThreshold: question.positionErrorThreshold,
+      maxScore: question.maxScore,
     });
     setGradeResult(result);
     setSubmitted(true);
     setRightTab('diagnosis');
     setShowOverlay(false);
-  }, [entities]);
+  }, [entities, question]);
 
   const handleSelectDiagnostic = useCallback((d: DiagnosticItem | null) => {
     if (!d) {
@@ -163,6 +172,15 @@ export default function App() {
     { key: 'ai', label: '问老师', icon: <GraduationCap size={14} /> },
   ];
 
+  if (screen === 'home') {
+    return <StartScreen question={question} onOpenExample={() => setScreen('example')} />;
+  }
+
+  const backToHome = () => {
+    resetAll();
+    setScreen('home');
+  };
+
   return (
     <div className="app">
       <header className="topbar">
@@ -171,13 +189,19 @@ export default function App() {
           <span>机械制图课程辅助平台</span>
         </div>
         <div className="topbar__title">
-          {questionQ001.id} · {questionQ001.title}
-          <span className="topbar__proj">第一角投影 / mm / 网格 5mm</span>
+          {question.id} · {question.title}
+          <span className="topbar__proj">
+            {projectionLabel(question.projectionMethod)} / {question.unit} / 网格 {question.snapGrid}mm
+          </span>
         </div>
         <div className="topbar__right">
           <span className={`ai-status${aiOnline ? ' ai-status--on' : ''}`}>
             {aiOnline === null ? '检测中…' : aiOnline ? '千问在线' : '本地演示模式'}
           </span>
+          <button className="tool-btn" onClick={backToHome} title="返回开始页面">
+            <ArrowLeft size={14} />
+            <span>返回首页</span>
+          </button>
           <button className="tool-btn" onClick={resetAll} title="重置本题">
             <RotateCcw size={14} />
             <span>重置本题</span>
@@ -190,27 +214,21 @@ export default function App() {
         <aside className="col-left">
           <section className="panel">
             <div className="panel-title">题目说明</div>
-            <p className="panel-text">{questionQ001.instruction}</p>
-            <p className="panel-text">
-              长对正、高平齐、宽相等。圆筒内孔在主视图中以虚线表达，方形盲孔的内壁与底面同样不可见。
-            </p>
+            <p className="panel-text">{question.instruction}</p>
+            {question.teachingNote && <p className="panel-text">{question.teachingNote}</p>}
           </section>
-          <GivenView
-            view="top"
-            title="俯视图（已知）"
-            activeFeatureId={activeFeatureId}
-            hoverFeatureId={hoverFeatureId}
-            onSelectFeature={handleSelectFeature}
-            onHoverFeature={setHoverFeatureId}
-          />
-          <GivenView
-            view="left"
-            title="左视图（已知）"
-            activeFeatureId={activeFeatureId}
-            hoverFeatureId={hoverFeatureId}
-            onSelectFeature={handleSelectFeature}
-            onHoverFeature={setHoverFeatureId}
-          />
+          {givenViewNames.map((view) => (
+            <GivenView
+              key={`${question.id}-${view}`}
+              question={question}
+              view={view}
+              title={`${viewLabel(view)}（已知）`}
+              activeFeatureId={activeFeatureId}
+              hoverFeatureId={hoverFeatureId}
+              onSelectFeature={handleSelectFeature}
+              onHoverFeature={setHoverFeatureId}
+            />
+          ))}
           <section className="panel">
             <div className="panel-title">线型图例</div>
             <ul className="legend-list">
@@ -220,11 +238,7 @@ export default function App() {
             </ul>
             <div className="panel-title">演示辅助</div>
             <div className="demo-actions">
-              <button className="tool-btn" onClick={() => loadSample(questionQ001.wrongSample)} title="载入典型错误用于快速演示">
-                <FileWarning size={14} />
-                <span>载入典型错误</span>
-              </button>
-              <button className="tool-btn" onClick={() => loadSample(questionQ001.correctSample)} title="载入正确答案用于快速演示">
+              <button className="tool-btn" onClick={() => loadSample(question.correctSample)} title="载入正确答案用于快速演示">
                 <CheckCircle2 size={14} />
                 <span>载入正确答案</span>
               </button>
@@ -235,6 +249,8 @@ export default function App() {
         {/* 中栏：画板 */}
         <section className="col-center">
           <DrawingCanvas
+            key={question.id}
+            question={question}
             entities={entities}
             tool={tool}
             onToolChange={setTool}
@@ -248,6 +264,7 @@ export default function App() {
             highlightStudentId={highlightStudentId}
             hoverFeatureId={hoverFeatureId}
             onHoverFeature={setHoverFeatureId}
+            onSelectFeature={handleSelectFeature}
           />
           <div className="canvas-actions">
             <button className="tool-btn" onClick={undo} disabled={past.length === 0} title="撤销 (Ctrl+Z)">
@@ -287,10 +304,17 @@ export default function App() {
           </div>
           <div className="right-content">
             {rightTab === 'model' && (
-              <ModelViewer activeFeatureId={activeFeatureId} hoverFeatureId={hoverFeatureId} />
+              <ModelViewer
+                key={question.id}
+                question={question}
+                model={activePackage.model}
+                activeFeatureId={activeFeatureId}
+                hoverFeatureId={hoverFeatureId}
+              />
             )}
             {rightTab === 'diagnosis' && (
               <DiagnosisPanel
+                question={question}
                 gradeResult={gradeResult}
                 submitted={submitted}
                 showOverlay={showOverlay}
@@ -303,6 +327,8 @@ export default function App() {
             )}
             {rightTab === 'ai' && (
               <AiTutorPanel
+                key={question.id}
+                question={question}
                 aiOnline={aiOnline}
                 gradeResult={gradeResult}
                 submitted={submitted}
@@ -316,4 +342,59 @@ export default function App() {
       </main>
     </div>
   );
+}
+
+function StartScreen({ question, onOpenExample }: { question: Question; onOpenExample: () => void }) {
+  const givenViews = VIEW_ORDER
+    .filter((view) => question.givenViews[view] !== undefined)
+    .map(viewLabel)
+    .join('＋');
+
+  return (
+    <div className="app app--start">
+      <header className="topbar">
+        <div className="topbar__brand">
+          <GitBranch size={18} />
+          <span>机械制图课程辅助平台</span>
+        </div>
+        <div className="topbar__title">选择开始方式</div>
+      </header>
+
+      <main className="start-page">
+        <div className="start-page__intro">
+          <h1>上传自己的题目，或先体验示例题</h1>
+          <p>正式流程需要两张独立投影视图，并分别声明它们的视图名称。</p>
+        </div>
+
+        <div className="start-page__options">
+          <PhotoUploadPanel />
+
+          <section className="panel example-option">
+            <div className="example-option__icon"><BookOpen size={28} /></div>
+            <span className="example-option__badge">内置示例题</span>
+            <h2>{question.id} · {question.title}</h2>
+            <p>{question.instruction}</p>
+            <dl className="example-option__meta">
+              <div><dt>已知视图</dt><dd>{givenViews}</dd></div>
+              <div><dt>目标视图</dt><dd>{viewLabel(question.targetView)}</dd></div>
+              <div><dt>功能</dt><dd>绘图、判题、三维联动高亮</dd></div>
+            </dl>
+            <button className="tool-btn tool-btn--primary example-option__button" type="button" onClick={onOpenExample}>
+              <BookOpen size={15} />打开示例题
+            </button>
+          </section>
+        </div>
+      </main>
+    </div>
+  );
+}
+
+function viewLabel(view: ViewName): string {
+  if (view === 'front') return '主视图';
+  if (view === 'top') return '俯视图';
+  return '左视图';
+}
+
+function projectionLabel(method: 'first_angle' | 'third_angle'): string {
+  return method === 'first_angle' ? '第一角投影' : '第三角投影';
 }

@@ -1,62 +1,80 @@
 // 三维模型查看器：旋转 / 缩放 / 重置视角，featureId 联动高亮
 import { Suspense, useMemo, useRef } from 'react';
 import { Canvas } from '@react-three/fiber';
-import { Grid, OrbitControls } from '@react-three/drei';
+import { Edges, Grid, OrbitControls } from '@react-three/drei';
 import type { OrbitControls as OrbitControlsImpl } from 'three-stdlib';
 import * as THREE from 'three';
-import { buildModelParts, modelHighlightGroups } from './model/buildModel';
-import { questionQ001 } from '../data/questionQ001';
+import type { ModelPartSpec, QuestionModelDefinition } from './model/buildModel';
+import type { Question } from '../types/drawing';
 import { RotateCcw } from 'lucide-react';
 
 interface Props {
+  question: Question;
+  model: QuestionModelDefinition;
   activeFeatureId: string | null;
   hoverFeatureId: string | null;
 }
 
-const HIGHLIGHT_COLOR = '#f59e0b';
+const HIGHLIGHT_COLOR = '#38bdf8';
 
 function ModelMesh({
   part,
   highlighted,
 }: {
-  part: (ReturnType<typeof buildModelParts>)[number];
+  part: ModelPartSpec;
   highlighted: boolean;
 }) {
   const material = useMemo(() => {
     const m = new THREE.MeshStandardMaterial({
       color: highlighted ? HIGHLIGHT_COLOR : part.materialColor,
-      roughness: highlighted ? 0.55 : 0.72,
-      metalness: 0.08,
+      roughness: highlighted ? 0.45 : 0.58,
+      metalness: highlighted ? 0.08 : 0.12,
+      side: part.materialSide ?? THREE.FrontSide,
     });
     if (highlighted) {
-      m.emissive = new THREE.Color('#7c2d12');
-      m.emissiveIntensity = 0.35;
+      m.emissive = new THREE.Color('#0284c7');
+      m.emissiveIntensity = 0.42;
     }
     return m;
-  }, [part.materialColor, highlighted]);
+  }, [part.materialColor, part.materialSide, highlighted]);
+
+  if (part.hiddenByDefault && !highlighted) return null;
 
   return (
-    <mesh geometry={part.geometry} position={part.position} material={material} />
+    <mesh
+      geometry={part.geometry}
+      position={part.position}
+      rotation={part.rotation}
+      material={material}
+    >
+      {part.showEdges !== false && (
+        <Edges
+          threshold={25}
+          color={highlighted ? '#e0f2fe' : '#526171'}
+          lineWidth={highlighted ? 2 : 0.55}
+        />
+      )}
+    </mesh>
   );
 }
 
-function ModelContent({ activeFeatureId, hoverFeatureId }: Props) {
-  const parts = useMemo(buildModelParts, []);
+function ModelContent({ question, model, activeFeatureId, hoverFeatureId }: Props) {
+  const parts = useMemo(() => model.buildParts(), [model]);
   // 悬停高亮优先；移开鼠标后回落到点击选中
   const effectiveFeatureId = hoverFeatureId ?? activeFeatureId;
   const activeNodes = useMemo(() => {
     const set = new Set<string>();
-    if (effectiveFeatureId && modelHighlightGroups[effectiveFeatureId]) {
-      for (const n of modelHighlightGroups[effectiveFeatureId]) set.add(n);
+    if (effectiveFeatureId && question.featureMap[effectiveFeatureId]) {
+      for (const n of question.featureMap[effectiveFeatureId]) set.add(n);
     }
     return set;
-  }, [effectiveFeatureId]);
+  }, [effectiveFeatureId, question.featureMap]);
 
   return (
     <>
-      <ambientLight intensity={0.55} />
-      <directionalLight position={[120, 160, 90]} intensity={1.1} />
-      <directionalLight position={[-90, 40, -70]} intensity={0.35} />
+      <hemisphereLight args={['#f8fafc', '#6b7b88', 1.1]} />
+      <directionalLight position={[120, 160, 90]} intensity={1.35} />
+      <directionalLight position={[-90, 40, -70]} intensity={0.28} />
       {parts.map((p) => (
         <ModelMesh key={p.nodeName} part={p} highlighted={activeNodes.has(p.nodeName)} />
       ))}
@@ -66,18 +84,18 @@ function ModelContent({ activeFeatureId, hoverFeatureId }: Props) {
         sectionSize={50}
         cellThickness={0.6}
         sectionThickness={1.1}
-        cellColor="#cbd5e1"
-        sectionColor="#94a3b8"
+        cellColor="#d8e0e7"
+        sectionColor="#aebbc6"
         fadeDistance={420}
-        position={[-20, -60, -60]}
+        position={[0, -55, 0]}
       />
     </>
   );
 }
 
-export function ModelViewer({ activeFeatureId, hoverFeatureId }: Props) {
+export function ModelViewer({ question, model, activeFeatureId, hoverFeatureId }: Props) {
   const controlsRef = useRef<OrbitControlsImpl>(null);
-  const [cam, target] = [questionQ001.defaultCamera, questionQ001.defaultTarget];
+  const [cam, target] = [question.defaultCamera, question.defaultTarget];
 
   const resetView = () => {
     const c = controlsRef.current;
@@ -100,7 +118,12 @@ export function ModelViewer({ activeFeatureId, hoverFeatureId }: Props) {
       <div className="model-viewer__canvas">
         <Canvas camera={{ position: cam, fov: 45 }} dpr={[1, 1.5]}>
           <Suspense fallback={null}>
-            <ModelContent activeFeatureId={activeFeatureId} hoverFeatureId={hoverFeatureId} />
+            <ModelContent
+              question={question}
+              model={model}
+              activeFeatureId={activeFeatureId}
+              hoverFeatureId={hoverFeatureId}
+            />
             <OrbitControls
               ref={controlsRef as never}
               makeDefault
@@ -115,16 +138,16 @@ export function ModelViewer({ activeFeatureId, hoverFeatureId }: Props) {
       </div>
       <div className="model-viewer__hint">
         {hoverFeatureId
-          ? `悬停高亮：${featureLabel(hoverFeatureId)}`
+          ? `悬停高亮：${featureLabel(question, hoverFeatureId)}`
           : activeFeatureId
-            ? `已高亮：${featureLabel(activeFeatureId)}`
-            : '悬停左栏图元或画板答案线，可联动高亮三维结构'}
+            ? `已高亮：${featureLabel(question, activeFeatureId)}`
+            : '拖动模型可旋转；悬停左栏图元或判题后的画板线，可联动高亮三维结构'}
       </div>
     </div>
   );
 }
 
-function featureLabel(featureId: string): string {
-  const f = questionQ001.features.find((x) => x.featureId === featureId);
+function featureLabel(question: Question, featureId: string): string {
+  const f = question.features.find((x) => x.featureId === featureId);
   return f?.label ?? featureId;
 }

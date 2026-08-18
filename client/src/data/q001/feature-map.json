@@ -5,46 +5,51 @@
     {
       "feature_id": "feature-cylinder-outer",
       "label": "圆筒外轮廓",
-      "model_node_ids": ["cylinder_shell"],
+      "model_node_ids": ["cylinder_outer_side", "cylinder_end_left", "cylinder_end_right"],
       "view_entities": {
-        "front": ["F-V01", "F-V02", "F-V03", "F-V04", "F-V05"],
+        "front": ["F-V01"],
         "top": ["T-V01", "T-V02", "T-V03", "T-V04"],
-        "left": ["L-V01"]
+        "left": ["L-V01", "L-V02", "L-V03", "L-V04", "L-V05"]
       },
-      "teaching_note": "圆筒轴线沿 X。主视图和俯视图中投影为矩形轮廓，左视图中投影为圆。"
+      "teaching_note": "主视图沿圆筒轴向观察为圆，俯视图和左视图投影为矩形轮廓。"
     },
     {
       "feature_id": "feature-cylinder-bore",
       "label": "圆筒内孔",
       "model_node_ids": ["cylinder_bore"],
       "view_entities": {
-        "front": ["F-H01", "F-H02", "F-H03"],
-        "top": ["T-H01", "T-H02"],
-        "left": ["L-V02"]
+        "front": ["F-V02"],
+        "top": ["T-H09", "T-H10"],
+        "left": ["L-H01", "L-H02", "L-H03"]
       },
-      "teaching_note": "左视图能直接看到圆孔，所以画实线圆；主视图和俯视图看不到孔壁，使用虚线。"
+      "teaching_note": "主视图能直接看到圆孔；俯视图和左视图中孔壁不可见，使用虚线。"
     },
     {
       "feature_id": "feature-square-boss",
       "label": "方形凸台",
-      "model_node_ids": ["square_boss_outer", "boss_cylinder_joint"],
+      "model_node_ids": ["boss_body"],
       "view_entities": {
-        "front": ["F-V06", "F-V07", "F-V08", "F-V09"],
-        "top": ["T-V05", "T-V06", "T-V07", "T-V08"],
-        "left": ["L-V03", "L-V04", "L-V05"]
+        "front": ["F-V03", "F-V04", "F-V05"],
+        "top": ["T-H01", "T-H02", "T-H03", "T-H04"],
+        "left": ["L-V06", "L-V07", "L-V08", "L-V09"]
       },
-      "teaching_note": "凸台在圆筒长度方向居中。主视图宽度由俯视图投影，高度由左视图投影。"
+      "teaching_note": "左视图中凸台的长度由俯视图投影，高度与主视图平齐。"
     },
     {
       "feature_id": "feature-square-recess",
-      "label": "方形盲孔",
-      "model_node_ids": ["square_recess_walls", "square_recess_bottom"],
+      "label": "方形贯通孔",
+      "model_node_ids": [
+        "square_recess_walls_x1",
+        "square_recess_walls_x2",
+        "square_recess_walls_z1",
+        "square_recess_walls_z2"
+      ],
       "view_entities": {
-        "front": ["F-H04", "F-H05", "F-H06"],
-        "top": ["T-V09", "T-V10", "T-V11", "T-V12"],
-        "left": ["L-H01", "L-H02", "L-H03"]
+        "front": ["F-H01", "F-H02"],
+        "top": ["T-H05", "T-H06", "T-H07", "T-H08"],
+        "left": ["L-H04", "L-H05", "L-H06"]
       },
-      "teaching_note": "俯视图能看到方孔口，使用实线；主视图和左视图中的内壁与底面不可见，使用虚线。"
+      "teaching_note": "方孔在两个已知视图中给出位置，在目标左视图中以三条虚线表达。"
     },
     {
       "feature_id": "feature-axis",
@@ -52,10 +57,10 @@
       "model_node_ids": ["cylinder_axis_helper", "boss_axis_helper"],
       "view_entities": {
         "front": ["F-C01", "F-C02"],
-        "top": ["T-C01", "T-C02"],
-        "left": ["L-C01", "L-C02"]
+        "top": [],
+        "left": []
       },
-      "teaching_note": "圆筒与对称方形结构都需要用中心线表达轴线或对称位置。"
+      "teaching_note": "主视图中的十字中心线表达圆筒轴线和圆心位置。"
     }
   ]
 }

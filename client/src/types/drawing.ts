@@ -78,15 +78,13 @@ export interface Hint {
 export interface Question {
   id: string;
   title: string;
-  projectionMethod: 'first_angle';
+  projectionMethod: 'first_angle' | 'third_angle';
   unit: 'mm';
   instruction: string;
+  teachingNote?: string;
   knowledgePoints: string[];
-  givenViews: {
-    top: DrawingEntity[];
-    left: DrawingEntity[];
-  };
-  targetView: 'front';
+  givenViews: Partial<Record<ViewName, DrawingEntity[]>>;
+  targetView: ViewName;
   answerLines: DrawingLine[];
   tolerance: number;
   snapGrid: number;
@@ -99,14 +97,6 @@ export interface Question {
   localDemoExplanations: Record<string, string>;
   suggestedQuestions: string[];
   correctSample: DrawingLine[];
-  wrongSample: DrawingLine[];
-  expectedWrongDiagnostics: Array<{
-    code: ErrorCode;
-    studentEntityId?: string;
-    answerEntityId?: string;
-    featureId: string;
-    label: string;
-  }>;
   colors: {
     correct: string;
     wrong: string;

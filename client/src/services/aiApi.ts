@@ -1,11 +1,14 @@
 // 前端 AI 请求封装：统一超时与错误处理，前端永不接触密钥
-import type { DiagnosticItem } from '../types/drawing';
+import type { DiagnosticItem, Question, ViewName } from '../types/drawing';
 
 const TIMEOUT_MS = 60000;
 
 interface ExplainPayload {
   questionId: string;
   title: string;
+  projectionMethod: Question['projectionMethod'];
+  targetView: ViewName;
+  maxScore: number;
   knowledgePoints: string[];
   score: number;
   diagnostics: DiagnosticItem[];
@@ -16,6 +19,9 @@ interface ExplainPayload {
 interface ChatPayload {
   questionId: string;
   title: string;
+  projectionMethod: Question['projectionMethod'];
+  targetView: ViewName;
+  maxScore: number;
   knowledgePoints: string[];
   viewsSummary: Record<string, string[]>;
   studentLineSummary: string;

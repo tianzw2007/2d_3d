@@ -1,11 +1,11 @@
 // 千问辅导面板：提交后讲解 + 投影关系问答，无 Key 时本地演示模式
 import { useEffect, useRef, useState } from 'react';
 import { Send, RotateCcw, Trash2, Loader2, Wifi, WifiOff } from 'lucide-react';
-import type { DiagnosticItem, DrawingLine, GradeResult } from '../types/drawing';
-import { questionQ001 } from '../data/questionQ001';
+import type { DiagnosticItem, DrawingLine, GradeResult, Question } from '../types/drawing';
 import { postChat, postExplain } from '../services/aiApi';
 
 interface Props {
+  question: Question;
   aiOnline: boolean | null;
   gradeResult: GradeResult | null;
   submitted: boolean;
@@ -28,6 +28,7 @@ const socraticPrompts = ['给我第一步提示', '再提示一步', '关键位�
 
 export function AiTutorPanel(props: Props) {
   const {
+    question,
     aiOnline,
     gradeResult,
     submitted,
@@ -64,9 +65,12 @@ export function AiTutorPanel(props: Props) {
     setExplainFallback(false);
     try {
       const res = await postExplain({
-        questionId: questionQ001.id,
-        title: questionQ001.title,
-        knowledgePoints: questionQ001.knowledgePoints,
+        questionId: question.id,
+        title: question.title,
+        projectionMethod: question.projectionMethod,
+        targetView: question.targetView,
+        maxScore: question.maxScore,
+        knowledgePoints: question.knowledgePoints,
         score: gradeResult?.score ?? 0,
         diagnostics: gradeResult?.diagnostics ?? [],
         studentLineSummary: summarizeLines(studentLines),
@@ -88,10 +92,10 @@ export function AiTutorPanel(props: Props) {
 
   const localExplanation = (): string => {
     const diag = gradeResult?.diagnostics[0];
-    if (diag && questionQ001.localDemoExplanations[diag.code]) {
-      return questionQ001.localDemoExplanations[diag.code];
+    if (diag && question.localDemoExplanations[diag.code]) {
+      return question.localDemoExplanations[diag.code];
     }
-    return questionQ001.localDemoExplanations.all_correct;
+    return question.localDemoExplanations.all_correct ?? '本题判题完成，请结合诊断结果继续检查投影关系。';
   };
 
   const handleSend = async () => {
@@ -105,9 +109,12 @@ export function AiTutorPanel(props: Props) {
     if (chatMode === 'socratic') socraticCount.current += 1;
     try {
       const res = await postChat({
-        questionId: questionQ001.id,
-        title: questionQ001.title,
-        knowledgePoints: questionQ001.knowledgePoints,
+        questionId: question.id,
+        title: question.title,
+        projectionMethod: question.projectionMethod,
+        targetView: question.targetView,
+        maxScore: question.maxScore,
+        knowledgePoints: question.knowledgePoints,
         viewsSummary: summarizeViews(),
         studentLineSummary: summarizeLines(studentLines),
         grade: submitted && gradeResult
@@ -142,7 +149,7 @@ export function AiTutorPanel(props: Props) {
 
   /** 千问不可用时的本地苏格拉底回退：按数据包 hints 分级递进 */
   const localSocraticHint = (): string => {
-    const hints = questionQ001.hints;
+    const hints = question.hints;
     if (hints.length === 0) return fallbackTip();
     const idx = Math.min(socraticCount.current - 1, hints.length - 1);
     const h = hints[idx];
@@ -157,10 +164,15 @@ export function AiTutorPanel(props: Props) {
     return '千问暂时不可用，请稍后重试，或先在本地演示模式下继续绘图。';
   };
 
-  const summarizeViews = () => ({
-    top: questionQ001.givenViews.top.map((e) => `${e.id}:${e.lineType}@${JSON.stringify(e.type === 'circle' ? [e.center, e.radius] : [e.start, e.end])}`),
-    left: questionQ001.givenViews.left.map((e) => `${e.id}:${e.lineType}@${JSON.stringify(e.type === 'circle' ? [e.center, e.radius] : [e.start, e.end])}`),
-  });
+  const summarizeViews = (): Record<string, string[]> =>
+    Object.fromEntries(
+      Object.entries(question.givenViews).map(([view, entities]) => [
+        view,
+        (entities ?? []).map(
+          (e) => `${e.id}:${e.lineType}@${JSON.stringify(e.type === 'circle' ? [e.center, e.radius] : [e.start, e.end])}`,
+        ),
+      ]),
+    );
 
   const online = aiOnline === true;
 
@@ -236,7 +248,7 @@ export function AiTutorPanel(props: Props) {
                 {q}
               </button>
             ))
-          : questionQ001.suggestedQuestions.map((q) => (
+          : question.suggestedQuestions.map((q) => (
               <button key={q} className="suggest-chip" onClick={() => { setInput(q); }}>
                 {q}
               </button>

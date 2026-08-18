@@ -1,11 +1,26 @@
 // 电子画板：SVG 网格 + 画线/画圆/矩形/选择/橡皮擦/撤销/重做/清空 + 判题颜色 + 标准答案叠加
 import { useEffect, useMemo, useRef, useState, useCallback } from 'react';
-import type { DrawingCircle, DrawingEntity, DrawingLine, GradeResult, LineType, ToolName } from '../types/drawing';
+import { Maximize2, ZoomIn, ZoomOut } from 'lucide-react';
+import type { DrawingCircle, DrawingEntity, DrawingLine, GradeResult, LineType, Question, ToolName } from '../types/drawing';
 import { snapPoint, dist } from '../geometry/lineUtils';
-import { questionQ001 } from '../data/questionQ001';
+import { buildStudentFeatureMap } from '../geometry/featureLinks';
+import { svgToWorld, worldToSvg } from '../geometry/canvasCoordinates';
+import {
+  clampWorldPoint,
+  fitViewport,
+  isInsideWorldBounds,
+  MAX_CANVAS_ZOOM,
+  maxCircleRadius,
+  MIN_CANVAS_ZOOM,
+  panViewport,
+  viewportZoom,
+  zoomViewport,
+  type CanvasViewport,
+} from '../geometry/canvasViewport';
 import { LineToolbar } from './LineToolbar';
 
 interface Props {
+  question: Question;
   entities: DrawingEntity[];
   tool: ToolName;
   onToolChange: (t: ToolName) => void;
@@ -19,6 +34,7 @@ interface Props {
   highlightStudentId: string | null;
   hoverFeatureId: string | null;
   onHoverFeature: (featureId: string | null) => void;
+  onSelectFeature: (featureId: string) => void;
 }
 
 interface Pt {
@@ -26,11 +42,16 @@ interface Pt {
   y: number;
 }
 
-const Q = questionQ001;
-const bounds = Q.bounds.front;
 const MARGIN = 15;
 const SCALE = 4; // px per mm
 const SNAP_TOL = 3; // 端点吸附容差（世界单位 mm）
+const LINK_HIGHLIGHT = '#0284c7';
+
+interface PanSession {
+  clientX: number;
+  clientY: number;
+  viewport: CanvasViewport;
+}
 
 function makeId(): string {
   return `s-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 7)}`;
@@ -83,6 +104,7 @@ function isLineTool(t: ToolName): boolean {
 
 export function DrawingCanvas(props: Props) {
   const {
+    question: Q,
     entities,
     tool,
     onToolChange,
@@ -96,44 +118,83 @@ export function DrawingCanvas(props: Props) {
     highlightStudentId,
     hoverFeatureId,
     onHoverFeature,
+    onSelectFeature,
   } = props;
 
+  const bounds = Q.bounds[Q.targetView];
+  const width = (bounds.maxX - bounds.minX + MARGIN * 2) * SCALE;
+  const height = (bounds.maxY - bounds.minY + MARGIN * 2) * SCALE;
+  const canvasSize = useMemo(() => ({ width, height }), [width, height]);
+
   const svgRef = useRef<SVGSVGElement>(null);
+  const spacePressedRef = useRef(false);
+  const suppressNextClickRef = useRef(false);
   const [draft, setDraft] = useState<Pt | null>(null);
   const [preview, setPreview] = useState<Pt | null>(null);
   const [mouseWorld, setMouseWorld] = useState<Pt | null>(null);
+  const [viewport, setViewport] = useState<CanvasViewport>(() => fitViewport(canvasSize));
+  const [panSession, setPanSession] = useState<PanSession | null>(null);
+  const zoom = viewportZoom(viewport, canvasSize);
 
-  const width = (bounds.maxX - bounds.minX + MARGIN * 2) * SCALE;
-  const height = (bounds.maxY - bounds.minY + MARGIN * 2) * SCALE;
+  useEffect(() => {
+    setViewport(fitViewport(canvasSize));
+  }, [Q.id, Q.targetView, canvasSize]);
 
   const toScreen = useCallback((wx: number, wy: number): Pt => {
-    return {
-      x: (wx - bounds.minX + MARGIN) * SCALE,
-      y: height - (wy - bounds.minY + MARGIN) * SCALE,
-    };
-  }, [height]);
+    return worldToSvg(
+      { x: wx, y: wy },
+      { bounds, height, margin: MARGIN, scale: SCALE },
+    );
+  }, [bounds.minX, bounds.minY, height]);
 
-  const fromEvent = useCallback((e: React.MouseEvent): Pt => {
+  const clientToSvg = useCallback((clientX: number, clientY: number): Pt => {
     const svg = svgRef.current!;
-    const rect = svg.getBoundingClientRect();
-    const vx = ((e.clientX - rect.left) / rect.width) * width;
-    const vy = ((e.clientY - rect.top) / rect.height) * height;
-    const wx = bounds.minX - MARGIN + vx / SCALE;
-    const wy = bounds.minY - MARGIN + (height - vy) / SCALE;
-    const [sx, sy] = snapPoint([wx, wy], Q.snapGrid);
-    return { x: sx, y: sy };
-  }, [width, height]);
+    const screenMatrix = svg.getScreenCTM();
+    if (!screenMatrix) return { x: 0, y: 0 };
 
-  // Esc 取消当前绘制的草稿
+    // 使用浏览器提供的 SVG 坐标逆变换，正确处理响应式缩放和留白。
+    const screenPoint = svg.createSVGPoint();
+    screenPoint.x = clientX;
+    screenPoint.y = clientY;
+    const localPoint = screenPoint.matrixTransform(screenMatrix.inverse());
+    return { x: localPoint.x, y: localPoint.y };
+  }, []);
+
+  const eventToWorld = useCallback((e: React.MouseEvent): Pt => {
+    const localPoint = clientToSvg(e.clientX, e.clientY);
+    return svgToWorld(
+      localPoint,
+      { bounds, height, margin: MARGIN, scale: SCALE },
+    );
+  }, [bounds, clientToSvg, height]);
+
+  const snapWorldPoint = useCallback((point: Pt): Pt => {
+    const bounded = clampWorldPoint(point, bounds);
+    const [x, y] = snapPoint([bounded.x, bounded.y], Q.snapGrid);
+    return clampWorldPoint({ x, y }, bounds);
+  }, [Q.snapGrid, bounds]);
+
+  // Esc 取消草稿；按住空格拖动画板。
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         setDraft(null);
         setPreview(null);
       }
+      if (e.code === 'Space' && !isTextInput(e.target)) {
+        spacePressedRef.current = true;
+        e.preventDefault();
+      }
+    };
+    const onKeyUp = (e: KeyboardEvent) => {
+      if (e.code === 'Space') spacePressedRef.current = false;
     };
     window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
+    window.addEventListener('keyup', onKeyUp);
+    return () => {
+      window.removeEventListener('keydown', onKey);
+      window.removeEventListener('keyup', onKeyUp);
+    };
   }, []);
 
   const gridLines = useMemo(() => {
@@ -153,7 +214,7 @@ export function DrawingCanvas(props: Props) {
       lines.push({ x1: a.x, y1: a.y, x2: b.x, y2: b.y });
     }
     return lines;
-  }, [toScreen]);
+  }, [bounds.maxX, bounds.maxY, bounds.minX, bounds.minY, Q.snapGrid, toScreen]);
 
   // 判题后每条学生图元的状态颜色（圆不计分，保持默认色）
   const colorMap = useMemo(() => {
@@ -167,7 +228,39 @@ export function DrawingCanvas(props: Props) {
       }
     }
     return map;
-  }, [gradeResult]);
+  }, [Q.colors.correct, Q.colors.extra, Q.colors.wrong, gradeResult]);
+
+  // 判题后把学生线关联回标准答案的 featureId，用于二维—三维联动高亮。
+  const studentFeatureMap = useMemo(() => {
+    return buildStudentFeatureMap(Q.answerLines, gradeResult);
+  }, [Q.answerLines, gradeResult]);
+
+  const changeZoom = useCallback((nextZoom: number, anchor?: Pt) => {
+    setViewport((current) => zoomViewport(
+      current,
+      canvasSize,
+      nextZoom,
+      anchor ?? { x: current.x + current.width / 2, y: current.y + current.height / 2 },
+    ));
+  }, [canvasSize]);
+
+  const handleWheel = useCallback((event: React.WheelEvent<SVGSVGElement>) => {
+    event.preventDefault();
+    const anchor = clientToSvg(event.clientX, event.clientY);
+    const factor = event.deltaY < 0 ? 1.18 : 1 / 1.18;
+    changeZoom(zoom * factor, anchor);
+  }, [changeZoom, clientToSvg, zoom]);
+
+  const handleMouseDown = useCallback((event: React.MouseEvent<SVGSVGElement>) => {
+    if (event.button !== 1 && !(event.button === 0 && spacePressedRef.current)) return;
+    event.preventDefault();
+    setPanSession({ clientX: event.clientX, clientY: event.clientY, viewport });
+  }, [viewport]);
+
+  const finishPan = useCallback(() => {
+    if (panSession) suppressNextClickRef.current = true;
+    setPanSession(null);
+  }, [panSession]);
 
   // 漏画的标准线（提交后以蓝色半透明显示）
   const missingLines = useMemo(() => {
@@ -177,18 +270,33 @@ export function DrawingCanvas(props: Props) {
       if (d.answerEntityId) matched.add(d.answerEntityId);
     }
     return Q.answerLines.filter((l) => !matched.has(l.id));
-  }, [submitted, gradeResult]);
+  }, [Q.answerLines, gradeResult, submitted]);
 
   const handleMouseMove = useCallback(
     (e: React.MouseEvent) => {
-      const w = fromEvent(e);
-      setMouseWorld(w);
+      if (panSession) {
+        const svg = svgRef.current;
+        if (!svg) return;
+        const rect = svg.getBoundingClientRect();
+        const deltaX = -((e.clientX - panSession.clientX) * panSession.viewport.width) / rect.width;
+        const deltaY = -((e.clientY - panSession.clientY) * panSession.viewport.height) / rect.height;
+        setViewport(panViewport(panSession.viewport, canvasSize, deltaX, deltaY));
+        return;
+      }
+      const rawPoint = eventToWorld(e);
+      const boundedPoint = clampWorldPoint(rawPoint, bounds);
+      const snappedPoint = snapWorldPoint(boundedPoint);
+      setMouseWorld(isInsideWorldBounds(rawPoint, bounds) ? rawPoint : null);
       if (draft) {
         // 绘制过程中对预览点做端点吸附，便于线段拼接
-        setPreview(isLineTool(tool) || tool === 'circle' || tool === 'rect' ? snapToEndpoint(w, entities) : w);
+        setPreview(
+          isLineTool(tool) || tool === 'circle' || tool === 'rect'
+            ? clampWorldPoint(snapToEndpoint(snappedPoint, entities), bounds)
+            : snappedPoint,
+        );
       }
     },
-    [draft, fromEvent, tool, entities],
+    [bounds, canvasSize, draft, entities, eventToWorld, panSession, snapWorldPoint, tool],
   );
 
   const finishDraft = useCallback(
@@ -209,7 +317,10 @@ export function DrawingCanvas(props: Props) {
           onChange([...entities, nl]);
         }
       } else if (tool === 'circle') {
-        const radius = dist([draft!.x, draft!.y], [p.x, p.y]);
+        const radius = Math.min(
+          dist([draft!.x, draft!.y], [p.x, p.y]),
+          maxCircleRadius(draft!, bounds),
+        );
         if (radius > 0.1) {
           const nc: DrawingCircle = {
             id: makeId(),
@@ -251,16 +362,22 @@ export function DrawingCanvas(props: Props) {
       setDraft(null);
       setPreview(null);
     },
-    [tool, draft, entities, onChange],
+    [tool, draft, entities, onChange, bounds],
   );
 
   const handleClick = useCallback(
     (e: React.MouseEvent) => {
-      const p = fromEvent(e);
+      if (suppressNextClickRef.current) {
+        suppressNextClickRef.current = false;
+        return;
+      }
+      const rawPoint = eventToWorld(e);
+      if (!isInsideWorldBounds(rawPoint, bounds)) return;
+      const p = tool === 'select' || tool === 'eraser' ? rawPoint : snapWorldPoint(rawPoint);
       if (tool === 'select') {
         // 就近选择图元
         let bestId: string | null = null;
-        let bestD = 8 / SCALE; // 选择容差（世界单位）
+        let bestD = 8 / (SCALE * zoom); // 保持屏幕选择容差稳定
         for (const ent of entities) {
           const d = distToEntity(p, ent);
           if (d < bestD) {
@@ -274,7 +391,7 @@ export function DrawingCanvas(props: Props) {
       if (tool === 'eraser') {
         // 橡皮擦：点选最近线段/圆删除
         let bestId: string | null = null;
-        let bestD = 8 / SCALE;
+        let bestD = 8 / (SCALE * zoom);
         for (const ent of entities) {
           const d = distToEntity(p, ent);
           if (d < bestD) {
@@ -286,7 +403,9 @@ export function DrawingCanvas(props: Props) {
         return;
       }
       // 绘制类工具：第一次点击定锚点，第二次点击成形
-      const sp = isLineTool(tool) || tool === 'circle' || tool === 'rect' ? snapToEndpoint(p, entities) : p;
+      const sp = isLineTool(tool) || tool === 'circle' || tool === 'rect'
+        ? clampWorldPoint(snapToEndpoint(p, entities), bounds)
+        : p;
       if (!draft) {
         setDraft(sp);
         setPreview(sp);
@@ -294,7 +413,7 @@ export function DrawingCanvas(props: Props) {
         finishDraft(sp);
       }
     },
-    [tool, draft, entities, onChange, onSelect, fromEvent, finishDraft],
+    [bounds, tool, draft, entities, onChange, onSelect, eventToWorld, finishDraft, snapWorldPoint, zoom],
   );
 
   const renderLine = (
@@ -316,7 +435,7 @@ export function DrawingCanvas(props: Props) {
         y1={a.y}
         x2={b.x}
         y2={b.y}
-        stroke={color}
+        stroke={emphasized ? LINK_HIGHLIGHT : color}
         strokeWidth={emphasized ? strokeWidth + 2 : strokeWidth}
         strokeDasharray={dash}
         opacity={opacity}
@@ -332,6 +451,8 @@ export function DrawingCanvas(props: Props) {
     color: string,
     strokeWidth: number,
     emphasized = false,
+    onEnter?: () => void,
+    onLeave?: () => void,
   ) => {
     const c = toScreen(circle.center[0], circle.center[1]);
     return (
@@ -340,10 +461,12 @@ export function DrawingCanvas(props: Props) {
         cx={c.x}
         cy={c.y}
         r={circle.radius * SCALE}
-        stroke={color}
+        stroke={emphasized ? LINK_HIGHLIGHT : color}
         strokeWidth={emphasized ? strokeWidth + 2 : strokeWidth}
         strokeDasharray={dashFor(circle.lineType)}
         fill="none"
+        onMouseEnter={onEnter}
+        onMouseLeave={onLeave}
         className={emphasized ? 'draw-line draw-line--hl' : 'draw-line'}
       />
     );
@@ -366,20 +489,49 @@ export function DrawingCanvas(props: Props) {
     ];
   }, [tool, draft, preview, toScreen]);
 
+  const sheetTopLeft = toScreen(bounds.minX, bounds.maxY);
+  const sheetWidth = (bounds.maxX - bounds.minX) * SCALE;
+  const sheetHeight = (bounds.maxY - bounds.minY) * SCALE;
+  const clipId = `drawing-area-${Q.id}`;
+
   return (
     <div className="canvas-wrap">
-      <LineToolbar tool={tool} onToolChange={onToolChange} />
+      <div className="canvas-toolbar">
+        <LineToolbar tool={tool} onToolChange={onToolChange} />
+        <div className="canvas-view-controls" role="toolbar" aria-label="画板缩放">
+          <button className="tool-btn" type="button" onClick={() => changeZoom(zoom / 1.25)} disabled={zoom <= MIN_CANVAS_ZOOM} title="缩小画板">
+            <ZoomOut size={15} />
+          </button>
+          <span>{Math.round(zoom * 100)}%</span>
+          <button className="tool-btn" type="button" onClick={() => changeZoom(zoom * 1.25)} disabled={zoom >= MAX_CANVAS_ZOOM} title="放大画板">
+            <ZoomIn size={15} />
+          </button>
+          <button className="tool-btn" type="button" onClick={() => setViewport(fitViewport(canvasSize))} disabled={zoom === 1} title="适合画板">
+            <Maximize2 size={15} />
+          </button>
+        </div>
+      </div>
       <svg
         ref={svgRef}
-        className={`drawing-svg${tool === 'eraser' ? ' drawing-svg--eraser' : ''}`}
+        className={`drawing-svg${tool === 'eraser' ? ' drawing-svg--eraser' : ''}${panSession ? ' drawing-svg--panning' : ''}`}
         width="100%"
         style={{ aspectRatio: `${width} / ${height}` }}
-        viewBox={`0 0 ${width} ${height}`}
+        viewBox={`${viewport.x} ${viewport.y} ${viewport.width} ${viewport.height}`}
+        onWheel={handleWheel}
+        onMouseDown={handleMouseDown}
         onMouseMove={handleMouseMove}
+        onMouseUp={finishPan}
         onClick={handleClick}
-        onMouseLeave={() => setMouseWorld(null)}
+        onMouseLeave={() => { setMouseWorld(null); finishPan(); }}
       >
-        <rect x={0} y={0} width={width} height={height} className="canvas-bg" />
+        <defs>
+          <clipPath id={clipId}>
+            <rect x={sheetTopLeft.x} y={sheetTopLeft.y} width={sheetWidth} height={sheetHeight} />
+          </clipPath>
+        </defs>
+        <rect x={0} y={0} width={width} height={height} className="canvas-viewport-bg" />
+        <rect x={sheetTopLeft.x} y={sheetTopLeft.y} width={sheetWidth} height={sheetHeight} className="canvas-sheet" />
+        <g clipPath={`url(#${clipId})`}>
         {gridLines.map((g, i) => (
           <line
             key={i}
@@ -403,13 +555,17 @@ export function DrawingCanvas(props: Props) {
                 y1={a.y}
                 x2={b.x}
                 y2={b.y}
-                stroke={hovered ? '#f59e0b' : Q.colors.overlay}
+                stroke={hovered ? LINK_HIGHLIGHT : Q.colors.overlay}
                 strokeWidth={hovered ? 4 : 2.5}
                 strokeDasharray={dashFor(l.lineType)}
                 opacity={overlayOpacity}
                 pointerEvents="auto"
                 onMouseEnter={() => onHoverFeature(l.featureId)}
                 onMouseLeave={() => onHoverFeature(null)}
+                onClick={(event) => {
+                  event.stopPropagation();
+                  onSelectFeature(l.featureId);
+                }}
               />
             );
           })}
@@ -417,7 +573,7 @@ export function DrawingCanvas(props: Props) {
         {missingLines.map((l) =>
           renderLine(
             l,
-            hoverFeatureId === l.featureId ? '#f59e0b' : Q.colors.missing,
+            hoverFeatureId === l.featureId ? LINK_HIGHLIGHT : Q.colors.missing,
             2.5,
             dashFor(l.lineType),
             0.55,
@@ -427,33 +583,43 @@ export function DrawingCanvas(props: Props) {
           ),
         )}
         {/* 学生图元 */}
-        {entities.map((ent) =>
-          ent.type === 'line'
+        {entities.map((ent) => {
+          const linkedFeatureId = ent.featureId || studentFeatureMap[ent.id] || '';
+          const emphasized =
+            selectedId === ent.id ||
+            highlightStudentId === ent.id ||
+            (hoverFeatureId !== null && linkedFeatureId === hoverFeatureId);
+          const onEnter = linkedFeatureId ? () => onHoverFeature(linkedFeatureId) : undefined;
+          const onLeave = linkedFeatureId ? () => onHoverFeature(null) : undefined;
+          return ent.type === 'line'
             ? renderLine(
                 ent,
                 colorMap[ent.id] ?? '#1e293b',
                 ent.lineType === 'visible' ? 1.8 : 1.4,
                 dashFor(ent.lineType),
                 1,
-                selectedId === ent.id ||
-                  highlightStudentId === ent.id ||
-                  (hoverFeatureId !== null && ent.featureId === hoverFeatureId),
+                emphasized,
+                onEnter,
+                onLeave,
               )
             : renderCircle(
                 ent,
                 colorMap[ent.id] ?? '#1e293b',
                 ent.lineType === 'visible' ? 1.8 : 1.4,
-                selectedId === ent.id ||
-                  highlightStudentId === ent.id ||
-                  (hoverFeatureId !== null && ent.featureId === hoverFeatureId),
-              ),
-        )}
+                emphasized,
+                onEnter,
+                onLeave,
+              );
+        })}
         {/* 正在绘制的预览 */}
         {draft && preview && tool === 'circle' && (
           <circle
             cx={toScreen(draft.x, draft.y).x}
             cy={toScreen(draft.x, draft.y).y}
-            r={Math.max(0.5, dist([draft.x, draft.y], [preview.x, preview.y]) * SCALE)}
+            r={Math.max(0.5, Math.min(
+              dist([draft.x, draft.y], [preview.x, preview.y]),
+              maxCircleRadius(draft, bounds),
+            ) * SCALE)}
             className="preview-line"
             fill="none"
             pointerEvents="none"
@@ -481,32 +647,38 @@ export function DrawingCanvas(props: Props) {
         {mouseWorld && (
           <g opacity={0.5}>
             <line
-              x1={toScreen(mouseWorld.x, mouseWorld.y).x - 8}
+              x1={toScreen(mouseWorld.x, mouseWorld.y).x - 8 / zoom}
               y1={toScreen(mouseWorld.x, mouseWorld.y).y}
-              x2={toScreen(mouseWorld.x, mouseWorld.y).x + 8}
+              x2={toScreen(mouseWorld.x, mouseWorld.y).x + 8 / zoom}
               y2={toScreen(mouseWorld.x, mouseWorld.y).y}
               stroke="#334155"
             />
             <line
               x1={toScreen(mouseWorld.x, mouseWorld.y).x}
-              y1={toScreen(mouseWorld.x, mouseWorld.y).y - 8}
+              y1={toScreen(mouseWorld.x, mouseWorld.y).y - 8 / zoom}
               x2={toScreen(mouseWorld.x, mouseWorld.y).x}
-              y2={toScreen(mouseWorld.x, mouseWorld.y).y + 8}
+              y2={toScreen(mouseWorld.x, mouseWorld.y).y + 8 / zoom}
               stroke="#334155"
             />
           </g>
         )}
+        </g>
       </svg>
       <div className="canvas-status">
         <span>工具：{toolName(tool)}</span>
         <span>线型：{lineTypeName(tool)}</span>
+        <span>缩放：{Math.round(zoom * 100)}%</span>
         <span>
-          坐标：{mouseWorld ? `(${mouseWorld.x}, ${mouseWorld.y}) mm` : '—'}
+          坐标：{mouseWorld ? `(${mouseWorld.x.toFixed(1)}, ${mouseWorld.y.toFixed(1)}) mm` : '—'}
         </span>
-        <span>操作：Delete 删除选中 · Ctrl+Z 撤销 · Ctrl+Shift+Z 重做 · Esc 取消</span>
+        <span>操作：滚轮缩放 · 空格/中键拖动 · Delete 删除 · Ctrl+Z 撤销 · Esc 取消</span>
       </div>
     </div>
   );
+}
+
+function isTextInput(target: EventTarget | null): boolean {
+  return target instanceof HTMLInputElement || target instanceof HTMLTextAreaElement || target instanceof HTMLSelectElement;
 }
 
 function toolName(t: ToolName): string {

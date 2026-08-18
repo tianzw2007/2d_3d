@@ -3,7 +3,6 @@ import type {
   DrawingCircle,
   DrawingEntity,
   DrawingLine,
-  ErrorCode,
   FeatureInfo,
   Hint,
   LineType,
@@ -17,8 +16,7 @@ import frontJson from './q001/front.json';
 import topJson from './q001/top.json';
 import leftJson from './q001/left.json';
 import featureMapJson from './q001/feature-map.json';
-import correctJson from './q001/correct-front.json';
-import wrongJson from './q001/wrong-front.json';
+import correctJson from './q001/correct-left.json';
 import hintsJson from './q001/hints.json';
 
 interface RawEntity {
@@ -90,6 +88,15 @@ function convertEntity(raw: RawEntity): DrawingEntity {
 const frontEntities = (frontJson as unknown as RawView).entities.map(convertEntity);
 const topEntities = (topJson as unknown as RawView).entities.map(convertEntity);
 const leftEntities = (leftJson as unknown as RawView).entities.map(convertEntity);
+const leftAnswerLines = leftEntities.filter((e) => e.type === 'line') as DrawingLine[];
+
+function lineGeometryKey(line: DrawingLine): string {
+  const points = [line.start, line.end]
+    .map(([x, y]) => `${x},${y}`)
+    .sort()
+    .join('|');
+  return `${line.lineType}:${points}`;
+}
 
 const features = (featureMapJson as unknown as { features: RawFeature[] }).features.map((f) => {
   const info: FeatureInfo = {
@@ -125,29 +132,18 @@ const suggestedQuestions = (hintsJson as unknown as {
   suggested_questions: string[];
 }).suggested_questions;
 
-const wrongSample = (wrongJson as unknown as {
-  student_entities: RawEntity[];
-}).student_entities.map(convertEntity).filter((e) => e.type === 'line') as DrawingLine[];
-
-const wrongDiagnostics = (wrongJson as unknown as {
-  expected_diagnostics: Array<{
-    code: ErrorCode;
-    student_entity_id?: string;
-    answer_entity_id?: string;
-    feature_id: string;
-    label: string;
-  }>;
-}).expected_diagnostics.map((d) => ({
-  code: d.code,
-  studentEntityId: d.student_entity_id,
-  answerEntityId: d.answer_entity_id,
-  featureId: d.feature_id,
-  label: d.label,
-}));
-
+const answerByGeometry = new Map(leftAnswerLines.map((line) => [lineGeometryKey(line), line]));
 const correctSample = (correctJson as unknown as {
   student_entities: RawEntity[];
-}).student_entities.map(convertEntity).filter((e) => e.type === 'line') as DrawingLine[];
+}).student_entities
+  .map(convertEntity)
+  .filter((e) => e.type === 'line')
+  .map((line) => {
+    const answer = answerByGeometry.get(lineGeometryKey(line));
+    return answer
+      ? { ...line, featureId: answer.featureId, label: answer.label, scoreWeight: answer.scoreWeight }
+      : line;
+  }) as DrawingLine[];
 
 const bounds: Record<ViewName, { minX: number; minY: number; maxX: number; maxY: number }> = {
   front: (() => {
@@ -189,17 +185,18 @@ const dimensions = dimensionsJson as unknown as {
 
 export const questionQ001: Question = {
   id: 'Q001',
-  title: '空心圆筒方孔凸台——作主视图',
+  title: '空心圆筒方孔凸台——作左视图',
   projectionMethod: 'first_angle',
   unit: 'mm',
-  instruction: '根据俯视图和左视图，在电子画板中补画主视图。',
+  instruction: '根据左上主视图和左下俯视图，在电子画板中补画右上方的左视图。',
+  teachingNote: '左上和左下是已知视图，右上为标准答案位置。绘制时用高平齐、宽相等确定左视图轮廓和孔的虚线。',
   knowledgePoints: question.knowledge_points,
   givenViews: {
+    front: frontEntities,
     top: topEntities,
-    left: leftEntities,
   },
-  targetView: 'front',
-  answerLines: frontEntities.filter((e) => e.type === 'line') as DrawingLine[],
+  targetView: 'left',
+  answerLines: leftAnswerLines,
   tolerance: question.grading.endpoint_tolerance_mm,
   snapGrid: question.grading.snap_grid_mm || dimensions.drawing.grid_mm,
   positionErrorThreshold: question.grading.position_error_threshold_mm,
@@ -211,8 +208,6 @@ export const questionQ001: Question = {
   localDemoExplanations,
   suggestedQuestions,
   correctSample,
-  wrongSample,
-  expectedWrongDiagnostics: wrongDiagnostics,
   colors: {
     correct: question.display.correct_color,
     wrong: question.display.wrong_color,

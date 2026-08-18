@@ -84,15 +84,15 @@ describe('gradeDrawing', () => {
     expect(result.diagnostics).toHaveLength(0);
   });
 
-  it('典型错误样例产生预期诊断', () => {
-    const result = gradeDrawing(questionQ001.wrongSample, questionQ001.answerLines, opts);
-    const codes = result.diagnostics.map((d) => d.code).sort();
-    expect(codes).toEqual(
-      ['extra_line', 'missing_line', 'missing_line', 'wrong_line_type', 'wrong_position'].sort(),
+  it('内孔上虚线不与凸台底部实线重合', () => {
+    const bossBottom = questionQ001.answerLines.find((item) => item.id === 'L-V09');
+    const boreTopSegments = questionQ001.answerLines.filter((item) =>
+      ['L-H02', 'L-H03'].includes(item.id),
     );
-    // 预期诊断项一一对应
-    for (const exp of questionQ001.expectedWrongDiagnostics) {
-      expect(result.diagnostics.some((d) => d.code === exp.code)).toBe(true);
-    }
+
+    expect(bossBottom?.start[1]).toBe(30);
+    expect(boreTopSegments).toHaveLength(2);
+    expect(boreTopSegments.every((item) => item.start[1] === 35 && item.end[1] === 35)).toBe(true);
   });
+
 });
