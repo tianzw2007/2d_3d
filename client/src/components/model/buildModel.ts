@@ -5,7 +5,7 @@ import {
   createRecessWallAtX,
   createRecessWallAtZ,
 } from './openedTubeGeometry';
-import { createSquareBossGeometry } from './bossGeometry';
+import { createSquareBossSurfaceGeometries } from './bossGeometry';
 
 export interface ModelPartSpec {
   nodeName: string;
@@ -83,21 +83,31 @@ export function buildModelParts(): ModelPartSpec[] {
     materialColor: CYLINDER_COLOR,
   });
 
-  // 凸台是一个完整的带孔拉伸体，不再由四块盒子拼接。
-  parts.push({
-    nodeName: 'boss_body',
-    geometry: createSquareBossGeometry({
-      outerSizeX: 100,
-      outerSizeZ: 80,
-      openingSizeX: 50,
-      openingSizeZ: 50,
-      topY: bossTopY,
-      cylinderRadius: outerRadius,
-    }),
-    materialColor: BOSS_COLOR,
-    // 顶面由多个共面区域组成；自动描边会把内部拓扑边误画成黑色拼缝。
-    showEdges: false,
+  // 凸台仍是同一实体，但按真实表面拆为独立网格，供二维线框精确高亮。
+  const bossSurfaces = createSquareBossSurfaceGeometries({
+    outerSizeX: 100,
+    outerSizeZ: 80,
+    openingSizeX: 50,
+    openingSizeZ: 50,
+    topY: bossTopY,
+    cylinderRadius: outerRadius,
   });
+  const bossParts: Array<[string, THREE.BufferGeometry]> = [
+    ['boss_top_surface', bossSurfaces.top],
+    ['boss_end_left_surface', bossSurfaces.endLeft],
+    ['boss_end_right_surface', bossSurfaces.endRight],
+    ['boss_side_negative_z_surface', bossSurfaces.sideNegativeZ],
+    ['boss_side_positive_z_surface', bossSurfaces.sidePositiveZ],
+  ];
+  for (const [nodeName, geometry] of bossParts) {
+    parts.push({
+      nodeName,
+      geometry,
+      materialColor: BOSS_COLOR,
+      // 共面顶面和表面接缝不使用自动描边，避免出现内部黑色拼缝。
+      showEdges: false,
+    });
+  }
 
   // 方孔内壁从凸台顶面一直延伸到圆筒内孔，底边随内孔圆弧变化。
   const recessWalls: Array<[string, THREE.BufferGeometry]> = [

@@ -4,6 +4,7 @@ import type {
   DrawingEntity,
   DrawingLine,
   FeatureInfo,
+  HighlightGroup,
   Hint,
   LineType,
   Question,
@@ -16,6 +17,7 @@ import frontJson from './q001/front.json';
 import topJson from './q001/top.json';
 import leftJson from './q001/left.json';
 import featureMapJson from './q001/feature-map.json';
+import highlightMapJson from './q001/highlight-map.json';
 import correctJson from './q001/correct-left.json';
 import hintsJson from './q001/hints.json';
 
@@ -98,6 +100,15 @@ function lineGeometryKey(line: DrawingLine): string {
   return `${line.lineType}:${points}`;
 }
 
+interface RawHighlightGroup {
+  id: string;
+  label: string;
+  feature_id: string;
+  view: ViewName;
+  entity_ids: string[];
+  model_node_ids: string[];
+}
+
 const features = (featureMapJson as unknown as { features: RawFeature[] }).features.map((f) => {
   const info: FeatureInfo = {
     featureId: f.feature_id,
@@ -111,6 +122,17 @@ const features = (featureMapJson as unknown as { features: RawFeature[] }).featu
 
 const featureMap: Record<string, string[]> = {};
 for (const f of features) featureMap[f.featureId] = f.modelNodeIds;
+
+const highlightGroups = (highlightMapJson as unknown as {
+  highlight_groups: RawHighlightGroup[];
+}).highlight_groups.map((group): HighlightGroup => ({
+  id: group.id,
+  label: group.label,
+  featureId: group.feature_id,
+  view: group.view,
+  entityIds: group.entity_ids,
+  modelNodeIds: group.model_node_ids,
+}));
 
 const hints = (hintsJson as unknown as { hints: RawHint[] }).hints.map((h) => {
   const hint: Hint = {
@@ -196,6 +218,7 @@ export const questionQ001: Question = {
     top: topEntities,
   },
   targetView: 'left',
+  answerEntities: leftEntities,
   answerLines: leftAnswerLines,
   tolerance: question.grading.endpoint_tolerance_mm,
   snapGrid: question.grading.snap_grid_mm || dimensions.drawing.grid_mm,
@@ -204,6 +227,7 @@ export const questionQ001: Question = {
   bounds,
   featureMap,
   features,
+  highlightGroups,
   hints,
   localDemoExplanations,
   suggestedQuestions,
@@ -229,3 +253,48 @@ export const q001RawData = {
   localDemoExplanations,
   suggestedQuestions,
 };
+
+const VIEW_LABELS: Record<ViewName, string> = {
+  front: '主视图',
+  top: '俯视图',
+  left: '左视图',
+};
+
+const ALL_VIEW_ENTITIES: Record<ViewName, DrawingEntity[]> = {
+  front: frontEntities,
+  top: topEntities,
+  left: leftEntities,
+};
+
+/**
+ * 根据本次上传的任意两个视图，生成同一道题的练习变体。
+ * 源 JSON 中作为已知图的图元权重为 0；成为答案时在这里统一赋予有效权重。
+ */
+export function createQ001ViewVariant(givenViews: readonly ViewName[]): Question {
+  const uniqueViews = Array.from(new Set(givenViews));
+  if (uniqueViews.length !== 2) throw new Error('必须提供两个不同的已知视图');
+  const targetView = (['front', 'top', 'left'] as ViewName[]).find((view) => !uniqueViews.includes(view));
+  if (!targetView) throw new Error('无法确定缺失视图');
+
+  const sourceAnswer = ALL_VIEW_ENTITIES[targetView];
+  const defaultWeight = question.grading.max_score / sourceAnswer.length;
+  const answerEntities = sourceAnswer.map((entity) => ({
+    ...entity,
+    scoreWeight: entity.scoreWeight > 0 ? entity.scoreWeight : defaultWeight,
+  }));
+  const answerLines = answerEntities.filter((entity): entity is DrawingLine => entity.type === 'line');
+  const selectedGivenViews: Partial<Record<ViewName, DrawingEntity[]>> = {};
+  for (const view of uniqueViews) selectedGivenViews[view] = ALL_VIEW_ENTITIES[view];
+
+  return {
+    ...questionQ001,
+    title: `空心圆筒方孔凸台——作${VIEW_LABELS[targetView]}`,
+    instruction: `根据已上传并识别出的${uniqueViews.map((view) => VIEW_LABELS[view]).join('和')}，在电子画板中补画${VIEW_LABELS[targetView]}。`,
+    teachingNote: `当前缺失的是${VIEW_LABELS[targetView]}。画板标准答案、判题范围和答案叠加已同步切换。`,
+    givenViews: selectedGivenViews,
+    targetView,
+    answerEntities,
+    answerLines,
+    correctSample: answerEntities.map((entity) => ({ ...entity, id: `sample-${entity.id}` })),
+  };
+}

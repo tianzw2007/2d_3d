@@ -3,7 +3,7 @@ import { useEffect, useMemo, useRef, useState, useCallback } from 'react';
 import { Maximize2, ZoomIn, ZoomOut } from 'lucide-react';
 import type { DrawingCircle, DrawingEntity, DrawingLine, GradeResult, LineType, Question, ToolName } from '../types/drawing';
 import { snapPoint, dist } from '../geometry/lineUtils';
-import { buildStudentFeatureMap } from '../geometry/featureLinks';
+import { buildEntityHighlightMap, buildStudentHighlightMap } from '../geometry/featureLinks';
 import { svgToWorld, worldToSvg } from '../geometry/canvasCoordinates';
 import {
   clampWorldPoint,
@@ -32,9 +32,9 @@ interface Props {
   showOverlay: boolean;
   overlayOpacity: number;
   highlightStudentId: string | null;
-  hoverFeatureId: string | null;
-  onHoverFeature: (featureId: string | null) => void;
-  onSelectFeature: (featureId: string) => void;
+  hoverHighlightId: string | null;
+  onHoverHighlight: (highlightId: string | null) => void;
+  onSelectHighlight: (highlightId: string) => void;
 }
 
 interface Pt {
@@ -116,9 +116,9 @@ export function DrawingCanvas(props: Props) {
     showOverlay,
     overlayOpacity,
     highlightStudentId,
-    hoverFeatureId,
-    onHoverFeature,
-    onSelectFeature,
+    hoverHighlightId,
+    onHoverHighlight,
+    onSelectHighlight,
   } = props;
 
   const bounds = Q.bounds[Q.targetView];
@@ -230,10 +230,20 @@ export function DrawingCanvas(props: Props) {
     return map;
   }, [Q.colors.correct, Q.colors.extra, Q.colors.wrong, gradeResult]);
 
-  // 判题后把学生线关联回标准答案的 featureId，用于二维—三维联动高亮。
-  const studentFeatureMap = useMemo(() => {
-    return buildStudentFeatureMap(Q.answerLines, gradeResult);
-  }, [Q.answerLines, gradeResult]);
+  const answerHighlightMap = useMemo(
+    () => buildEntityHighlightMap(Q.highlightGroups, Q.targetView),
+    [Q.highlightGroups, Q.targetView],
+  );
+
+  // 判题后先关联标准答案图元，再使用精确高亮组；不再按粗粒度 featureId 猜面。
+  const studentHighlightMap = useMemo(() => {
+    return buildStudentHighlightMap(
+      Q.answerEntities,
+      gradeResult,
+      Q.highlightGroups,
+      Q.targetView,
+    );
+  }, [Q.answerEntities, Q.highlightGroups, Q.targetView, gradeResult]);
 
   const changeZoom = useCallback((nextZoom: number, anchor?: Pt) => {
     setViewport((current) => zoomViewport(
@@ -262,15 +272,15 @@ export function DrawingCanvas(props: Props) {
     setPanSession(null);
   }, [panSession]);
 
-  // 漏画的标准线（提交后以蓝色半透明显示）
-  const missingLines = useMemo(() => {
+  // 漏画的标准图元（提交后以蓝色半透明显示）
+  const missingEntities = useMemo(() => {
     if (!submitted || !gradeResult) return [];
     const matched = new Set(gradeResult.correct.map((c) => c.answerId));
     for (const d of gradeResult.diagnostics) {
       if (d.answerEntityId) matched.add(d.answerEntityId);
     }
-    return Q.answerLines.filter((l) => !matched.has(l.id));
-  }, [Q.answerLines, gradeResult, submitted]);
+    return Q.answerEntities.filter((entity) => !matched.has(entity.id));
+  }, [Q.answerEntities, gradeResult, submitted]);
 
   const handleMouseMove = useCallback(
     (e: React.MouseEvent) => {
@@ -544,53 +554,87 @@ export function DrawingCanvas(props: Props) {
         ))}
         {/* 标准答案叠加（可悬停联动，pointerEvents 需开启才能接收鼠标） */}
         {showOverlay &&
-          Q.answerLines.map((l) => {
-            const a = toScreen(l.start[0], l.start[1]);
-            const b = toScreen(l.end[0], l.end[1]);
-            const hovered = hoverFeatureId === l.featureId;
+          Q.answerEntities.map((entity) => {
+            const highlightId = answerHighlightMap[entity.id];
+            const hovered = Boolean(highlightId) && hoverHighlightId === highlightId;
+            const commonEvents = {
+              pointerEvents: highlightId ? 'auto' as const : 'none' as const,
+              onMouseEnter: highlightId ? () => onHoverHighlight(highlightId) : undefined,
+              onMouseLeave: highlightId ? () => onHoverHighlight(null) : undefined,
+              onClick: highlightId ? (event: React.MouseEvent) => {
+                event.stopPropagation();
+                onSelectHighlight(highlightId);
+              } : undefined,
+            };
+            if (entity.type === 'circle') {
+              const center = toScreen(entity.center[0], entity.center[1]);
+              return (
+                <circle
+                  key={`ov-${entity.id}`}
+                  cx={center.x}
+                  cy={center.y}
+                  r={entity.radius * SCALE}
+                  fill="none"
+                  stroke={hovered ? LINK_HIGHLIGHT : Q.colors.overlay}
+                  strokeWidth={hovered ? 4 : 2.5}
+                  strokeDasharray={dashFor(entity.lineType)}
+                  opacity={overlayOpacity}
+                  {...commonEvents}
+                />
+              );
+            }
+            const a = toScreen(entity.start[0], entity.start[1]);
+            const b = toScreen(entity.end[0], entity.end[1]);
             return (
               <line
-                key={`ov-${l.id}`}
+                key={`ov-${entity.id}`}
                 x1={a.x}
                 y1={a.y}
                 x2={b.x}
                 y2={b.y}
                 stroke={hovered ? LINK_HIGHLIGHT : Q.colors.overlay}
                 strokeWidth={hovered ? 4 : 2.5}
-                strokeDasharray={dashFor(l.lineType)}
+                strokeDasharray={dashFor(entity.lineType)}
                 opacity={overlayOpacity}
-                pointerEvents="auto"
-                onMouseEnter={() => onHoverFeature(l.featureId)}
-                onMouseLeave={() => onHoverFeature(null)}
-                onClick={(event) => {
-                  event.stopPropagation();
-                  onSelectFeature(l.featureId);
-                }}
+                {...commonEvents}
               />
             );
           })}
-        {/* 漏画标准线 */}
-        {missingLines.map((l) =>
-          renderLine(
-            l,
-            hoverFeatureId === l.featureId ? LINK_HIGHLIGHT : Q.colors.missing,
-            2.5,
-            dashFor(l.lineType),
-            0.55,
-            hoverFeatureId === l.featureId,
-            () => onHoverFeature(l.featureId),
-            () => onHoverFeature(null),
-          ),
-        )}
+        {/* 漏画标准图元 */}
+        {missingEntities.map((entity) => {
+          const highlightId = answerHighlightMap[entity.id];
+          const hovered = Boolean(highlightId) && hoverHighlightId === highlightId;
+          const onEnter = highlightId ? () => onHoverHighlight(highlightId) : undefined;
+          const onLeave = highlightId ? () => onHoverHighlight(null) : undefined;
+          return entity.type === 'line'
+            ? renderLine(
+                entity,
+                hovered ? LINK_HIGHLIGHT : Q.colors.missing,
+                2.5,
+                dashFor(entity.lineType),
+                0.55,
+                hovered,
+                onEnter,
+                onLeave,
+              )
+            : renderCircle(
+                entity,
+                hovered ? LINK_HIGHLIGHT : Q.colors.missing,
+                2.5,
+                hovered,
+                onEnter,
+                onLeave,
+              );
+        })}
         {/* 学生图元 */}
         {entities.map((ent) => {
-          const linkedFeatureId = ent.featureId || studentFeatureMap[ent.id] || '';
+          const linkedHighlightId = studentHighlightMap[ent.id] || '';
           const emphasized =
             selectedId === ent.id ||
             highlightStudentId === ent.id ||
-            (hoverFeatureId !== null && linkedFeatureId === hoverFeatureId);
-          const onEnter = linkedFeatureId ? () => onHoverFeature(linkedFeatureId) : undefined;
-          const onLeave = linkedFeatureId ? () => onHoverFeature(null) : undefined;
+            (hoverHighlightId !== null && linkedHighlightId === hoverHighlightId);
+          const onEnter = linkedHighlightId ? () => onHoverHighlight(linkedHighlightId) : undefined;
+          const onLeave = linkedHighlightId ? () => onHoverHighlight(null) : undefined;
           return ent.type === 'line'
             ? renderLine(
                 ent,
@@ -642,25 +686,6 @@ export function DrawingCanvas(props: Props) {
             strokeDasharray={dashFor(activeLineType)}
             pointerEvents="none"
           />
-        )}
-        {/* 十字光标标记 */}
-        {mouseWorld && (
-          <g opacity={0.5}>
-            <line
-              x1={toScreen(mouseWorld.x, mouseWorld.y).x - 8 / zoom}
-              y1={toScreen(mouseWorld.x, mouseWorld.y).y}
-              x2={toScreen(mouseWorld.x, mouseWorld.y).x + 8 / zoom}
-              y2={toScreen(mouseWorld.x, mouseWorld.y).y}
-              stroke="#334155"
-            />
-            <line
-              x1={toScreen(mouseWorld.x, mouseWorld.y).x}
-              y1={toScreen(mouseWorld.x, mouseWorld.y).y - 8 / zoom}
-              x2={toScreen(mouseWorld.x, mouseWorld.y).x}
-              y2={toScreen(mouseWorld.x, mouseWorld.y).y + 8 / zoom}
-              stroke="#334155"
-            />
-          </g>
         )}
         </g>
       </svg>

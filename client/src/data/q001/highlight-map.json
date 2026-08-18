@@ -1,0 +1,147 @@
+{
+  "schema_version": "1.0",
+  "question_id": "Q001",
+  "highlight_groups": [
+    {
+      "id": "hg-front-cylinder-end-ring",
+      "label": "圆筒前端环形端面",
+      "feature_id": "feature-cylinder-outer",
+      "view": "front",
+      "entity_ids": ["F-V01", "F-V02"],
+      "model_node_ids": ["cylinder_end_left"]
+    },
+    {
+      "id": "hg-front-boss-end-face",
+      "label": "凸台前端面",
+      "feature_id": "feature-square-boss",
+      "view": "front",
+      "entity_ids": ["F-V03", "F-V04", "F-V05"],
+      "model_node_ids": ["boss_end_left_surface"]
+    },
+    {
+      "id": "hg-front-recess-side-walls",
+      "label": "方孔两侧内壁",
+      "feature_id": "feature-square-recess",
+      "view": "front",
+      "entity_ids": ["F-H01", "F-H02"],
+      "model_node_ids": ["square_recess_walls_z1", "square_recess_walls_z2"]
+    },
+    {
+      "id": "hg-top-cylinder-side",
+      "label": "圆筒外圆柱面",
+      "feature_id": "feature-cylinder-outer",
+      "view": "top",
+      "entity_ids": ["T-V03", "T-V04"],
+      "model_node_ids": ["cylinder_outer_side"]
+    },
+    {
+      "id": "hg-top-cylinder-left-end",
+      "label": "圆筒左端面",
+      "feature_id": "feature-cylinder-outer",
+      "view": "top",
+      "entity_ids": ["T-V01"],
+      "model_node_ids": ["cylinder_end_left"]
+    },
+    {
+      "id": "hg-top-cylinder-right-end",
+      "label": "圆筒右端面",
+      "feature_id": "feature-cylinder-outer",
+      "view": "top",
+      "entity_ids": ["T-V02"],
+      "model_node_ids": ["cylinder_end_right"]
+    },
+    {
+      "id": "hg-top-boss-top-face",
+      "label": "凸台顶面",
+      "feature_id": "feature-square-boss",
+      "view": "top",
+      "entity_ids": ["T-H01", "T-H02", "T-H03", "T-H04"],
+      "model_node_ids": ["boss_top_surface"]
+    },
+    {
+      "id": "hg-top-recess-opening",
+      "label": "方孔开口及内壁",
+      "feature_id": "feature-square-recess",
+      "view": "top",
+      "entity_ids": ["T-H05", "T-H06", "T-H07", "T-H08"],
+      "model_node_ids": [
+        "square_recess_walls_x1",
+        "square_recess_walls_x2",
+        "square_recess_walls_z1",
+        "square_recess_walls_z2"
+      ]
+    },
+    {
+      "id": "hg-top-cylinder-bore",
+      "label": "圆筒内孔面",
+      "feature_id": "feature-cylinder-bore",
+      "view": "top",
+      "entity_ids": ["T-H09", "T-H10"],
+      "model_node_ids": ["cylinder_bore"]
+    },
+    {
+      "id": "hg-left-cylinder-side",
+      "label": "圆筒外圆柱面",
+      "feature_id": "feature-cylinder-outer",
+      "view": "left",
+      "entity_ids": ["L-V01", "L-V04", "L-V05"],
+      "model_node_ids": ["cylinder_outer_side"]
+    },
+    {
+      "id": "hg-left-cylinder-left-end",
+      "label": "圆筒左端面",
+      "feature_id": "feature-cylinder-outer",
+      "view": "left",
+      "entity_ids": ["L-V02"],
+      "model_node_ids": ["cylinder_end_left"]
+    },
+    {
+      "id": "hg-left-cylinder-right-end",
+      "label": "圆筒右端面",
+      "feature_id": "feature-cylinder-outer",
+      "view": "left",
+      "entity_ids": ["L-V03"],
+      "model_node_ids": ["cylinder_end_right"]
+    },
+    {
+      "id": "hg-left-boss-side-face",
+      "label": "凸台左视方向侧面",
+      "feature_id": "feature-square-boss",
+      "view": "left",
+      "entity_ids": ["L-V06", "L-V07", "L-V08", "L-V09"],
+      "model_node_ids": ["boss_side_positive_z_surface"]
+    },
+    {
+      "id": "hg-left-cylinder-bore",
+      "label": "圆筒内孔面",
+      "feature_id": "feature-cylinder-bore",
+      "view": "left",
+      "entity_ids": ["L-H01", "L-H02", "L-H03"],
+      "model_node_ids": ["cylinder_bore"]
+    },
+    {
+      "id": "hg-left-recess-wall-x1",
+      "label": "方孔左内壁",
+      "feature_id": "feature-square-recess",
+      "view": "left",
+      "entity_ids": ["L-H04"],
+      "model_node_ids": ["square_recess_walls_x1"]
+    },
+    {
+      "id": "hg-left-recess-wall-x2",
+      "label": "方孔右内壁",
+      "feature_id": "feature-square-recess",
+      "view": "left",
+      "entity_ids": ["L-H05"],
+      "model_node_ids": ["square_recess_walls_x2"]
+    },
+    {
+      "id": "hg-left-recess-wall-near",
+      "label": "方孔近侧内壁",
+      "feature_id": "feature-square-recess",
+      "view": "left",
+      "entity_ids": ["L-H06"],
+      "model_node_ids": ["square_recess_walls_z2"]
+    }
+  ]
+}

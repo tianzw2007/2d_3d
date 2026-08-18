@@ -2,9 +2,11 @@
 import 'dotenv/config';
 import express, { type ErrorRequestHandler } from 'express';
 import type { DiagnosticItem } from './shared/types';
-import { chatCompletion, loadQwenEnv, QwenError } from './qwenClient';
+import { chatCompletion, loadQwenEnv, QwenError, visionCompletion } from './qwenClient';
 import { buildChatPrompt, buildExplainPrompt } from './prompts';
 import { MAX_IMAGE_BYTES, TemporaryImageStore, validateImageUpload } from './imageUploads';
+import { questionMatchCatalog, type ViewName } from './questionCatalog';
+import { buildQuestionMatchPrompt, parseQuestionMatchResponse } from './questionMatcher';
 
 const app = express();
 const PORT = Number(process.env.PORT ?? 3001);
@@ -52,6 +54,65 @@ app.delete('/api/uploads/question-image/:uploadId', (req, res) => {
 
 app.use(express.json({ limit: '64kb' }));
 
+app.post('/api/questions/match', async (req, res) => {
+  const body = (req.body ?? {}) as Record<string, unknown>;
+  const rawViews = Array.isArray(body.views) ? body.views : [];
+  if (rawViews.length !== 2) {
+    res.status(400).json({ ok: false, error: '需要两张独立投影视图' });
+    return;
+  }
+
+  const views: Array<{ uploadId: string; viewType: ViewName }> = [];
+  for (const raw of rawViews) {
+    if (!raw || typeof raw !== 'object') continue;
+    const item = raw as Record<string, unknown>;
+    const uploadId = typeof item.uploadId === 'string' ? item.uploadId.trim() : '';
+    const viewType = item.viewType;
+    if (!uploadId || (viewType !== 'front' && viewType !== 'top' && viewType !== 'left')) continue;
+    views.push({ uploadId: uploadId.slice(0, 100), viewType });
+  }
+  if (views.length !== 2 || views[0].viewType === views[1].viewType || views[0].uploadId === views[1].uploadId) {
+    res.status(400).json({ ok: false, error: '两张图片和视图名称必须分别对应且不能重复' });
+    return;
+  }
+
+  const records = views.map((view) => pendingQuestionImages.get(view.uploadId));
+  if (records.some((record) => !record)) {
+    res.status(410).json({ ok: false, error: '上传图片已失效，请重新上传后再识图' });
+    return;
+  }
+  if (!env) {
+    res.status(503).json({
+      ok: false,
+      code: 'VISION_AI_NOT_CONFIGURED',
+      error: '视觉模型尚未配置，无法执行题库识图匹配',
+    });
+    return;
+  }
+
+  const prompt = buildQuestionMatchPrompt(questionMatchCatalog, views.map((view) => view.viewType));
+  try {
+    const content = await visionCompletion(
+      env,
+      '你是机械制图题库的视觉检索器。只进行输入检查和候选题匹配，不生成尺寸，不臆测题库外结构。',
+      prompt,
+      records.map((record) => ({ mimeType: record!.mimeType, data: record!.data })),
+    );
+    const result = parseQuestionMatchResponse(
+      content,
+      new Set(questionMatchCatalog.map((candidate) => candidate.id)),
+    );
+    res.json({ ok: true, ...result });
+  } catch (error) {
+    const message = error instanceof QwenError && error.message.includes('超时')
+      ? '识图匹配超时，请稍后重试'
+      : error instanceof SyntaxError || (error instanceof Error && error.message.includes('JSON'))
+        ? '视觉模型返回格式无效，请重试'
+        : '视觉识图服务暂时不可用，请稍后重试';
+    res.status(502).json({ ok: false, error: message });
+  }
+});
+
 // 基础请求校验：限制长度，防止无限长度消息
 function sanitizeDiag(d: unknown): DiagnosticItem | null {
   if (!d || typeof d !== 'object') return null;
@@ -76,6 +137,7 @@ app.get('/api/health', (_req, res) => {
     ok: true,
     aiConfigured: env !== null,
     model: env?.model ?? null,
+    visionModel: env?.visionModel ?? null,
   });
 });
 
@@ -208,6 +270,10 @@ app.post('/api/ai/chat', async (req, res) => {
 const handleRequestError: ErrorRequestHandler = (error, _req, res, next) => {
   if (error && typeof error === 'object' && 'type' in error && error.type === 'entity.too.large') {
     res.status(413).json({ error: '图片不能超过 10 MB' });
+    return;
+  }
+  if (error && typeof error === 'object' && 'type' in error && error.type === 'entity.parse.failed') {
+    res.status(400).json({ error: '请求 JSON 格式无效' });
     return;
   }
   next(error);

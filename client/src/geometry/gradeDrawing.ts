@@ -1,6 +1,8 @@
 // 结构化规则判题：逐线比对，几何正误不依赖大模型。
 import type {
   DiagnosticItem,
+  DrawingCircle,
+  DrawingEntity,
   DrawingLine,
   ErrorCode,
   GradeResult,
@@ -170,6 +172,109 @@ export function gradeDrawing(
   score = Math.max(0, Math.min(maxScore, Math.round(score)));
 
   return { score, correct, diagnostics };
+}
+
+/**
+ * 完整图元判题。线段沿用成熟的逐线规则，圆按圆心、半径和线型确定性比对。
+ * 这样当上传“俯视图 + 左视图”并要求补主视图时，两个同心圆也属于标准答案。
+ */
+export function gradeEntities(
+  studentEntities: DrawingEntity[],
+  answerEntities: DrawingEntity[],
+  options: GradeOptions,
+): GradeResult {
+  const studentLines = studentEntities.filter((entity): entity is DrawingLine => entity.type === 'line');
+  const answerLines = answerEntities.filter((entity): entity is DrawingLine => entity.type === 'line');
+  const studentCircles = studentEntities.filter((entity): entity is DrawingCircle => entity.type === 'circle');
+  const answerCircles = answerEntities.filter((entity): entity is DrawingCircle => entity.type === 'circle');
+  const lineResult = gradeDrawing(studentLines, answerLines, options);
+  const correct = [...lineResult.correct];
+  const diagnostics = [...lineResult.diagnostics];
+  const matchedCircleIds = new Set<string>();
+
+  for (const circle of studentCircles) {
+    const candidates = answerCircles
+      .filter((answer) => !matchedCircleIds.has(answer.id))
+      .map((answer) => ({
+        answer,
+        distance: Math.max(dist(circle.center, answer.center), Math.abs(circle.radius - answer.radius)),
+      }))
+      .sort((a, b) => a.distance - b.distance);
+    const best = candidates[0];
+    if (best && best.distance <= options.tolerance) {
+      matchedCircleIds.add(best.answer.id);
+      if (circle.lineType === best.answer.lineType) {
+        correct.push({ studentId: circle.id, answerId: best.answer.id });
+      } else {
+        diagnostics.push({
+          id: `diag-${circle.id}`,
+          code: 'wrong_line_type',
+          studentEntityId: circle.id,
+          answerEntityId: best.answer.id,
+          featureId: best.answer.featureId,
+          label: `圆的线型错误：应为${lineTypeName(best.answer.lineType)}`,
+          deduction: Math.round(best.answer.scoreWeight * 0.5),
+        });
+      }
+      continue;
+    }
+
+    const nearest = candidates[0];
+    if (
+      nearest &&
+      nearest.distance <= options.positionErrorThreshold &&
+      Math.abs(circle.radius - nearest.answer.radius) <= options.positionErrorThreshold
+    ) {
+      matchedCircleIds.add(nearest.answer.id);
+      diagnostics.push({
+        id: `diag-${circle.id}`,
+        code: 'wrong_position',
+        studentEntityId: circle.id,
+        answerEntityId: nearest.answer.id,
+        featureId: nearest.answer.featureId,
+        label: `圆的位置或半径有偏差：${nearest.answer.label}`,
+        deduction: Math.round(nearest.answer.scoreWeight * 0.5),
+      });
+      continue;
+    }
+
+    diagnostics.push({
+      id: `diag-${circle.id}`,
+      code: 'extra_line',
+      studentEntityId: circle.id,
+      featureId: circle.featureId,
+      label: '多余圆：在标准答案中找不到对应结构',
+      deduction: options.extraLinePenalty ?? 2,
+    });
+  }
+
+  for (const answer of answerCircles) {
+    if (matchedCircleIds.has(answer.id)) continue;
+    diagnostics.push({
+      id: `diag-miss-${answer.id}`,
+      code: 'missing_line',
+      answerEntityId: answer.id,
+      featureId: answer.featureId,
+      label: `漏画圆：${answer.label}`,
+      deduction: answer.scoreWeight,
+    });
+  }
+
+  const answerById = new Map(answerEntities.map((entity) => [entity.id, entity]));
+  const totalWeight = answerEntities.reduce((sum, entity) => sum + entity.scoreWeight, 0);
+  let earned = correct.reduce((sum, item) => sum + (answerById.get(item.answerId)?.scoreWeight ?? 0), 0);
+  for (const diagnostic of diagnostics) {
+    if (diagnostic.code !== 'wrong_line_type' && diagnostic.code !== 'wrong_position') continue;
+    const answer = diagnostic.answerEntityId ? answerById.get(diagnostic.answerEntityId) : undefined;
+    if (answer) earned += Math.max(0, answer.scoreWeight - Math.abs(diagnostic.deduction));
+  }
+  let score = totalWeight > 0 ? (earned / totalWeight) * options.maxScore : 0;
+  score -= diagnostics.filter((item) => item.code === 'extra_line').length * (options.extraLinePenalty ?? 2);
+  return {
+    score: Math.max(0, Math.min(options.maxScore, Math.round(score))),
+    correct,
+    diagnostics,
+  };
 }
 
 /** 两条线段端点比较距离：归一化后逐端点求最大偏差 */

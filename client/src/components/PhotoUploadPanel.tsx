@@ -1,8 +1,9 @@
-import { useState } from 'react';
-import { Camera, CheckCircle2 } from 'lucide-react';
+import { useEffect, useMemo, useState } from 'react';
+import { AlertCircle, CheckCircle2, Images, LoaderCircle, Search } from 'lucide-react';
 import type { ViewName } from '../types/drawing';
 import type { UploadedQuestionImage } from '../services/imageUploadApi';
 import { validateQuestionImagePair } from '../services/questionImagePair';
+import { matchQuestionImages } from '../services/questionMatchApi';
 import { PhotoUploadSlot } from './PhotoUploadSlot';
 
 const VIEW_OPTIONS: Array<{ value: ViewName; label: string }> = [
@@ -16,11 +17,20 @@ interface ImageSlot {
   uploaded: UploadedQuestionImage | null;
 }
 
-export function PhotoUploadPanel() {
+type MatchState =
+  | { stage: 'idle' }
+  | { stage: 'matching' }
+  | { stage: 'matched'; questionId: string; reason: string }
+  | { stage: 'unmatched'; message: string }
+  | { stage: 'error'; message: string };
+
+export function PhotoUploadPanel({ onQuestionMatched }: { onQuestionMatched: (questionId: string, givenViews: ViewName[]) => void }) {
   const [slots, setSlots] = useState<[ImageSlot, ImageSlot]>([
     { viewType: 'front', uploaded: null },
     { viewType: 'top', uploaded: null },
   ]);
+  const [matchState, setMatchState] = useState<MatchState>({ stage: 'idle' });
+  const [retryNumber, setRetryNumber] = useState(0);
 
   const updateSlot = (index: 0 | 1, patch: Partial<ImageSlot>) => {
     setSlots((current) => {
@@ -31,11 +41,45 @@ export function PhotoUploadPanel() {
   };
 
   const pairError = validateQuestionImagePair(slots);
+  const matchKey = useMemo(() => {
+    if (pairError || !slots[0].uploaded || !slots[1].uploaded) return null;
+    return slots.map((slot) => `${slot.uploaded!.uploadId}:${slot.viewType}`).join('|');
+  }, [pairError, slots]);
+
+  useEffect(() => {
+    if (!matchKey || !slots[0].uploaded || !slots[1].uploaded) {
+      setMatchState({ stage: 'idle' });
+      return;
+    }
+    const controller = new AbortController();
+    setMatchState({ stage: 'matching' });
+    void matchQuestionImages(
+      slots.map((slot) => ({ uploadId: slot.uploaded!.uploadId, viewType: slot.viewType })),
+      controller.signal,
+    ).then((result) => {
+      if (result.status === 'matched' && result.questionId && result.confidence !== 'low') {
+        setMatchState({ stage: 'matched', questionId: result.questionId, reason: result.reason });
+        onQuestionMatched(result.questionId, slots.map((slot) => slot.viewType));
+        return;
+      }
+      setMatchState({
+        stage: 'unmatched',
+        message: result.reason || (result.status === 'no_match' ? '题库中暂未找到对应题目' : '当前图片不足以可靠匹配题目'),
+      });
+    }).catch((error) => {
+      if (controller.signal.aborted) return;
+      setMatchState({
+        stage: 'error',
+        message: error instanceof Error ? error.message : '题库识图匹配失败，请重试',
+      });
+    });
+    return () => controller.abort();
+  }, [matchKey, onQuestionMatched, retryNumber]);
 
   return (
     <section className="panel photo-upload">
-      <div className="panel-title"><Camera size={16} />拍照上传两张投影图</div>
-      <p className="panel-text">每张照片只包含一个视图，并为它选择正确的视图名称。</p>
+      <div className="panel-title"><Images size={16} />上传两张投影图</div>
+      <p className="panel-text">支持拍照、选择文件、拖入或粘贴图片。每张图片只包含一个视图，并选择正确的视图名称。</p>
 
       <div className="photo-upload__slots">
         {slots.map((slot, index) => (
@@ -50,16 +94,50 @@ export function PhotoUploadPanel() {
         ))}
       </div>
 
-      <PairStatus error={pairError} />
+      <PairStatus
+        error={pairError}
+        matchState={matchState}
+        onRetry={() => setRetryNumber((value) => value + 1)}
+      />
     </section>
   );
 }
 
-function PairStatus({ error }: { error: string | null }) {
+function PairStatus({
+  error,
+  matchState,
+  onRetry,
+}: {
+  error: string | null;
+  matchState: MatchState;
+  onRetry: () => void;
+}) {
   if (error) return <div className="photo-upload__pair-status">{error}</div>;
+  if (matchState.stage === 'matching') {
+    return (
+      <div className="photo-upload__pair-status photo-upload__pair-status--matching">
+        <LoaderCircle className="spin" size={14} />视觉模型正在识图并匹配题库…
+      </div>
+    );
+  }
+  if (matchState.stage === 'matched') {
+    return (
+      <div className="photo-upload__pair-status photo-upload__pair-status--ready">
+        <CheckCircle2 size={14} />已匹配 {matchState.questionId}，正在打开题目
+      </div>
+    );
+  }
+  if (matchState.stage === 'unmatched' || matchState.stage === 'error') {
+    return (
+      <div className="photo-upload__pair-status photo-upload__pair-status--error">
+        <span><AlertCircle size={14} />{matchState.message}</span>
+        <button className="tool-btn" type="button" onClick={onRetry}><Search size={13} />重新识图</button>
+      </div>
+    );
+  }
   return (
-    <div className="photo-upload__pair-status photo-upload__pair-status--ready">
-      <CheckCircle2 size={14} />两张图片和视图名称已准备好，等待题库匹配功能接入
+    <div className="photo-upload__pair-status photo-upload__pair-status--matching">
+      <Search size={14} />两张图片已准备好，即将开始识图匹配
     </div>
   );
 }

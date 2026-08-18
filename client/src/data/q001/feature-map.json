@@ -27,7 +27,13 @@
     {
       "feature_id": "feature-square-boss",
       "label": "方形凸台",
-      "model_node_ids": ["boss_body"],
+      "model_node_ids": [
+        "boss_top_surface",
+        "boss_end_left_surface",
+        "boss_end_right_surface",
+        "boss_side_negative_z_surface",
+        "boss_side_positive_z_surface"
+      ],
       "view_entities": {
         "front": ["F-V03", "F-V04", "F-V05"],
         "top": ["T-H01", "T-H02", "T-H03", "T-H04"],

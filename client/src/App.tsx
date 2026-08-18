@@ -2,8 +2,8 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { ArrowLeft, BookOpen, RotateCcw, Send, GitBranch, CheckCircle2, Box, GraduationCap, Stethoscope } from 'lucide-react';
 import type { DiagnosticItem, DrawingEntity, DrawingLine, GradeResult, Question, ToolName, ViewName } from './types/drawing';
-import { defaultQuestionPackage } from './data/questionCatalog';
-import { gradeDrawing } from './geometry/gradeDrawing';
+import { defaultQuestionPackage, getQuestionPackage, getQuestionPackageForViews } from './data/questionCatalog';
+import { gradeEntities } from './geometry/gradeDrawing';
 import { DrawingCanvas } from './components/DrawingCanvas';
 import { GivenView } from './components/GivenView';
 import { ModelViewer } from './components/ModelViewer';
@@ -17,6 +17,8 @@ const VIEW_ORDER: ViewName[] = ['front', 'top', 'left'];
 
 export default function App() {
   const [screen, setScreen] = useState<'home' | 'example'>('home');
+  const [activeQuestionId, setActiveQuestionId] = useState(defaultQuestionPackage.question.id);
+  const [activeGivenViews, setActiveGivenViews] = useState<ViewName[] | null>(null);
   const [tool, setTool] = useState<ToolName>('visible');
   const [entities, setEntities] = useState<DrawingEntity[]>([]);
   const [past, setPast] = useState<DrawingEntity[][]>([]);
@@ -27,12 +29,18 @@ export default function App() {
   const [showOverlay, setShowOverlay] = useState(false);
   const [overlayOpacity, setOverlayOpacity] = useState(0.5);
   const [activeFeatureId, setActiveFeatureId] = useState<string | null>(null);
-  const [hoverFeatureId, setHoverFeatureId] = useState<string | null>(null);
+  const [activeHighlightId, setActiveHighlightId] = useState<string | null>(null);
+  const [hoverHighlightId, setHoverHighlightId] = useState<string | null>(null);
   const [activeDiagnosticId, setActiveDiagnosticId] = useState<string | null>(null);
   const [highlightStudentId, setHighlightStudentId] = useState<string | null>(null);
   const [rightTab, setRightTab] = useState<RightTab>('model');
   const [aiOnline, setAiOnline] = useState<boolean | null>(null);
-  const activePackage = defaultQuestionPackage;
+  const activePackage = useMemo(
+    () => activeGivenViews
+      ? getQuestionPackageForViews(activeQuestionId, activeGivenViews)
+      : getQuestionPackage(activeQuestionId),
+    [activeGivenViews, activeQuestionId],
+  );
   const question = activePackage.question;
   const givenViewNames = useMemo(
     () => VIEW_ORDER.filter((view) => question.givenViews[view] !== undefined),
@@ -89,7 +97,8 @@ export default function App() {
     setShowOverlay(false);
     setOverlayOpacity(0.5);
     setActiveFeatureId(null);
-    setHoverFeatureId(null);
+    setActiveHighlightId(null);
+    setHoverHighlightId(null);
     setActiveDiagnosticId(null);
     setHighlightStudentId(null);
     setRightTab('model');
@@ -105,10 +114,18 @@ export default function App() {
     setSelectedId(null);
   }, []);
 
+  const openMatchedQuestion = useCallback((questionId: string, givenViews: ViewName[]) => {
+    // 先确认视觉模型返回的是前端已登记题目，避免未知题号静默回退。
+    getQuestionPackage(questionId);
+    resetAll();
+    setActiveQuestionId(questionId);
+    setActiveGivenViews(givenViews);
+    setScreen('example');
+  }, [resetAll]);
+
   const submit = useCallback(() => {
     // 判题仅针对线段；圆/矩形作为辅助图元不计分
-    const studentLines = entities.filter((e): e is DrawingLine => e.type === 'line');
-    const result = gradeDrawing(studentLines, question.answerLines, {
+    const result = gradeEntities(entities, question.answerEntities, {
       tolerance: question.tolerance,
       snapGrid: question.snapGrid,
       positionErrorThreshold: question.positionErrorThreshold,
@@ -125,16 +142,25 @@ export default function App() {
       setActiveDiagnosticId(null);
       setHighlightStudentId(null);
       setActiveFeatureId(null);
+      setActiveHighlightId(null);
       return;
     }
     setActiveDiagnosticId(d.id);
     setHighlightStudentId(d.studentEntityId ?? null);
     setActiveFeatureId(d.featureId);
-  }, []);
+    const highlightGroup = d.answerEntityId
+      ? question.highlightGroups.find(
+          (group) => group.view === question.targetView && group.entityIds.includes(d.answerEntityId!),
+        )
+      : undefined;
+    setActiveHighlightId(highlightGroup?.id ?? null);
+  }, [question]);
 
-  const handleSelectFeature = useCallback((featureId: string) => {
-    setActiveFeatureId(featureId);
-  }, []);
+  const handleSelectHighlight = useCallback((highlightId: string) => {
+    setActiveHighlightId(highlightId);
+    const group = question.highlightGroups.find((item) => item.id === highlightId);
+    setActiveFeatureId(group?.featureId ?? null);
+  }, [question.highlightGroups]);
 
   // 快捷键
   useEffect(() => {
@@ -173,11 +199,18 @@ export default function App() {
   ];
 
   if (screen === 'home') {
-    return <StartScreen question={question} onOpenExample={() => setScreen('example')} />;
+    return (
+      <StartScreen
+        question={question}
+        onOpenExample={() => setScreen('example')}
+        onQuestionMatched={openMatchedQuestion}
+      />
+    );
   }
 
   const backToHome = () => {
     resetAll();
+    setActiveGivenViews(null);
     setScreen('home');
   };
 
@@ -223,10 +256,10 @@ export default function App() {
               question={question}
               view={view}
               title={`${viewLabel(view)}（已知）`}
-              activeFeatureId={activeFeatureId}
-              hoverFeatureId={hoverFeatureId}
-              onSelectFeature={handleSelectFeature}
-              onHoverFeature={setHoverFeatureId}
+              activeHighlightId={activeHighlightId}
+              hoverHighlightId={hoverHighlightId}
+              onSelectHighlight={handleSelectHighlight}
+              onHoverHighlight={setHoverHighlightId}
             />
           ))}
           <section className="panel">
@@ -262,9 +295,9 @@ export default function App() {
             showOverlay={showOverlay}
             overlayOpacity={overlayOpacity}
             highlightStudentId={highlightStudentId}
-            hoverFeatureId={hoverFeatureId}
-            onHoverFeature={setHoverFeatureId}
-            onSelectFeature={handleSelectFeature}
+            hoverHighlightId={hoverHighlightId}
+            onHoverHighlight={setHoverHighlightId}
+            onSelectHighlight={handleSelectHighlight}
           />
           <div className="canvas-actions">
             <button className="tool-btn" onClick={undo} disabled={past.length === 0} title="撤销 (Ctrl+Z)">
@@ -308,8 +341,8 @@ export default function App() {
                 key={question.id}
                 question={question}
                 model={activePackage.model}
-                activeFeatureId={activeFeatureId}
-                hoverFeatureId={hoverFeatureId}
+                activeHighlightId={activeHighlightId}
+                hoverHighlightId={hoverHighlightId}
               />
             )}
             {rightTab === 'diagnosis' && (
@@ -344,7 +377,15 @@ export default function App() {
   );
 }
 
-function StartScreen({ question, onOpenExample }: { question: Question; onOpenExample: () => void }) {
+function StartScreen({
+  question,
+  onOpenExample,
+  onQuestionMatched,
+}: {
+  question: Question;
+  onOpenExample: () => void;
+  onQuestionMatched: (questionId: string, givenViews: ViewName[]) => void;
+}) {
   const givenViews = VIEW_ORDER
     .filter((view) => question.givenViews[view] !== undefined)
     .map(viewLabel)
@@ -367,7 +408,7 @@ function StartScreen({ question, onOpenExample }: { question: Question; onOpenEx
         </div>
 
         <div className="start-page__options">
-          <PhotoUploadPanel />
+          <PhotoUploadPanel onQuestionMatched={onQuestionMatched} />
 
           <section className="panel example-option">
             <div className="example-option__icon"><BookOpen size={28} /></div>

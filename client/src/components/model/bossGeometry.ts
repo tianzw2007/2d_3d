@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 
-interface SquareBossOptions {
+export interface SquareBossOptions {
   outerSizeX: number;
   outerSizeZ: number;
   openingSizeX: number;
@@ -8,6 +8,14 @@ interface SquareBossOptions {
   topY: number;
   cylinderRadius: number;
   curveSegments?: number;
+}
+
+export interface SquareBossSurfaceGeometries {
+  top: THREE.BufferGeometry;
+  endLeft: THREE.BufferGeometry;
+  endRight: THREE.BufferGeometry;
+  sideNegativeZ: THREE.BufferGeometry;
+  sidePositiveZ: THREE.BufferGeometry;
 }
 
 /**
@@ -53,6 +61,64 @@ export function createSquareBossGeometry({
   pushSideFace(positions, indices, -outerHalfZ, -outerHalfX, outerHalfX, sideBottomY, topY, -1);
   pushSideFace(positions, indices, outerHalfZ, -outerHalfX, outerHalfX, sideBottomY, topY, 1);
 
+  const geometry = new THREE.BufferGeometry();
+  geometry.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+  geometry.setIndex(indices);
+  geometry.computeVertexNormals();
+  return geometry;
+}
+
+/**
+ * 与完整凸台几何相同，但按可教学高亮的真实表面拆分。
+ * 各表面保持独立 nodeName，二维线框才能只点亮对应面。
+ */
+export function createSquareBossSurfaceGeometries({
+  outerSizeX,
+  outerSizeZ,
+  openingSizeX,
+  openingSizeZ,
+  topY,
+  cylinderRadius,
+  curveSegments = 32,
+}: SquareBossOptions): SquareBossSurfaceGeometries {
+  const outerHalfX = outerSizeX / 2;
+  const outerHalfZ = outerSizeZ / 2;
+  const openingHalfX = openingSizeX / 2;
+  const openingHalfZ = openingSizeZ / 2;
+
+  if (outerHalfZ >= cylinderRadius) {
+    throw new Error('凸台半宽必须小于圆筒半径');
+  }
+
+  const top = createGeometry((positions, indices) => {
+    pushTopRect(positions, indices, -outerHalfX, -openingHalfX, -outerHalfZ, outerHalfZ, topY);
+    pushTopRect(positions, indices, openingHalfX, outerHalfX, -outerHalfZ, outerHalfZ, topY);
+    pushTopRect(positions, indices, -openingHalfX, openingHalfX, -outerHalfZ, -openingHalfZ, topY);
+    pushTopRect(positions, indices, -openingHalfX, openingHalfX, openingHalfZ, outerHalfZ, topY);
+  });
+  const endLeft = createGeometry((positions, indices) => {
+    pushCurvedEndFace(positions, indices, -outerHalfX, outerHalfZ, topY, cylinderRadius, -1, curveSegments);
+  });
+  const endRight = createGeometry((positions, indices) => {
+    pushCurvedEndFace(positions, indices, outerHalfX, outerHalfZ, topY, cylinderRadius, 1, curveSegments);
+  });
+  const sideBottomY = circleUpperY(cylinderRadius, outerHalfZ);
+  const sideNegativeZ = createGeometry((positions, indices) => {
+    pushSideFace(positions, indices, -outerHalfZ, -outerHalfX, outerHalfX, sideBottomY, topY, -1);
+  });
+  const sidePositiveZ = createGeometry((positions, indices) => {
+    pushSideFace(positions, indices, outerHalfZ, -outerHalfX, outerHalfX, sideBottomY, topY, 1);
+  });
+
+  return { top, endLeft, endRight, sideNegativeZ, sidePositiveZ };
+}
+
+function createGeometry(
+  build: (positions: number[], indices: number[]) => void,
+): THREE.BufferGeometry {
+  const positions: number[] = [];
+  const indices: number[] = [];
+  build(positions, indices);
   const geometry = new THREE.BufferGeometry();
   geometry.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
   geometry.setIndex(indices);

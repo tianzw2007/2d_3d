@@ -11,8 +11,8 @@ import { RotateCcw } from 'lucide-react';
 interface Props {
   question: Question;
   model: QuestionModelDefinition;
-  activeFeatureId: string | null;
-  hoverFeatureId: string | null;
+  activeHighlightId: string | null;
+  hoverHighlightId: string | null;
 }
 
 const HIGHLIGHT_COLOR = '#38bdf8';
@@ -58,17 +58,16 @@ function ModelMesh({
   );
 }
 
-function ModelContent({ question, model, activeFeatureId, hoverFeatureId }: Props) {
+function ModelContent({ question, model, activeHighlightId, hoverHighlightId }: Props) {
   const parts = useMemo(() => model.buildParts(), [model]);
   // 悬停高亮优先；移开鼠标后回落到点击选中
-  const effectiveFeatureId = hoverFeatureId ?? activeFeatureId;
+  const effectiveHighlightId = hoverHighlightId ?? activeHighlightId;
   const activeNodes = useMemo(() => {
     const set = new Set<string>();
-    if (effectiveFeatureId && question.featureMap[effectiveFeatureId]) {
-      for (const n of question.featureMap[effectiveFeatureId]) set.add(n);
-    }
+    const group = question.highlightGroups.find((item) => item.id === effectiveHighlightId);
+    if (group) for (const nodeName of group.modelNodeIds) set.add(nodeName);
     return set;
-  }, [effectiveFeatureId, question.featureMap]);
+  }, [effectiveHighlightId, question.highlightGroups]);
 
   return (
     <>
@@ -93,7 +92,7 @@ function ModelContent({ question, model, activeFeatureId, hoverFeatureId }: Prop
   );
 }
 
-export function ModelViewer({ question, model, activeFeatureId, hoverFeatureId }: Props) {
+export function ModelViewer({ question, model, activeHighlightId, hoverHighlightId }: Props) {
   const controlsRef = useRef<OrbitControlsImpl>(null);
   const [cam, target] = [question.defaultCamera, question.defaultTarget];
 
@@ -121,8 +120,8 @@ export function ModelViewer({ question, model, activeFeatureId, hoverFeatureId }
             <ModelContent
               question={question}
               model={model}
-              activeFeatureId={activeFeatureId}
-              hoverFeatureId={hoverFeatureId}
+              activeHighlightId={activeHighlightId}
+              hoverHighlightId={hoverHighlightId}
             />
             <OrbitControls
               ref={controlsRef as never}
@@ -137,17 +136,17 @@ export function ModelViewer({ question, model, activeFeatureId, hoverFeatureId }
         </Canvas>
       </div>
       <div className="model-viewer__hint">
-        {hoverFeatureId
-          ? `悬停高亮：${featureLabel(question, hoverFeatureId)}`
-          : activeFeatureId
-            ? `已高亮：${featureLabel(question, activeFeatureId)}`
+        {hoverHighlightId
+          ? `悬停高亮：${highlightLabel(question, hoverHighlightId)}`
+          : activeHighlightId
+            ? `已高亮：${highlightLabel(question, activeHighlightId)}`
             : '拖动模型可旋转；悬停左栏图元或判题后的画板线，可联动高亮三维结构'}
       </div>
     </div>
   );
 }
 
-function featureLabel(question: Question, featureId: string): string {
-  const f = question.features.find((x) => x.featureId === featureId);
-  return f?.label ?? featureId;
+function highlightLabel(question: Question, highlightId: string): string {
+  const group = question.highlightGroups.find((item) => item.id === highlightId);
+  return group?.label ?? highlightId;
 }

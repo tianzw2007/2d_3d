@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { DrawingLine, LineType } from '../types/drawing';
-import { gradeDrawing } from '../geometry/gradeDrawing';
+import { gradeDrawing, gradeEntities } from '../geometry/gradeDrawing';
 import { questionQ001 } from '../data/questionQ001';
 
 const opts = {
@@ -79,7 +79,7 @@ describe('gradeDrawing', () => {
   });
 
   it('正确答案样例得 100 分', () => {
-    const result = gradeDrawing(questionQ001.correctSample, questionQ001.answerLines, opts);
+    const result = gradeEntities(questionQ001.correctSample, questionQ001.answerEntities, opts);
     expect(result.score).toBe(100);
     expect(result.diagnostics).toHaveLength(0);
   });

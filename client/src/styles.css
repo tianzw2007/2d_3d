@@ -102,7 +102,8 @@ body {
 /* 拍照上传 */
 .photo-upload__input { position: absolute; width: 1px; height: 1px; overflow: hidden; opacity: 0; pointer-events: none; }
 .photo-upload__slots { display: flex; flex-direction: column; gap: 10px; margin-top: 10px; }
-.photo-upload__slot { border: 1px solid var(--border); border-radius: 8px; padding: 9px; background: #fbfcfd; }
+.photo-upload__slot { border: 1px solid var(--border); border-radius: 8px; padding: 9px; background: #fbfcfd; outline: none; }
+.photo-upload__slot:focus, .photo-upload__slot:focus-within { border-color: var(--primary); box-shadow: 0 0 0 2px #dbeafe; }
 .photo-upload__slot-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 7px; }
 .photo-upload__slot-header > strong { font-size: 12.5px; }
 .photo-upload__slot-header label { display: flex; align-items: center; gap: 5px; color: var(--text-dim); font-size: 11.5px; }
@@ -115,6 +116,9 @@ body {
 .photo-upload__dropzone:hover, .photo-upload__dropzone--dragging { border-color: var(--primary); background: #eff6ff; color: var(--primary-dark); }
 .photo-upload__dropzone strong { color: var(--text); font-size: 13px; }
 .photo-upload__dropzone span, .photo-upload__dropzone small { font-size: 11.5px; }
+.photo-upload__paste-row { display: flex; align-items: center; gap: 8px; margin-top: 7px; }
+.photo-upload__paste-row small { color: var(--text-dim); font-size: 11.5px; }
+.photo-upload__paste-button { flex: 0 0 auto; }
 .photo-upload__preview-wrap { display: flex; flex-direction: column; gap: 7px; }
 .photo-upload__preview { width: 100%; max-height: 150px; object-fit: contain; border: 1px solid var(--border); border-radius: 6px; background: #f8fafc; }
 .photo-upload__meta { display: flex; justify-content: space-between; gap: 8px; color: var(--text-dim); font-size: 11.5px; }
@@ -125,6 +129,9 @@ body {
 .photo-upload__status--error { background: #fee2e2; color: #b91c1c; }
 .photo-upload__pair-status { margin-top: 10px; padding: 8px; border-radius: 6px; background: #fef3c7; color: #92400e; font-size: 12px; }
 .photo-upload__pair-status--ready { display: flex; align-items: center; gap: 6px; background: #dcfce7; color: #166534; }
+.photo-upload__pair-status--matching { display: flex; align-items: center; gap: 6px; background: #e0f2fe; color: #075985; }
+.photo-upload__pair-status--error { display: flex; align-items: center; justify-content: space-between; gap: 8px; background: #fee2e2; color: #b91c1c; }
+.photo-upload__pair-status--error > span { display: flex; align-items: center; gap: 6px; }
 
 /* 已知视图 */
 .given-view { background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius); padding: 10px; }
@@ -274,7 +281,7 @@ body {
 .spin { animation: spin 1s linear infinite; }
 @keyframes spin { to { transform: rotate(360deg); } }
 
-.given-entity:hover { stroke-width: 3.2; }
+.given-entity { pointer-events: none; }
 
 /* 适配小屏 */
 @media (max-width: 1200px) {

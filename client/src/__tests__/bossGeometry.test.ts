@@ -41,11 +41,19 @@ describe('方形凸台几何', () => {
     expect(lowerEdgeY).toContain(50);
   });
 
-  it('模型中不再存在四块拼接凸台或重复内壁轮廓线', () => {
+  it('凸台按真实表面拆分以支持精确高亮，且不产生重复内壁轮廓线', () => {
     const parts = buildModelParts();
-    const bossParts = parts.filter((part) => part.nodeName === 'boss_body');
-    expect(bossParts).toHaveLength(1);
-    expect(bossParts[0].showEdges).toBe(false);
+    const bossSurfaceNames = [
+      'boss_top_surface',
+      'boss_end_left_surface',
+      'boss_end_right_surface',
+      'boss_side_negative_z_surface',
+      'boss_side_positive_z_surface',
+    ];
+    const bossParts = parts.filter((part) => bossSurfaceNames.includes(part.nodeName));
+    expect(bossParts.map((part) => part.nodeName).sort()).toEqual(bossSurfaceNames.sort());
+    expect(bossParts.every((part) => part.showEdges === false)).toBe(true);
+    expect(parts.some((part) => part.nodeName === 'boss_body')).toBe(false);
     expect(parts.some((part) => part.nodeName.startsWith('boss_wall_'))).toBe(false);
     for (const part of parts.filter((item) => item.nodeName.startsWith('square_recess_walls_'))) {
       expect(part.showEdges).toBe(false);

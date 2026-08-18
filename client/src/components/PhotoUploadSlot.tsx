@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { AlertCircle, CheckCircle2, ImagePlus, LoaderCircle, Trash2 } from 'lucide-react';
+import { AlertCircle, CheckCircle2, ClipboardPaste, ImagePlus, LoaderCircle, Trash2 } from 'lucide-react';
 import type { ViewName } from '../types/drawing';
 import {
   deleteQuestionImage,
@@ -30,17 +30,23 @@ export function PhotoUploadSlot({
   onUploadChange,
 }: Props) {
   const inputRef = useRef<HTMLInputElement>(null);
+  const slotRef = useRef<HTMLDivElement>(null);
   const requestNumber = useRef(0);
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
   const [file, setFile] = useState<File | null>(null);
   const [uploadState, setUploadState] = useState<UploadState>({ stage: 'idle' });
   const [dragging, setDragging] = useState(false);
+  const [pasteHint, setPasteHint] = useState<string | null>(null);
 
   useEffect(() => () => {
     if (previewUrl) URL.revokeObjectURL(previewUrl);
   }, [previewUrl]);
 
   const chooseFile = () => inputRef.current?.click();
+
+  const showPasteError = (message: string) => {
+    setUploadState({ stage: 'error', message });
+  };
 
   const acceptFile = async (nextFile: File) => {
     const validationError = validateQuestionImage(nextFile);
@@ -55,6 +61,7 @@ export function PhotoUploadSlot({
     if (previousUploadId) void deleteQuestionImage(previousUploadId);
 
     onUploadChange(null);
+    setPasteHint(null);
     setFile(nextFile);
     setPreviewUrl(URL.createObjectURL(nextFile));
     setUploadState({ stage: 'uploading' });
@@ -86,8 +93,60 @@ export function PhotoUploadSlot({
     if (inputRef.current) inputRef.current.value = '';
   };
 
+  const acceptClipboardFile = (blob: Blob) => {
+    const extension = extensionForMimeType(blob.type);
+    const fileName = `粘贴图片-${new Date().toISOString().replace(/[:.]/g, '-')}.${extension}`;
+    void acceptFile(new File([blob], fileName, { type: blob.type, lastModified: Date.now() }));
+  };
+
+  const handlePaste = (event: React.ClipboardEvent<HTMLDivElement>) => {
+    const imageItem = Array.from(event.clipboardData.items).find(
+      (item) => item.kind === 'file' && item.type.startsWith('image/'),
+    );
+    const image = imageItem?.getAsFile();
+    if (!image) {
+      showPasteError('剪贴板中没有图片，请先复制图片或截图');
+      return;
+    }
+    event.preventDefault();
+    setPasteHint(null);
+    acceptClipboardFile(image);
+  };
+
+  const focusForKeyboardPaste = () => {
+    slotRef.current?.focus();
+    setPasteHint('上传框已聚焦，现在按 Ctrl+V 即可粘贴图片');
+  };
+
+  const pasteFromClipboard = async () => {
+    if (!navigator.clipboard?.read) {
+      focusForKeyboardPaste();
+      return;
+    }
+    try {
+      const clipboardItems = await navigator.clipboard.read();
+      for (const item of clipboardItems) {
+        const imageType = item.types.find((type) => type.startsWith('image/'));
+        if (!imageType) continue;
+        acceptClipboardFile(await item.getType(imageType));
+        return;
+      }
+      showPasteError('剪贴板中没有图片，请先复制图片或截图');
+    } catch {
+      // 浏览器会在未授予 clipboard-read 权限时拒绝一键读取，但用户触发的粘贴事件仍可用。
+      // 因此不把它显示成上传错误，直接进入无需额外权限的 Ctrl+V 流程。
+      focusForKeyboardPaste();
+    }
+  };
+
   return (
-    <div className="photo-upload__slot">
+    <div
+      ref={slotRef}
+      className="photo-upload__slot"
+      tabIndex={0}
+      onPaste={handlePaste}
+      aria-label={`图片 ${slotNumber} 上传区域，支持按 Ctrl+V 粘贴图片`}
+    >
       <div className="photo-upload__slot-header">
         <strong>图片 {slotNumber}</strong>
         <label>
@@ -113,24 +172,32 @@ export function PhotoUploadSlot({
       />
 
       {!previewUrl ? (
-        <button
-          type="button"
-          className={`photo-upload__dropzone${dragging ? ' photo-upload__dropzone--dragging' : ''}`}
-          onClick={chooseFile}
-          onDragEnter={(event) => { event.preventDefault(); setDragging(true); }}
-          onDragOver={(event) => event.preventDefault()}
-          onDragLeave={() => setDragging(false)}
-          onDrop={(event) => {
-            event.preventDefault();
-            setDragging(false);
-            const dropped = event.dataTransfer.files[0];
-            if (dropped) void acceptFile(dropped);
-          }}
-        >
-          <ImagePlus size={22} />
-          <strong>拍照或选择图片</strong>
-          <small>JPG、PNG、WebP，最大 10 MB</small>
-        </button>
+        <>
+          <button
+            type="button"
+            className={`photo-upload__dropzone${dragging ? ' photo-upload__dropzone--dragging' : ''}`}
+            onClick={chooseFile}
+            onDragEnter={(event) => { event.preventDefault(); setDragging(true); }}
+            onDragOver={(event) => event.preventDefault()}
+            onDragLeave={() => setDragging(false)}
+            onDrop={(event) => {
+              event.preventDefault();
+              setDragging(false);
+              const dropped = event.dataTransfer.files[0];
+              if (dropped) void acceptFile(dropped);
+            }}
+          >
+            <ImagePlus size={22} />
+            <strong>拍照、选择或拖入图片</strong>
+            <small>JPG、PNG、WebP，最大 10 MB</small>
+          </button>
+          <div className="photo-upload__paste-row">
+            <button className="tool-btn photo-upload__paste-button" type="button" onClick={() => void pasteFromClipboard()}>
+              <ClipboardPaste size={14} />粘贴图片
+            </button>
+            <small aria-live="polite">{pasteHint ?? '若浏览器限制一键读取，点击后按 Ctrl+V 即可'}</small>
+          </div>
+        </>
       ) : (
         <div className="photo-upload__preview-wrap">
           <img className="photo-upload__preview" src={previewUrl} alt={`上传的第 ${slotNumber} 张投影图`} />
@@ -139,9 +206,11 @@ export function PhotoUploadSlot({
             <span>{file ? formatBytes(file.size) : ''}</span>
           </div>
           <div className="photo-upload__actions">
-            <button className="tool-btn" type="button" onClick={chooseFile}>重新拍摄</button>
+            <button className="tool-btn" type="button" onClick={chooseFile}>重新拍摄或选择</button>
+            <button className="tool-btn" type="button" onClick={() => void pasteFromClipboard()}><ClipboardPaste size={13} />粘贴替换</button>
             <button className="tool-btn" type="button" onClick={clearFile}><Trash2 size={13} />删除</button>
           </div>
+          {pasteHint && <small className="photo-upload__paste-hint" aria-live="polite">{pasteHint}</small>}
         </div>
       )}
 
@@ -164,4 +233,10 @@ function UploadStatus({ state }: { state: UploadState }) {
 function formatBytes(bytes: number): string {
   if (bytes < 1024 * 1024) return `${Math.max(1, Math.round(bytes / 1024))} KB`;
   return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+}
+
+function extensionForMimeType(mimeType: string): string {
+  if (mimeType === 'image/jpeg') return 'jpg';
+  if (mimeType === 'image/webp') return 'webp';
+  return 'png';
 }

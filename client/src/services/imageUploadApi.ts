@@ -26,8 +26,10 @@ export async function uploadQuestionImage(file: File, signal?: AbortSignal): Pro
     body: file,
     signal,
   });
-  const result = await response.json().catch(() => ({ error: '服务端未返回有效结果' })) as UploadedQuestionImage & { error?: string };
-  if (!response.ok) throw new Error(result.error || '图片上传失败，请重试');
+  const result = await response.json().catch(() => null) as (UploadedQuestionImage & { error?: string }) | null;
+  if (!response.ok || !result) {
+    throw new Error(result?.error || '图片上传服务暂时不可用，请确认服务已启动后重试');
+  }
   return result;
 }
 

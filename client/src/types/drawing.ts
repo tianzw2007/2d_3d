@@ -66,6 +66,16 @@ export interface FeatureInfo {
   teachingNote: string;
 }
 
+/** 一组重要二维图元与可独立高亮三维表面的对应关系。 */
+export interface HighlightGroup {
+  id: string;
+  label: string;
+  featureId: string;
+  view: ViewName;
+  entityIds: string[];
+  modelNodeIds: string[];
+}
+
 export interface Hint {
   level: number;
   title: string;
@@ -85,6 +95,9 @@ export interface Question {
   knowledgePoints: string[];
   givenViews: Partial<Record<ViewName, DrawingEntity[]>>;
   targetView: ViewName;
+  /** 当前目标视图的完整标准答案（线和圆）。 */
+  answerEntities: DrawingEntity[];
+  /** 兼容既有线段联动和旧测试；等于 answerEntities 中的线段。 */
   answerLines: DrawingLine[];
   tolerance: number;
   snapGrid: number;
@@ -93,10 +106,11 @@ export interface Question {
   bounds: Record<ViewName, { minX: number; minY: number; maxX: number; maxY: number }>;
   featureMap: Record<string, string[]>;
   features: FeatureInfo[];
+  highlightGroups: HighlightGroup[];
   hints: Hint[];
   localDemoExplanations: Record<string, string>;
   suggestedQuestions: string[];
-  correctSample: DrawingLine[];
+  correctSample: DrawingEntity[];
   colors: {
     correct: string;
     wrong: string;
