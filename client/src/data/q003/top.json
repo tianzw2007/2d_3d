@@ -1,0 +1,96 @@
+{
+  "schema_version": "1.0",
+  "question_id": "Q003",
+  "view": "top",
+  "role": "given",
+  "coordinate_axes": {
+    "u": "Z",
+    "v": "X"
+  },
+  "view_direction": "-Y",
+  "bounds_mm": {
+    "min_x": -40,
+    "min_y": -60,
+    "max_x": 40,
+    "max_y": 60
+  },
+  "entities": [
+    {
+      "id": "T-V01",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        -30,
+        -50
+      ],
+      "end": [
+        30,
+        -50
+      ],
+      "feature_id": "feature-plate",
+      "label": "板前边",
+      "score_weight": 0
+    },
+    {
+      "id": "T-V02",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        -30,
+        50
+      ],
+      "end": [
+        30,
+        50
+      ],
+      "feature_id": "feature-plate",
+      "label": "板后边",
+      "score_weight": 0
+    },
+    {
+      "id": "T-V03",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        -30,
+        -50
+      ],
+      "end": [
+        -30,
+        50
+      ],
+      "feature_id": "feature-plate",
+      "label": "板左边",
+      "score_weight": 0
+    },
+    {
+      "id": "T-V04",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        30,
+        -50
+      ],
+      "end": [
+        30,
+        50
+      ],
+      "feature_id": "feature-plate",
+      "label": "板右边",
+      "score_weight": 0
+    },
+    {
+      "id": "T-V05",
+      "type": "circle",
+      "line_type": "visible",
+      "center": [
+        0,
+        0
+      ],
+      "radius": 10,
+      "feature_id": "feature-hole",
+      "label": "孔口",
+      "score_weight": 0
+    }
+  ]
+}

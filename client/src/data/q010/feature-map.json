@@ -1,0 +1,41 @@
+{
+  "schema_version": "1.0",
+  "question_id": "Q010",
+  "features": [
+    {
+      "feature_id": "feature-hex-prism",
+      "label": "正六棱柱",
+      "model_node_ids": [
+        "hex_prism_side",
+        "hex_prism_end_left",
+        "hex_prism_end_right"
+      ],
+      "view_entities": {
+        "front": [
+          "F-V01",
+          "F-V02",
+          "F-V03",
+          "F-V04",
+          "F-V05",
+          "F-V06"
+        ],
+        "top": [
+          "T-V01",
+          "T-V02",
+          "T-V03",
+          "T-V04",
+          "T-V05",
+          "T-V06"
+        ],
+        "left": [
+          "L-V01",
+          "L-V02",
+          "L-V03",
+          "L-V04",
+          "L-V05"
+        ]
+      },
+      "teaching_note": "正六棱柱沿轴向观察为正六边形，其余两个视图为带中间棱的矩形。"
+    }
+  ]
+}

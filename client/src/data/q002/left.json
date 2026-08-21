@@ -1,0 +1,259 @@
+{
+  "schema_version": "1.0",
+  "question_id": "Q002",
+  "view": "left",
+  "role": "target_answer",
+  "coordinate_axes": {
+    "u": "X",
+    "v": "Y"
+  },
+  "view_direction": "-Z",
+  "bounds_mm": {
+    "min_x": -90,
+    "min_y": -60,
+    "max_x": 90,
+    "max_y": 80
+  },
+  "entities": [
+    {
+      "id": "L-V01",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        -75,
+        -50
+      ],
+      "end": [
+        75,
+        -50
+      ],
+      "feature_id": "feature-cylinder-outer",
+      "label": "圆筒下轮廓",
+      "score_weight": 5
+    },
+    {
+      "id": "L-V02",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        -75,
+        -50
+      ],
+      "end": [
+        -75,
+        50
+      ],
+      "feature_id": "feature-cylinder-outer",
+      "label": "圆筒左端面",
+      "score_weight": 5
+    },
+    {
+      "id": "L-V03",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        75,
+        -50
+      ],
+      "end": [
+        75,
+        50
+      ],
+      "feature_id": "feature-cylinder-outer",
+      "label": "圆筒右端面",
+      "score_weight": 5
+    },
+    {
+      "id": "L-V04",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        -75,
+        50
+      ],
+      "end": [
+        -50,
+        50
+      ],
+      "feature_id": "feature-cylinder-outer",
+      "label": "圆筒左上轮廓",
+      "score_weight": 4
+    },
+    {
+      "id": "L-V05",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        50,
+        50
+      ],
+      "end": [
+        75,
+        50
+      ],
+      "feature_id": "feature-cylinder-outer",
+      "label": "圆筒右上轮廓",
+      "score_weight": 4
+    },
+    {
+      "id": "L-V06",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        -50,
+        30
+      ],
+      "end": [
+        -50,
+        70
+      ],
+      "feature_id": "feature-square-boss",
+      "label": "方形凸台左轮廓",
+      "score_weight": 5
+    },
+    {
+      "id": "L-V07",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        50,
+        30
+      ],
+      "end": [
+        50,
+        70
+      ],
+      "feature_id": "feature-square-boss",
+      "label": "方形凸台右轮廓",
+      "score_weight": 5
+    },
+    {
+      "id": "L-V08",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        -50,
+        70
+      ],
+      "end": [
+        50,
+        70
+      ],
+      "feature_id": "feature-square-boss",
+      "label": "方形凸台顶面轮廓",
+      "score_weight": 5
+    },
+    {
+      "id": "L-V09",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        -50,
+        30
+      ],
+      "end": [
+        50,
+        30
+      ],
+      "feature_id": "feature-square-boss",
+      "label": "凸台与圆筒交线",
+      "score_weight": 5
+    },
+    {
+      "id": "L-H01",
+      "type": "line",
+      "line_type": "hidden",
+      "start": [
+        -75,
+        -30
+      ],
+      "end": [
+        75,
+        -30
+      ],
+      "feature_id": "feature-cylinder-bore",
+      "label": "圆筒内孔下边界",
+      "score_weight": 10
+    },
+    {
+      "id": "L-H02",
+      "type": "line",
+      "line_type": "hidden",
+      "start": [
+        -75,
+        30
+      ],
+      "end": [
+        -25,
+        30
+      ],
+      "feature_id": "feature-cylinder-bore",
+      "label": "圆筒内孔上边界左段",
+      "score_weight": 5
+    },
+    {
+      "id": "L-H03",
+      "type": "line",
+      "line_type": "hidden",
+      "start": [
+        25,
+        30
+      ],
+      "end": [
+        75,
+        30
+      ],
+      "feature_id": "feature-cylinder-bore",
+      "label": "圆筒内孔上边界右段",
+      "score_weight": 5
+    },
+    {
+      "id": "L-H04",
+      "type": "line",
+      "line_type": "hidden",
+      "start": [
+        -25,
+        20
+      ],
+      "end": [
+        -25,
+        70
+      ],
+      "feature_id": "feature-square-recess",
+      "label": "方孔左内壁",
+      "score_weight": 8
+    },
+    {
+      "id": "L-H05",
+      "type": "line",
+      "line_type": "hidden",
+      "start": [
+        25,
+        20
+      ],
+      "end": [
+        25,
+        70
+      ],
+      "feature_id": "feature-square-recess",
+      "label": "方孔右内壁",
+      "score_weight": 8
+    },
+    {
+      "id": "L-H06",
+      "type": "line",
+      "line_type": "hidden",
+      "start": [
+        -25,
+        20
+      ],
+      "end": [
+        25,
+        20
+      ],
+      "feature_id": "feature-square-recess",
+      "label": "方孔下边界",
+      "score_weight": 6
+    }
+  ]
+}

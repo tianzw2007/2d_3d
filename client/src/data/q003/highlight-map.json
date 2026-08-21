@@ -1,0 +1,67 @@
+{
+  "schema_version": "1.0",
+  "question_id": "Q003",
+  "highlight_groups": [
+    {
+      "id": "hg-front-plate",
+      "label": "板前端面",
+      "feature_id": "feature-plate",
+      "view": "front",
+      "entity_ids": [
+        "F-V01",
+        "F-V02",
+        "F-V03",
+        "F-V04"
+      ],
+      "model_node_ids": [
+        "plate_side_neg_x",
+        "plate_side_pos_x",
+        "plate_side_neg_z",
+        "plate_side_pos_z"
+      ]
+    },
+    {
+      "id": "hg-top-hole",
+      "label": "孔口",
+      "feature_id": "feature-hole",
+      "view": "top",
+      "entity_ids": [
+        "T-V05"
+      ],
+      "model_node_ids": [
+        "hole_wall"
+      ]
+    },
+    {
+      "id": "hg-left-plate",
+      "label": "板左视轮廓",
+      "feature_id": "feature-plate",
+      "view": "left",
+      "entity_ids": [
+        "L-V01",
+        "L-V02",
+        "L-V03",
+        "L-V04"
+      ],
+      "model_node_ids": [
+        "plate_side_neg_x",
+        "plate_side_pos_x",
+        "plate_side_neg_z",
+        "plate_side_pos_z"
+      ]
+    },
+    {
+      "id": "hg-left-hole",
+      "label": "孔左视投影",
+      "feature_id": "feature-hole",
+      "view": "left",
+      "entity_ids": [
+        "L-H01",
+        "L-H02"
+      ],
+      "model_node_ids": [
+        "hole_wall"
+      ]
+    }
+  ]
+}

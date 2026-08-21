@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "question_id": "Q005",
+  "features": [
+    {
+      "feature_id": "feature-block",
+      "label": "长方体",
+      "model_node_ids": [
+        "block_top",
+        "block_bottom",
+        "block_side_pos_z",
+        "block_side_neg_z",
+        "block_side_pos_x",
+        "block_side_neg_x"
+      ],
+      "view_entities": {
+        "front": [
+          "F-V01",
+          "F-V02",
+          "F-V03",
+          "F-V04",
+          "F-V05"
+        ],
+        "top": [
+          "T-V01",
+          "T-V02",
+          "T-V03",
+          "T-V04"
+        ],
+        "left": [
+          "L-V01",
+          "L-V02",
+          "L-V03"
+        ]
+      },
+      "teaching_note": "长方体在三个视图中都投影为矩形轮廓。"
+    },
+    {
+      "feature_id": "feature-slot",
+      "label": "方槽",
+      "model_node_ids": [
+        "slot_wall_pos_z",
+        "slot_wall_neg_z",
+        "slot_bottom"
+      ],
+      "view_entities": {
+        "front": [
+          "F-V06",
+          "F-V07",
+          "F-V08"
+        ],
+        "top": [
+          "T-V05",
+          "T-V06"
+        ],
+        "left": [
+          "L-V04"
+        ]
+      },
+      "teaching_note": "方槽沿长方向贯穿；主视图看到槽口截面，俯视图看到槽的两条边界，左视图看到槽底面。"
+    }
+  ]
+}

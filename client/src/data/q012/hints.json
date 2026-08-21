@@ -1,0 +1,32 @@
+{
+  "schema_version": "1.0",
+  "question_id": "Q012",
+  "hints": [
+    {
+      "level": 1,
+      "title": "先画外圆",
+      "text": "圆柱在左视图中是外圆，半径等于圆柱半径。",
+      "highlight_features": [
+        "feature-cylinder"
+      ]
+    },
+    {
+      "level": 2,
+      "title": "补内圆",
+      "text": "圆锥底面在左视图中是内圆（同心圆），半径等于圆锥底面半径。",
+      "highlight_features": [
+        "feature-cone"
+      ]
+    }
+  ],
+  "local_demo_explanations": {
+    "missing_line": "左视图还缺少一个圆。",
+    "wrong_line_type": "同心圆都是可见线，应使用实线。",
+    "wrong_position": "两个圆应同心。",
+    "extra_line": "这条线在已知视图中找不到对应结构。",
+    "all_correct": "左视图的同心圆与标准答案一致。"
+  },
+  "suggested_questions": [
+    "同轴叠加的圆柱和圆锥在左视图中为什么是同心圆？"
+  ]
+}

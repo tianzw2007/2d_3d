@@ -1,0 +1,115 @@
+{
+  "schema_version": "1.0",
+  "question_id": "Q010",
+  "view": "front",
+  "role": "given",
+  "coordinate_axes": {
+    "u": "Z",
+    "v": "Y"
+  },
+  "view_direction": "+X",
+  "bounds_mm": {
+    "min_x": -50,
+    "min_y": -45,
+    "max_x": 50,
+    "max_y": 45
+  },
+  "entities": [
+    {
+      "id": "F-V01",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        40,
+        0
+      ],
+      "end": [
+        20,
+        35
+      ],
+      "feature_id": "feature-hex-prism",
+      "label": "棱v0-v1",
+      "score_weight": 0
+    },
+    {
+      "id": "F-V02",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        20,
+        35
+      ],
+      "end": [
+        -20,
+        35
+      ],
+      "feature_id": "feature-hex-prism",
+      "label": "棱v1-v2",
+      "score_weight": 0
+    },
+    {
+      "id": "F-V03",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        -20,
+        35
+      ],
+      "end": [
+        -40,
+        0
+      ],
+      "feature_id": "feature-hex-prism",
+      "label": "棱v2-v3",
+      "score_weight": 0
+    },
+    {
+      "id": "F-V04",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        -40,
+        0
+      ],
+      "end": [
+        -20,
+        -35
+      ],
+      "feature_id": "feature-hex-prism",
+      "label": "棱v3-v4",
+      "score_weight": 0
+    },
+    {
+      "id": "F-V05",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        -20,
+        -35
+      ],
+      "end": [
+        20,
+        -35
+      ],
+      "feature_id": "feature-hex-prism",
+      "label": "棱v4-v5",
+      "score_weight": 0
+    },
+    {
+      "id": "F-V06",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        20,
+        -35
+      ],
+      "end": [
+        40,
+        0
+      ],
+      "feature_id": "feature-hex-prism",
+      "label": "棱v5-v0",
+      "score_weight": 0
+    }
+  ]
+}

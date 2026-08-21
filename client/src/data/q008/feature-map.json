@@ -1,0 +1,33 @@
+{
+  "schema_version": "1.0",
+  "question_id": "Q008",
+  "features": [
+    {
+      "feature_id": "feature-cylinder",
+      "label": "圆柱",
+      "model_node_ids": [
+        "cylinder_side",
+        "cylinder_end_left",
+        "cylinder_end_right"
+      ],
+      "view_entities": {
+        "front": [
+          "F-V01"
+        ],
+        "top": [
+          "T-V01",
+          "T-V02",
+          "T-V03",
+          "T-V04"
+        ],
+        "left": [
+          "L-V01",
+          "L-V02",
+          "L-V03",
+          "L-V04"
+        ]
+      },
+      "teaching_note": "圆柱沿轴向观察为圆，其余两个视图为矩形轮廓。"
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "schema_version": "1.0",
+  "question_id": "Q012",
+  "title": "同轴叠加——作左视图",
+  "category": "coaxial_stack",
+  "difficulty": 1,
+  "projection_method": "first_angle",
+  "unit": "mm",
+  "given_views": [
+    "front",
+    "top"
+  ],
+  "target_view": "left",
+  "instruction": "根据主视图和俯视图，在电子画板中补画左视图。",
+  "knowledge_points": [
+    "projection_correspondence",
+    "three_view_alignment",
+    "coaxial_projection"
+  ],
+  "grading": {
+    "max_score": 100,
+    "snap_grid_mm": 5,
+    "endpoint_tolerance_mm": 1,
+    "position_error_threshold_mm": 6,
+    "normalize_reversed_lines": true,
+    "ignore_construction_lines": true,
+    "weight_mode": "normalize_entity_weights"
+  },
+  "display": {
+    "default_3d_camera": [
+      -140,
+      100,
+      140
+    ],
+    "default_3d_target": [
+      0,
+      10,
+      0
+    ],
+    "answer_overlay_color": "#7c3aed",
+    "correct_color": "#16a34a",
+    "wrong_color": "#dc2626",
+    "missing_color": "#2563eb",
+    "extra_color": "#f97316"
+  }
+}

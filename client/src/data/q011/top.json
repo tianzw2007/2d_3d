@@ -1,0 +1,99 @@
+{
+  "schema_version": "1.0",
+  "question_id": "Q011",
+  "view": "top",
+  "role": "given",
+  "coordinate_axes": {
+    "u": "Z",
+    "v": "X"
+  },
+  "view_direction": "-Y",
+  "bounds_mm": {
+    "min_x": -40,
+    "min_y": -60,
+    "max_x": 40,
+    "max_y": 60
+  },
+  "entities": [
+    {
+      "id": "T-V01",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        -30,
+        -50
+      ],
+      "end": [
+        30,
+        -50
+      ],
+      "feature_id": "feature-block",
+      "label": "前边",
+      "score_weight": 0
+    },
+    {
+      "id": "T-V02",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        -30,
+        -50
+      ],
+      "end": [
+        -30,
+        50
+      ],
+      "feature_id": "feature-block",
+      "label": "左边",
+      "score_weight": 0
+    },
+    {
+      "id": "T-V03",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        -30,
+        50
+      ],
+      "end": [
+        10,
+        50
+      ],
+      "feature_id": "feature-block",
+      "label": "后边左段",
+      "score_weight": 0
+    },
+    {
+      "id": "T-V04",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        10,
+        50
+      ],
+      "end": [
+        30,
+        20
+      ],
+      "feature_id": "feature-cut",
+      "label": "切角斜线",
+      "score_weight": 0
+    },
+    {
+      "id": "T-V05",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        30,
+        -50
+      ],
+      "end": [
+        30,
+        20
+      ],
+      "feature_id": "feature-block",
+      "label": "右边前段",
+      "score_weight": 0
+    }
+  ]
+}

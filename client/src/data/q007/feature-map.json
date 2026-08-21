@@ -1,0 +1,60 @@
+{
+  "schema_version": "1.0",
+  "question_id": "Q007",
+  "features": [
+    {
+      "feature_id": "feature-block",
+      "label": "长方体",
+      "model_node_ids": [
+        "block_top",
+        "block_bottom",
+        "block_side_pos_z",
+        "block_side_neg_z",
+        "block_side_pos_x",
+        "block_side_neg_x"
+      ],
+      "view_entities": {
+        "front": [
+          "F-V01",
+          "F-V02",
+          "F-V03",
+          "F-V04"
+        ],
+        "top": [
+          "T-V01",
+          "T-V02",
+          "T-V03",
+          "T-V04"
+        ],
+        "left": [
+          "L-V01",
+          "L-V02",
+          "L-V03",
+          "L-V04"
+        ]
+      },
+      "teaching_note": "长方体在三个视图中都投影为矩形轮廓。"
+    },
+    {
+      "feature_id": "feature-hole",
+      "label": "圆通孔",
+      "model_node_ids": [
+        "hole_wall"
+      ],
+      "view_entities": {
+        "front": [
+          "F-V05"
+        ],
+        "top": [
+          "T-H01",
+          "T-H02"
+        ],
+        "left": [
+          "L-H01",
+          "L-H02"
+        ]
+      },
+      "teaching_note": "圆孔沿长方向贯穿；主视图看到圆孔口，俯/左视图用虚线表达孔壁。"
+    }
+  ]
+}

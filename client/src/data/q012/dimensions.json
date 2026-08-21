@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "unit": "mm",
+  "coordinate_system": {
+    "handedness": "right",
+    "origin": "cylinder_base_center",
+    "x_axis": "right",
+    "y_axis": "vertical_up",
+    "z_axis": "axis_up",
+    "front_view_direction": "+X",
+    "top_view_direction": "-Y",
+    "left_view_direction": "-Z"
+  },
+  "cylinder": {
+    "diameter": 50,
+    "radius": 25,
+    "height": 30
+  },
+  "cone": {
+    "base_diameter": 30,
+    "base_radius": 15,
+    "height": 40
+  }
+}

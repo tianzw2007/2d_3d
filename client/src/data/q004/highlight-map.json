@@ -1,0 +1,78 @@
+{
+  "schema_version": "1.0",
+  "question_id": "Q004",
+  "highlight_groups": [
+    {
+      "id": "hg-front-base",
+      "label": "底座前端面",
+      "feature_id": "feature-base",
+      "view": "front",
+      "entity_ids": [
+        "F-V01",
+        "F-V02",
+        "F-V03",
+        "F-V07",
+        "F-V08"
+      ],
+      "model_node_ids": [
+        "base_side_neg_x",
+        "base_side_pos_x",
+        "base_side_neg_z",
+        "base_side_pos_z"
+      ]
+    },
+    {
+      "id": "hg-front-top",
+      "label": "上层前端面",
+      "feature_id": "feature-top",
+      "view": "front",
+      "entity_ids": [
+        "F-V04",
+        "F-V05",
+        "F-V06"
+      ],
+      "model_node_ids": [
+        "top_side_neg_x",
+        "top_side_pos_x",
+        "top_side_neg_z",
+        "top_side_pos_z"
+      ]
+    },
+    {
+      "id": "hg-left-base",
+      "label": "底座左视轮廓",
+      "feature_id": "feature-base",
+      "view": "left",
+      "entity_ids": [
+        "L-V01",
+        "L-V02",
+        "L-V03",
+        "L-V07",
+        "L-V08"
+      ],
+      "model_node_ids": [
+        "base_side_neg_x",
+        "base_side_pos_x",
+        "base_side_neg_z",
+        "base_side_pos_z"
+      ]
+    },
+    {
+      "id": "hg-left-top",
+      "label": "上层左视轮廓",
+      "feature_id": "feature-top",
+      "view": "left",
+      "entity_ids": [
+        "L-V04",
+        "L-V05",
+        "L-V06"
+      ],
+      "model_node_ids": [
+        "top_side_neg_x",
+        "top_side_pos_x",
+        "top_side_neg_z",
+        "top_side_pos_z"
+      ]
+    }
+  ]
+}

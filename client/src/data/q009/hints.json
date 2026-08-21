@@ -1,0 +1,33 @@
+{
+  "schema_version": "1.0",
+  "question_id": "Q009",
+  "hints": [
+    {
+      "level": 1,
+      "title": "先画底边",
+      "text": "从俯视图读取底面宽度，先画出左视图的底边。",
+      "highlight_features": [
+        "feature-pyramid"
+      ]
+    },
+    {
+      "level": 2,
+      "title": "确定顶点",
+      "text": "从主视图读取高度，从底边中点向上画出顶点，连接成三角形。",
+      "highlight_features": [
+        "feature-pyramid"
+      ]
+    }
+  ],
+  "local_demo_explanations": {
+    "missing_line": "三棱锥的左视图是等腰三角形，请检查三条边是否完整。",
+    "wrong_line_type": "三棱锥轮廓都是可见线，应使用实线。",
+    "wrong_position": "顶点或底边位置没有对齐，请用高平齐确定高度。",
+    "extra_line": "这条线在已知视图中找不到对应结构。",
+    "all_correct": "左视图的等腰三角形与标准答案一致。"
+  },
+  "suggested_questions": [
+    "三棱锥的三个视图分别是什么形状？",
+    "三棱锥的顶点在左视图中对应哪个位置？"
+  ]
+}

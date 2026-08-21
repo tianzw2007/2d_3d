@@ -1,0 +1,147 @@
+{
+  "schema_version": "1.0",
+  "question_id": "Q004",
+  "view": "top",
+  "role": "given",
+  "coordinate_axes": {
+    "u": "Z",
+    "v": "X"
+  },
+  "view_direction": "-Y",
+  "bounds_mm": {
+    "min_x": -40,
+    "min_y": -60,
+    "max_x": 40,
+    "max_y": 60
+  },
+  "entities": [
+    {
+      "id": "T-V01",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        -30,
+        -50
+      ],
+      "end": [
+        30,
+        -50
+      ],
+      "feature_id": "feature-base",
+      "label": "底座前边",
+      "score_weight": 0
+    },
+    {
+      "id": "T-V02",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        -30,
+        50
+      ],
+      "end": [
+        30,
+        50
+      ],
+      "feature_id": "feature-base",
+      "label": "底座后边",
+      "score_weight": 0
+    },
+    {
+      "id": "T-V03",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        -30,
+        -50
+      ],
+      "end": [
+        -30,
+        50
+      ],
+      "feature_id": "feature-base",
+      "label": "底座左边",
+      "score_weight": 0
+    },
+    {
+      "id": "T-V04",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        30,
+        -50
+      ],
+      "end": [
+        30,
+        50
+      ],
+      "feature_id": "feature-base",
+      "label": "底座右边",
+      "score_weight": 0
+    },
+    {
+      "id": "T-V05",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        -20,
+        -30
+      ],
+      "end": [
+        20,
+        -30
+      ],
+      "feature_id": "feature-top",
+      "label": "上层前边",
+      "score_weight": 0
+    },
+    {
+      "id": "T-V06",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        -20,
+        30
+      ],
+      "end": [
+        20,
+        30
+      ],
+      "feature_id": "feature-top",
+      "label": "上层后边",
+      "score_weight": 0
+    },
+    {
+      "id": "T-V07",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        -20,
+        -30
+      ],
+      "end": [
+        -20,
+        30
+      ],
+      "feature_id": "feature-top",
+      "label": "上层左边",
+      "score_weight": 0
+    },
+    {
+      "id": "T-V08",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        20,
+        -30
+      ],
+      "end": [
+        20,
+        30
+      ],
+      "feature_id": "feature-top",
+      "label": "上层右边",
+      "score_weight": 0
+    }
+  ]
+}

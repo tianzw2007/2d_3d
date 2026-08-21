@@ -2,7 +2,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { ArrowLeft, BookOpen, RotateCcw, Send, GitBranch, CheckCircle2, Box, GraduationCap, Stethoscope } from 'lucide-react';
 import type { DiagnosticItem, DrawingEntity, DrawingLine, GradeResult, Question, ToolName, ViewName } from './types/drawing';
-import { defaultQuestionPackage, getQuestionPackage, getQuestionPackageForViews } from './data/questionCatalog';
+import { defaultQuestionPackage, getQuestionPackage, getQuestionPackageForViews, questionCatalog } from './data/questionCatalog';
 import { gradeEntities } from './geometry/gradeDrawing';
 import { DrawingCanvas } from './components/DrawingCanvas';
 import { GivenView } from './components/GivenView';
@@ -15,6 +15,7 @@ import { getHealth } from './services/aiApi';
 
 type RightTab = 'model' | 'diagnosis' | 'ai';
 const VIEW_ORDER: ViewName[] = ['front', 'top', 'left'];
+const SAMPLE_QUESTIONS = questionCatalog.map((item) => item.question);
 
 export default function App() {
   const [screen, setScreen] = useState<'home' | 'example'>('home');
@@ -124,6 +125,13 @@ export default function App() {
     setScreen('example');
   }, [resetAll]);
 
+  const selectExampleQuestion = useCallback((questionId: string) => {
+    getQuestionPackage(questionId);
+    resetAll();
+    setActiveGivenViews(null);
+    setActiveQuestionId(questionId);
+  }, [resetAll]);
+
   const submit = useCallback(() => {
     // 判题仅针对线段；圆/矩形作为辅助图元不计分
     const result = gradeEntities(entities, question.answerEntities, {
@@ -203,8 +211,10 @@ export default function App() {
     return (
       <StartScreen
         question={question}
+        questions={SAMPLE_QUESTIONS}
         aiOnline={aiOnline}
         onOpenExample={() => setScreen('example')}
+        onSelectQuestion={selectExampleQuestion}
         onQuestionMatched={openMatchedQuestion}
       />
     );
@@ -381,13 +391,17 @@ export default function App() {
 
 function StartScreen({
   question,
+  questions,
   aiOnline,
   onOpenExample,
+  onSelectQuestion,
   onQuestionMatched,
 }: {
   question: Question;
+  questions: readonly Question[];
   aiOnline: boolean | null;
   onOpenExample: () => void;
+  onSelectQuestion: (questionId: string) => void;
   onQuestionMatched: (questionId: string, givenViews: ViewName[]) => void;
 }) {
   const givenViews = VIEW_ORDER
@@ -417,6 +431,18 @@ function StartScreen({
           <section className="panel example-option">
             <div className="example-option__icon"><BookOpen size={28} /></div>
             <span className="example-option__badge">内置示例题</span>
+            <label className="example-option__selector">
+              <span>选择已处理题目</span>
+              <select
+                aria-label="选择已处理题目"
+                value={question.id}
+                onChange={(event) => onSelectQuestion(event.target.value)}
+              >
+                {questions.map((item) => (
+                  <option key={item.id} value={item.id}>{item.id} · {item.title}</option>
+                ))}
+              </select>
+            </label>
             <h2>{question.id} · {question.title}</h2>
             <p>{question.instruction}</p>
             <dl className="example-option__meta">

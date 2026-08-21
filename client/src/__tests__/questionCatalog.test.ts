@@ -29,7 +29,7 @@ describe('questionCatalog', () => {
     for (const { question } of questionCatalog) {
       expect(question.givenViews[question.targetView]).toBeUndefined();
       expect(Object.values(question.givenViews).flat().length).toBeGreaterThan(0);
-      expect(question.answerLines.length).toBeGreaterThan(0);
+      expect(question.answerEntities.length).toBeGreaterThan(0);
     }
   });
 
@@ -57,7 +57,7 @@ describe('questionCatalog', () => {
         expect(group.modelNodeIds.length, `${group.id}: 没有三维表面`).toBeGreaterThan(0);
 
         const viewEntities = group.view === question.targetView
-          ? question.answerLines
+          ? question.answerEntities
           : question.givenViews[group.view] ?? [];
         const viewEntityIds = new Set(viewEntities.map((entity) => entity.id));
         for (const entityId of group.entityIds) {

@@ -1,0 +1,243 @@
+{
+  "schema_version": "1.0",
+  "question_id": "Q002",
+  "view": "top",
+  "role": "given",
+  "coordinate_axes": {
+    "u": "Z",
+    "v": "X"
+  },
+  "view_direction": "-Y",
+  "bounds_mm": {
+    "min_x": -60,
+    "min_y": -85,
+    "max_x": 60,
+    "max_y": 85
+  },
+  "entities": [
+    {
+      "id": "T-V01",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        -50,
+        -75
+      ],
+      "end": [
+        50,
+        -75
+      ],
+      "feature_id": "feature-cylinder-outer",
+      "label": "圆筒前端轮廓",
+      "score_weight": 0
+    },
+    {
+      "id": "T-V02",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        -50,
+        75
+      ],
+      "end": [
+        50,
+        75
+      ],
+      "feature_id": "feature-cylinder-outer",
+      "label": "圆筒后端轮廓",
+      "score_weight": 0
+    },
+    {
+      "id": "T-V03",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        -50,
+        -75
+      ],
+      "end": [
+        -50,
+        75
+      ],
+      "feature_id": "feature-cylinder-outer",
+      "label": "圆筒左轮廓",
+      "score_weight": 0
+    },
+    {
+      "id": "T-V04",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        50,
+        -75
+      ],
+      "end": [
+        50,
+        75
+      ],
+      "feature_id": "feature-cylinder-outer",
+      "label": "圆筒右轮廓",
+      "score_weight": 0
+    },
+    {
+      "id": "T-H01",
+      "type": "line",
+      "line_type": "hidden",
+      "start": [
+        -40,
+        -50
+      ],
+      "end": [
+        40,
+        -50
+      ],
+      "feature_id": "feature-square-boss",
+      "label": "凸台前边界",
+      "score_weight": 0
+    },
+    {
+      "id": "T-H02",
+      "type": "line",
+      "line_type": "hidden",
+      "start": [
+        -40,
+        50
+      ],
+      "end": [
+        40,
+        50
+      ],
+      "feature_id": "feature-square-boss",
+      "label": "凸台后边界",
+      "score_weight": 0
+    },
+    {
+      "id": "T-H03",
+      "type": "line",
+      "line_type": "hidden",
+      "start": [
+        -40,
+        -50
+      ],
+      "end": [
+        -40,
+        50
+      ],
+      "feature_id": "feature-square-boss",
+      "label": "凸台左边界",
+      "score_weight": 0
+    },
+    {
+      "id": "T-H04",
+      "type": "line",
+      "line_type": "hidden",
+      "start": [
+        40,
+        -50
+      ],
+      "end": [
+        40,
+        50
+      ],
+      "feature_id": "feature-square-boss",
+      "label": "凸台右边界",
+      "score_weight": 0
+    },
+    {
+      "id": "T-H05",
+      "type": "line",
+      "line_type": "hidden",
+      "start": [
+        -25,
+        -25
+      ],
+      "end": [
+        25,
+        -25
+      ],
+      "feature_id": "feature-square-recess",
+      "label": "方孔前边",
+      "score_weight": 0
+    },
+    {
+      "id": "T-H06",
+      "type": "line",
+      "line_type": "hidden",
+      "start": [
+        -25,
+        25
+      ],
+      "end": [
+        25,
+        25
+      ],
+      "feature_id": "feature-square-recess",
+      "label": "方孔后边",
+      "score_weight": 0
+    },
+    {
+      "id": "T-H07",
+      "type": "line",
+      "line_type": "hidden",
+      "start": [
+        -25,
+        -25
+      ],
+      "end": [
+        -25,
+        25
+      ],
+      "feature_id": "feature-square-recess",
+      "label": "方孔左边",
+      "score_weight": 0
+    },
+    {
+      "id": "T-H08",
+      "type": "line",
+      "line_type": "hidden",
+      "start": [
+        25,
+        -25
+      ],
+      "end": [
+        25,
+        25
+      ],
+      "feature_id": "feature-square-recess",
+      "label": "方孔右边",
+      "score_weight": 0
+    },
+    {
+      "id": "T-H09",
+      "type": "line",
+      "line_type": "hidden",
+      "start": [
+        -30,
+        -75
+      ],
+      "end": [
+        -30,
+        75
+      ],
+      "feature_id": "feature-cylinder-bore",
+      "label": "圆筒内孔左边界",
+      "score_weight": 0
+    },
+    {
+      "id": "T-H10",
+      "type": "line",
+      "line_type": "hidden",
+      "start": [
+        30,
+        -75
+      ],
+      "end": [
+        30,
+        75
+      ],
+      "feature_id": "feature-cylinder-bore",
+      "label": "圆筒内孔右边界",
+      "score_weight": 0
+    }
+  ]
+}

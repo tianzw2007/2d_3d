@@ -1,0 +1,115 @@
+{
+  "schema_version": "1.0",
+  "question_id": "Q003",
+  "view": "front",
+  "role": "given",
+  "coordinate_axes": {
+    "u": "Z",
+    "v": "Y"
+  },
+  "view_direction": "+X",
+  "bounds_mm": {
+    "min_x": -40,
+    "min_y": -30,
+    "max_x": 40,
+    "max_y": 30
+  },
+  "entities": [
+    {
+      "id": "F-V01",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        -30,
+        -20
+      ],
+      "end": [
+        30,
+        -20
+      ],
+      "feature_id": "feature-plate",
+      "label": "板下边",
+      "score_weight": 0
+    },
+    {
+      "id": "F-V02",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        -30,
+        -20
+      ],
+      "end": [
+        -30,
+        20
+      ],
+      "feature_id": "feature-plate",
+      "label": "板左边",
+      "score_weight": 0
+    },
+    {
+      "id": "F-V03",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        30,
+        -20
+      ],
+      "end": [
+        30,
+        20
+      ],
+      "feature_id": "feature-plate",
+      "label": "板右边",
+      "score_weight": 0
+    },
+    {
+      "id": "F-V04",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        -30,
+        20
+      ],
+      "end": [
+        30,
+        20
+      ],
+      "feature_id": "feature-plate",
+      "label": "板上边",
+      "score_weight": 0
+    },
+    {
+      "id": "F-H01",
+      "type": "line",
+      "line_type": "hidden",
+      "start": [
+        -10,
+        -20
+      ],
+      "end": [
+        -10,
+        20
+      ],
+      "feature_id": "feature-hole",
+      "label": "孔左投影",
+      "score_weight": 0
+    },
+    {
+      "id": "F-H02",
+      "type": "line",
+      "line_type": "hidden",
+      "start": [
+        10,
+        -20
+      ],
+      "end": [
+        10,
+        20
+      ],
+      "feature_id": "feature-hole",
+      "label": "孔右投影",
+      "score_weight": 0
+    }
+  ]
+}

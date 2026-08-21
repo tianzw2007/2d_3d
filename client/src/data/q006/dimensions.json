@@ -1,0 +1,34 @@
+{
+  "schema_version": "1.0",
+  "unit": "mm",
+  "coordinate_system": {
+    "handedness": "right",
+    "origin": "block_center",
+    "x_axis": "block_length_right",
+    "y_axis": "vertical_up",
+    "z_axis": "block_width_front",
+    "front_view_direction": "+X",
+    "top_view_direction": "-Y",
+    "left_view_direction": "-Z"
+  },
+  "block": {
+    "length_x": 100,
+    "width_z": 60,
+    "height_y": 40,
+    "x_min": -50,
+    "x_max": 50,
+    "z_min": -30,
+    "z_max": 30,
+    "y_min": -20,
+    "y_max": 20
+  },
+  "v_slot": {
+    "width_z": 40,
+    "depth_y": 20,
+    "half_width": 20,
+    "bottom_y": 0,
+    "top_y": 20,
+    "axis": "X",
+    "through": true
+  }
+}

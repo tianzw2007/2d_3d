@@ -1,0 +1,115 @@
+{
+  "schema_version": "1.0",
+  "question_id": "Q007",
+  "view": "left",
+  "role": "target_answer",
+  "coordinate_axes": {
+    "u": "X",
+    "v": "Y"
+  },
+  "view_direction": "-Z",
+  "bounds_mm": {
+    "min_x": -65,
+    "min_y": -30,
+    "max_x": 65,
+    "max_y": 30
+  },
+  "entities": [
+    {
+      "id": "L-V01",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        -50,
+        -20
+      ],
+      "end": [
+        50,
+        -20
+      ],
+      "feature_id": "feature-block",
+      "label": "块底边",
+      "score_weight": 10
+    },
+    {
+      "id": "L-V02",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        -50,
+        -20
+      ],
+      "end": [
+        -50,
+        20
+      ],
+      "feature_id": "feature-block",
+      "label": "块左边",
+      "score_weight": 10
+    },
+    {
+      "id": "L-V03",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        50,
+        -20
+      ],
+      "end": [
+        50,
+        20
+      ],
+      "feature_id": "feature-block",
+      "label": "块右边",
+      "score_weight": 10
+    },
+    {
+      "id": "L-V04",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        -50,
+        20
+      ],
+      "end": [
+        50,
+        20
+      ],
+      "feature_id": "feature-block",
+      "label": "块顶边",
+      "score_weight": 10
+    },
+    {
+      "id": "L-H01",
+      "type": "line",
+      "line_type": "hidden",
+      "start": [
+        -50,
+        -10
+      ],
+      "end": [
+        50,
+        -10
+      ],
+      "feature_id": "feature-hole",
+      "label": "孔下边界",
+      "score_weight": 30
+    },
+    {
+      "id": "L-H02",
+      "type": "line",
+      "line_type": "hidden",
+      "start": [
+        -50,
+        10
+      ],
+      "end": [
+        50,
+        10
+      ],
+      "feature_id": "feature-hole",
+      "label": "孔上边界",
+      "score_weight": 30
+    }
+  ]
+}

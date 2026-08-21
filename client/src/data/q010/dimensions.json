@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0",
+  "unit": "mm",
+  "coordinate_system": {
+    "handedness": "right",
+    "origin": "hex_prism_center",
+    "x_axis": "axis_right",
+    "y_axis": "vertical_up",
+    "z_axis": "depth_front",
+    "front_view_direction": "+X",
+    "top_view_direction": "-Y",
+    "left_view_direction": "-Z"
+  },
+  "hex_prism": {
+    "circum_radius": 40,
+    "length_x": 100,
+    "x_min": -50,
+    "x_max": 50
+  }
+}

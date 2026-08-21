@@ -1,0 +1,115 @@
+{
+  "schema_version": "1.0",
+  "question_id": "Q005",
+  "view": "top",
+  "role": "given",
+  "coordinate_axes": {
+    "u": "Z",
+    "v": "X"
+  },
+  "view_direction": "-Y",
+  "bounds_mm": {
+    "min_x": -40,
+    "min_y": -60,
+    "max_x": 40,
+    "max_y": 60
+  },
+  "entities": [
+    {
+      "id": "T-V01",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        -30,
+        -50
+      ],
+      "end": [
+        30,
+        -50
+      ],
+      "feature_id": "feature-block",
+      "label": "块前边",
+      "score_weight": 0
+    },
+    {
+      "id": "T-V02",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        -30,
+        50
+      ],
+      "end": [
+        30,
+        50
+      ],
+      "feature_id": "feature-block",
+      "label": "块后边",
+      "score_weight": 0
+    },
+    {
+      "id": "T-V03",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        -30,
+        -50
+      ],
+      "end": [
+        -30,
+        50
+      ],
+      "feature_id": "feature-block",
+      "label": "块左边",
+      "score_weight": 0
+    },
+    {
+      "id": "T-V04",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        30,
+        -50
+      ],
+      "end": [
+        30,
+        50
+      ],
+      "feature_id": "feature-block",
+      "label": "块右边",
+      "score_weight": 0
+    },
+    {
+      "id": "T-V05",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        -15,
+        -50
+      ],
+      "end": [
+        -15,
+        50
+      ],
+      "feature_id": "feature-slot",
+      "label": "槽左边界",
+      "score_weight": 0
+    },
+    {
+      "id": "T-V06",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        15,
+        -50
+      ],
+      "end": [
+        15,
+        50
+      ],
+      "feature_id": "feature-slot",
+      "label": "槽右边界",
+      "score_weight": 0
+    }
+  ]
+}

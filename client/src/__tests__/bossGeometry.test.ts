@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { createSquareBossGeometry } from '../components/model/bossGeometry';
-import { buildModelParts } from '../components/model/buildModel';
+import { buildModelParts, Q001_MODEL_PARAMS } from '../components/model/buildModel';
 
 describe('方形凸台几何', () => {
   it('由单一带孔几何体生成，范围与题目尺寸一致', () => {
@@ -42,7 +42,7 @@ describe('方形凸台几何', () => {
   });
 
   it('凸台按真实表面拆分以支持精确高亮，且不产生重复内壁轮廓线', () => {
-    const parts = buildModelParts();
+    const parts = buildModelParts(Q001_MODEL_PARAMS);
     const bossSurfaceNames = [
       'boss_top_surface',
       'boss_end_left_surface',

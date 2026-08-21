@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0",
+  "unit": "mm",
+  "coordinate_system": {
+    "handedness": "right",
+    "origin": "plate_center",
+    "x_axis": "plate_length_right",
+    "y_axis": "vertical_up",
+    "z_axis": "plate_width_front",
+    "front_view_direction": "+X",
+    "top_view_direction": "-Y",
+    "left_view_direction": "-Z"
+  },
+  "plate": {
+    "length_x": 100,
+    "width_z": 60,
+    "height_y": 40,
+    "x_min": -50,
+    "x_max": 50,
+    "z_min": -30,
+    "z_max": 30,
+    "y_min": -20,
+    "y_max": 20
+  },
+  "hole": {
+    "diameter": 20,
+    "radius": 10,
+    "center": [
+      0,
+      0,
+      0
+    ],
+    "center_x": 0,
+    "center_z": 0,
+    "axis": "Y",
+    "through": true
+  }
+}

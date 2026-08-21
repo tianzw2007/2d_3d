@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0",
+  "question_id": "Q011",
+  "hints": [
+    {
+      "level": 1,
+      "title": "先画块外轮廓",
+      "text": "从俯视图读取长宽，从主视图读取高度，先画左视图矩形轮廓。",
+      "highlight_features": [
+        "feature-block"
+      ]
+    },
+    {
+      "level": 2,
+      "title": "确定切角",
+      "text": "切角在左视图中是一条斜线，从顶边左段切向右上角。",
+      "highlight_features": [
+        "feature-cut"
+      ]
+    },
+    {
+      "level": 3,
+      "title": "切角斜线位置",
+      "text": "斜线从 X=20 mm、Y=20 mm 到 X=50 mm、Y=0 mm。",
+      "reveal_answer_entities": [
+        "L-V04"
+      ]
+    }
+  ],
+  "local_demo_explanations": {
+    "missing_line": "你还缺少切角的斜线。",
+    "wrong_line_type": "切角斜线是可见轮廓线，应使用实线。",
+    "wrong_position": "切角斜线位置没有对齐，请根据切角尺寸确定。",
+    "extra_line": "这条线在已知视图中找不到对应结构。",
+    "all_correct": "左视图的矩形和切角斜线与标准答案一致。"
+  },
+  "suggested_questions": [
+    "切角斜线在左视图中的位置从哪个视图确定？"
+  ]
+}

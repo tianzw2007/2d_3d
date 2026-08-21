@@ -1,0 +1,115 @@
+{
+  "schema_version": "1.0",
+  "question_id": "Q010",
+  "view": "top",
+  "role": "given",
+  "coordinate_axes": {
+    "u": "Z",
+    "v": "X"
+  },
+  "view_direction": "-Y",
+  "bounds_mm": {
+    "min_x": -50,
+    "min_y": -60,
+    "max_x": 50,
+    "max_y": 60
+  },
+  "entities": [
+    {
+      "id": "T-V01",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        -40,
+        -50
+      ],
+      "end": [
+        40,
+        -50
+      ],
+      "feature_id": "feature-hex-prism",
+      "label": "前边",
+      "score_weight": 0
+    },
+    {
+      "id": "T-V02",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        -40,
+        50
+      ],
+      "end": [
+        40,
+        50
+      ],
+      "feature_id": "feature-hex-prism",
+      "label": "后边",
+      "score_weight": 0
+    },
+    {
+      "id": "T-V03",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        -40,
+        -50
+      ],
+      "end": [
+        -40,
+        50
+      ],
+      "feature_id": "feature-hex-prism",
+      "label": "左轮廓",
+      "score_weight": 0
+    },
+    {
+      "id": "T-V04",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        40,
+        -50
+      ],
+      "end": [
+        40,
+        50
+      ],
+      "feature_id": "feature-hex-prism",
+      "label": "右轮廓",
+      "score_weight": 0
+    },
+    {
+      "id": "T-V05",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        -20,
+        -50
+      ],
+      "end": [
+        -20,
+        50
+      ],
+      "feature_id": "feature-hex-prism",
+      "label": "侧棱-左",
+      "score_weight": 0
+    },
+    {
+      "id": "T-V06",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        20,
+        -50
+      ],
+      "end": [
+        20,
+        50
+      ],
+      "feature_id": "feature-hex-prism",
+      "label": "侧棱-右",
+      "score_weight": 0
+    }
+  ]
+}

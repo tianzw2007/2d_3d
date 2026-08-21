@@ -1,0 +1,37 @@
+{
+  "schema_version": "1.0",
+  "question_id": "Q009",
+  "features": [
+    {
+      "feature_id": "feature-pyramid",
+      "label": "三棱锥",
+      "model_node_ids": [
+        "pyramid_face_base",
+        "pyramid_face_a",
+        "pyramid_face_b",
+        "pyramid_face_c"
+      ],
+      "view_entities": {
+        "front": [
+          "F-V01",
+          "F-V02",
+          "F-V03"
+        ],
+        "top": [
+          "T-V01",
+          "T-V02",
+          "T-V03",
+          "T-V04",
+          "T-V05",
+          "T-V06"
+        ],
+        "left": [
+          "L-V01",
+          "L-V02",
+          "L-V03"
+        ]
+      },
+      "teaching_note": "三棱锥底面为正三角形，三个侧面为等腰三角形，顶点在底面中心正上方。"
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "schema_version": "1.0",
+  "question_id": "Q012",
+  "highlight_groups": [
+    {
+      "id": "hg-front-cylinder",
+      "label": "圆柱",
+      "feature_id": "feature-cylinder",
+      "view": "front",
+      "entity_ids": [
+        "F-V01",
+        "F-V02",
+        "F-V03",
+        "F-V04",
+        "F-V05"
+      ],
+      "model_node_ids": [
+        "cylinder"
+      ]
+    },
+    {
+      "id": "hg-front-cone",
+      "label": "圆锥",
+      "feature_id": "feature-cone",
+      "view": "front",
+      "entity_ids": [
+        "F-V06",
+        "F-V07"
+      ],
+      "model_node_ids": [
+        "cone"
+      ]
+    },
+    {
+      "id": "hg-left-cylinder",
+      "label": "圆柱外圆",
+      "feature_id": "feature-cylinder",
+      "view": "left",
+      "entity_ids": [
+        "L-V01"
+      ],
+      "model_node_ids": [
+        "cylinder"
+      ]
+    },
+    {
+      "id": "hg-left-cone",
+      "label": "圆锥底面圆",
+      "feature_id": "feature-cone",
+      "view": "left",
+      "entity_ids": [
+        "L-V02"
+      ],
+      "model_node_ids": [
+        "cone"
+      ]
+    }
+  ]
+}

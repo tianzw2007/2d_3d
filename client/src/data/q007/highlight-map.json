@@ -1,0 +1,44 @@
+{
+  "schema_version": "1.0",
+  "question_id": "Q007",
+  "highlight_groups": [
+    {
+      "id": "hg-front-hole",
+      "label": "孔口",
+      "feature_id": "feature-hole",
+      "view": "front",
+      "entity_ids": [
+        "F-V05"
+      ],
+      "model_node_ids": [
+        "hole_wall"
+      ]
+    },
+    {
+      "id": "hg-top-hole",
+      "label": "孔两侧边界",
+      "feature_id": "feature-hole",
+      "view": "top",
+      "entity_ids": [
+        "T-H01",
+        "T-H02"
+      ],
+      "model_node_ids": [
+        "hole_wall"
+      ]
+    },
+    {
+      "id": "hg-left-hole",
+      "label": "孔上下边界",
+      "feature_id": "feature-hole",
+      "view": "left",
+      "entity_ids": [
+        "L-H01",
+        "L-H02"
+      ],
+      "model_node_ids": [
+        "hole_wall"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "schema_version": "1.0",
+  "question_id": "Q009",
+  "view": "front",
+  "role": "given",
+  "coordinate_axes": {
+    "u": "Z",
+    "v": "Y"
+  },
+  "view_direction": "+X",
+  "bounds_mm": {
+    "min_x": -45,
+    "min_y": -10,
+    "max_x": 45,
+    "max_y": 60
+  },
+  "entities": [
+    {
+      "id": "F-V01",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        -20,
+        0
+      ],
+      "end": [
+        35,
+        0
+      ],
+      "feature_id": "feature-pyramid",
+      "label": "底边",
+      "score_weight": 0
+    },
+    {
+      "id": "F-V02",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        -20,
+        0
+      ],
+      "end": [
+        0,
+        50
+      ],
+      "feature_id": "feature-pyramid",
+      "label": "左棱",
+      "score_weight": 0
+    },
+    {
+      "id": "F-V03",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        35,
+        0
+      ],
+      "end": [
+        0,
+        50
+      ],
+      "feature_id": "feature-pyramid",
+      "label": "右棱",
+      "score_weight": 0
+    }
+  ]
+}

@@ -1,0 +1,147 @@
+{
+  "schema_version": "1.0",
+  "question_id": "Q004",
+  "view": "front",
+  "role": "given",
+  "coordinate_axes": {
+    "u": "Z",
+    "v": "Y"
+  },
+  "view_direction": "+X",
+  "bounds_mm": {
+    "min_x": -40,
+    "min_y": -25,
+    "max_x": 40,
+    "max_y": 55
+  },
+  "entities": [
+    {
+      "id": "F-V01",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        -30,
+        -15
+      ],
+      "end": [
+        30,
+        -15
+      ],
+      "feature_id": "feature-base",
+      "label": "底座下边",
+      "score_weight": 0
+    },
+    {
+      "id": "F-V02",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        -30,
+        -15
+      ],
+      "end": [
+        -30,
+        15
+      ],
+      "feature_id": "feature-base",
+      "label": "底座左边",
+      "score_weight": 0
+    },
+    {
+      "id": "F-V03",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        -30,
+        15
+      ],
+      "end": [
+        -20,
+        15
+      ],
+      "feature_id": "feature-base",
+      "label": "底座顶边左段",
+      "score_weight": 0
+    },
+    {
+      "id": "F-V04",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        -20,
+        15
+      ],
+      "end": [
+        -20,
+        45
+      ],
+      "feature_id": "feature-top",
+      "label": "上层左边",
+      "score_weight": 0
+    },
+    {
+      "id": "F-V05",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        -20,
+        45
+      ],
+      "end": [
+        20,
+        45
+      ],
+      "feature_id": "feature-top",
+      "label": "上层顶边",
+      "score_weight": 0
+    },
+    {
+      "id": "F-V06",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        20,
+        15
+      ],
+      "end": [
+        20,
+        45
+      ],
+      "feature_id": "feature-top",
+      "label": "上层右边",
+      "score_weight": 0
+    },
+    {
+      "id": "F-V07",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        20,
+        15
+      ],
+      "end": [
+        30,
+        15
+      ],
+      "feature_id": "feature-base",
+      "label": "底座顶边右段",
+      "score_weight": 0
+    },
+    {
+      "id": "F-V08",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        30,
+        -15
+      ],
+      "end": [
+        30,
+        15
+      ],
+      "feature_id": "feature-base",
+      "label": "底座右边",
+      "score_weight": 0
+    }
+  ]
+}

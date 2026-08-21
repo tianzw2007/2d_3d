@@ -1,0 +1,53 @@
+{
+  "schema_version": "1.0",
+  "question_id": "Q011",
+  "features": [
+    {
+      "feature_id": "feature-block",
+      "label": "长方体",
+      "model_node_ids": [
+        "block"
+      ],
+      "view_entities": {
+        "front": [
+          "F-V01",
+          "F-V02",
+          "F-V03",
+          "F-V05"
+        ],
+        "top": [
+          "T-V01",
+          "T-V02",
+          "T-V03",
+          "T-V05"
+        ],
+        "left": [
+          "L-V01",
+          "L-V02",
+          "L-V03",
+          "L-V05"
+        ]
+      },
+      "teaching_note": "长方体主体在三个视图中投影为矩形轮廓。"
+    },
+    {
+      "feature_id": "feature-cut",
+      "label": "切角斜面",
+      "model_node_ids": [
+        "cut_face"
+      ],
+      "view_entities": {
+        "front": [
+          "F-V04"
+        ],
+        "top": [
+          "T-V04"
+        ],
+        "left": [
+          "L-V04"
+        ]
+      },
+      "teaching_note": "切角斜面在三个视图中投影为一条斜线。"
+    }
+  ]
+}
