@@ -1,4 +1,4 @@
-// 千问辅导面板：提交后讲解 + 投影关系问答，无 Key 时本地演示模式
+// AI 辅导面板：百炼负责诊断讲解，Coze 智能体负责“问老师”对话。
 import { useEffect, useRef, useState } from 'react';
 import { Send, RotateCcw, Trash2, Loader2, Wifi, WifiOff } from 'lucide-react';
 import type { DiagnosticItem, DrawingLine, GradeResult, Question } from '../types/drawing';
@@ -147,7 +147,7 @@ export function AiTutorPanel(props: Props) {
     socraticCount.current = 0;
   };
 
-  /** 千问不可用时的本地苏格拉底回退：按数据包 hints 分级递进 */
+  /** Coze 不可用时的本地苏格拉底回退：按数据包 hints 分级递进 */
   const localSocraticHint = (): string => {
     const hints = question.hints;
     if (hints.length === 0) return fallbackTip();
@@ -158,10 +158,10 @@ export function AiTutorPanel(props: Props) {
 
   /** 按失败原因给出可读提示，避免一律显示"不可用" */
   const fallbackTip = (err?: string): string => {
-    if (err && err.includes('未配置')) return '当前未配置千问 API Key，处于本地演示模式。';
-    if (err && err.includes('超时')) return '千问响应超时（首次调用可能较慢），请稍后重试，或先继续绘图。';
-    if (err) return `千问暂时不可用：${err}。可稍后重试。`;
-    return '千问暂时不可用，请稍后重试，或先在本地演示模式下继续绘图。';
+    if (err && err.includes('未配置')) return '当前未连接 Coze 制图老师，已使用本地提示。';
+    if (err && err.includes('超时')) return 'Coze 制图老师响应超时，请稍后重试，或先继续绘图。';
+    if (err) return `Coze 制图老师暂时不可用：${err}。可稍后重试。`;
+    return 'Coze 制图老师暂时不可用，请稍后重试，或先使用本地提示。';
   };
 
   const summarizeViews = (): Record<string, string[]> =>
@@ -182,7 +182,7 @@ export function AiTutorPanel(props: Props) {
         问老师
         <span className={`ai-status${online ? ' ai-status--on' : ''}`}>
           {aiOnline === null ? <Loader2 size={12} className="spin" /> : online ? <Wifi size={12} /> : <WifiOff size={12} />}
-          {aiOnline === null ? '检测中' : online ? '千问在线' : '本地演示模式'}
+          {aiOnline === null ? '检测中' : online ? 'Coze 制图老师在线' : '问老师未连接'}
         </span>
       </div>
 
@@ -219,7 +219,7 @@ export function AiTutorPanel(props: Props) {
       ) : explanation ? (
         <div className="ai-explanation">
           {explainFallback && (
-            <div className="ai-fallback-tip">千问暂时不可用，已显示本地演示讲解。</div>
+        <div className="ai-fallback-tip">智能讲解暂时不可用，已显示本地演示讲解。</div>
           )}
           <p>{explanation}</p>
         </div>

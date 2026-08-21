@@ -10,6 +10,7 @@ import { ModelViewer } from './components/ModelViewer';
 import { DiagnosisPanel } from './components/DiagnosisPanel';
 import { AiTutorPanel } from './components/AiTutorPanel';
 import { PhotoUploadPanel } from './components/PhotoUploadPanel';
+import { BasicTutorPanel } from './components/BasicTutorPanel';
 import { getHealth } from './services/aiApi';
 
 type RightTab = 'model' | 'diagnosis' | 'ai';
@@ -48,7 +49,7 @@ export default function App() {
   );
 
   useEffect(() => {
-    void getHealth().then((r) => setAiOnline(r.online));
+    void getHealth().then((r) => setAiOnline(r.tutorOnline));
   }, []);
 
   const commit = useCallback((next: DrawingEntity[]) => {
@@ -202,6 +203,7 @@ export default function App() {
     return (
       <StartScreen
         question={question}
+        aiOnline={aiOnline}
         onOpenExample={() => setScreen('example')}
         onQuestionMatched={openMatchedQuestion}
       />
@@ -229,7 +231,7 @@ export default function App() {
         </div>
         <div className="topbar__right">
           <span className={`ai-status${aiOnline ? ' ai-status--on' : ''}`}>
-            {aiOnline === null ? '检测中…' : aiOnline ? '千问在线' : '本地演示模式'}
+            {aiOnline === null ? '检测中…' : aiOnline ? 'Coze 在线' : '问老师未连接'}
           </span>
           <button className="tool-btn" onClick={backToHome} title="返回开始页面">
             <ArrowLeft size={14} />
@@ -379,10 +381,12 @@ export default function App() {
 
 function StartScreen({
   question,
+  aiOnline,
   onOpenExample,
   onQuestionMatched,
 }: {
   question: Question;
+  aiOnline: boolean | null;
   onOpenExample: () => void;
   onQuestionMatched: (questionId: string, givenViews: ViewName[]) => void;
 }) {
@@ -425,6 +429,7 @@ function StartScreen({
             </button>
           </section>
         </div>
+        <BasicTutorPanel aiOnline={aiOnline} />
       </main>
     </div>
   );

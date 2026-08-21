@@ -1,16 +1,18 @@
-// 千问服务端代理：/api/health、/api/ai/explain、/api/ai/chat
+// AI 服务端代理：百炼负责视觉识图与诊断讲解，Coze 智能体负责“问老师”对话。
 import 'dotenv/config';
 import express, { type ErrorRequestHandler } from 'express';
 import type { DiagnosticItem } from './shared/types';
 import { chatCompletion, loadQwenEnv, QwenError, visionCompletion } from './qwenClient';
-import { buildChatPrompt, buildExplainPrompt } from './prompts';
+import { buildExplainPrompt } from './prompts';
 import { MAX_IMAGE_BYTES, TemporaryImageStore, validateImageUpload } from './imageUploads';
 import { questionMatchCatalog, type ViewName } from './questionCatalog';
 import { buildQuestionMatchPrompt, parseQuestionMatchResponse } from './questionMatcher';
+import { cozeChatCompletion, CozeError, loadCozeEnv } from './cozeClient';
 
 const app = express();
 const PORT = Number(process.env.PORT ?? 3001);
 const env = loadQwenEnv();
+const cozeEnv = loadCozeEnv();
 export const pendingQuestionImages = new TemporaryImageStore();
 
 app.post(
@@ -135,9 +137,11 @@ app.get('/api/health', (_req, res) => {
   // 只返回配置状态，绝不返回密钥
   res.json({
     ok: true,
-    aiConfigured: env !== null,
+    aiConfigured: env !== null || cozeEnv !== null,
     model: env?.model ?? null,
     visionModel: env?.visionModel ?? null,
+    tutorConfigured: cozeEnv !== null,
+    tutorProvider: cozeEnv ? 'coze' : null,
   });
 });
 
@@ -184,7 +188,7 @@ app.post('/api/ai/explain', async (req, res) => {
 });
 
 /** 把千问错误转成可读信息，不向前端暴露堆栈或请求细节 */
-function readableQwenError(e: unknown, kind: '讲解' | '问答'): string {
+function readableQwenError(e: unknown, kind: '讲解'): string {
   if (e instanceof QwenError && e.message.includes('超时')) {
     return `${kind}请求超时，请稍后重试`;
   }
@@ -237,32 +241,65 @@ app.post('/api/ai/chat', async (req, res) => {
         }
       : null;
 
-  if (!env) {
-    res.status(503).json({ ok: false, error: 'AI 未配置（本地演示模式）' });
+  if (!cozeEnv) {
+    res.status(503).json({ ok: false, error: 'Coze 制图老师尚未配置' });
     return;
   }
-  const prompt = buildChatPrompt({
-    questionId,
-    title: String(body.title ?? 'Q001').slice(0, 200),
-    projectionMethod,
-    targetView,
-    maxScore,
-    knowledgePoints: Array.isArray(body.knowledgePoints)
+  if (body.scene === 'basic') {
+    const priorHistory = history.at(-1)?.role === 'user' && history.at(-1)?.content === question
+      ? history.slice(0, -1)
+      : history;
+    // 与 Coze 的 basic_knowledge 对话流约定：USER_INPUT 是下面的 JSON 字符串。
+    // 对话流会将它拆成 basicqa_v1 所需的 user_question 和 history_json 两个输入。
+    const flowInput = JSON.stringify({
+      user_question: question,
+      history_json: JSON.stringify(priorHistory),
+    });
+    try {
+      const content = await cozeChatCompletion(cozeEnv, flowInput, 'drawing-web-basic');
+      res.json({ ok: true, content });
+    } catch (e) {
+      const msg = e instanceof CozeError && e.message.includes('超时')
+        ? '制图老师响应超时，请稍后重试'
+        : '制图老师暂时不可用，请稍后重试';
+      res.status(502).json({ ok: false, error: msg });
+    }
+    return;
+  }
+  const title = String(body.title ?? 'Q001').slice(0, 200);
+  const knowledgePoints = Array.isArray(body.knowledgePoints)
       ? body.knowledgePoints.map((s: unknown) => String(s).slice(0, 100)).slice(0, 20)
-      : [],
-    viewsSummary,
-    studentLineSummary,
+      : [];
+  const priorHistory = history.at(-1)?.role === 'user' && history.at(-1)?.content === question
+    ? history.slice(0, -1)
+    : history;
+  const contextJson = JSON.stringify({
+    question_id: questionId,
+    title,
+    projection_method: projectionMethod,
+    target_view: targetView,
+    max_score: maxScore,
+    knowledge_points: knowledgePoints,
+    views_summary: viewsSummary,
+    student_drawing: studentLineSummary,
     grade,
-    selectedFeatureId,
-    history,
-    question,
-    mode,
+    selected_feature: selectedFeatureId,
+    history: priorHistory,
   });
+  const agentRequest = [
+    '这是来自网页“问老师”的机械制图教学请求。请按照你已配置的人设处理；若已配置教学工作流，必须调用该工作流。',
+    `context_json: ${contextJson}`,
+    `user_question: ${question}`,
+    `chat_mode: ${mode}`,
+    '只返回面向学生的纯文本最终回答，不使用 Markdown，不展示工作流参数、调试信息或推理过程。',
+  ].join('\n');
   try {
-    const content = await chatCompletion(env, '你是机械制图课程助教。', prompt);
+    const content = await cozeChatCompletion(cozeEnv, agentRequest, `drawing-web-${questionId || 'guest'}`);
     res.json({ ok: true, content });
   } catch (e) {
-    const msg = readableQwenError(e, '问答');
+    const msg = e instanceof CozeError && e.message.includes('超时')
+      ? '制图老师响应超时，请稍后重试'
+      : '制图老师暂时不可用，请稍后重试';
     res.status(502).json({ ok: false, error: msg });
   }
 });
@@ -283,5 +320,5 @@ app.use(handleRequestError);
 app.listen(PORT, () => {
   // 只输出配置状态，绝不输出密钥
   console.log(`[server] listening on http://localhost:${PORT}`);
-  console.log(`[server] AI 已配置 / 未配置：${env ? '已配置' : '未配置（本地演示模式）'}`);
+  console.log(`[server] 百炼视觉：${env ? '已配置' : '未配置'}；Coze 制图老师：${cozeEnv ? '已配置' : '未配置'}`);
 });

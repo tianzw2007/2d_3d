@@ -70,6 +70,13 @@ body {
 .example-option__meta dt { color: var(--text-dim); }
 .example-option__meta dd { margin: 0; text-align: right; }
 .example-option__button { width: 100%; justify-content: center; margin-top: auto; padding: 9px 12px; }
+.basic-tutor { margin-top: 20px; padding: 18px; }
+.basic-tutor__heading { display: grid; grid-template-columns: auto 1fr auto; align-items: start; gap: 12px; }
+.basic-tutor__icon { display: grid; place-items: center; width: 50px; height: 50px; border-radius: 12px; background: #ecfdf5; color: #047857; }
+.basic-tutor__heading h2 { margin: 6px 0 2px; font-size: 18px; }
+.basic-tutor__heading p { margin: 0; color: var(--text-dim); }
+.basic-tutor__chat { min-height: 150px; max-height: 290px; margin-top: 14px; padding: 10px; border: 1px solid #e2e8f0; border-radius: 8px; background: #fbfcfd; }
+.basic-tutor__welcome { margin: auto; max-width: 520px; color: var(--text-dim); text-align: center; }
 
 /* 三栏布局 */
 .layout {
@@ -292,4 +299,6 @@ body {
   .start-page { width: min(100% - 20px, 560px); padding-top: 24px; }
   .start-page__options { grid-template-columns: 1fr; }
   .topbar__title { display: none; }
+  .basic-tutor__heading { grid-template-columns: auto 1fr; }
+  .basic-tutor__heading > .ai-status { grid-column: 2; justify-self: start; }
 }

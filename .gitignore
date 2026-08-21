@@ -1,4 +1,8 @@
 node_modules/
+.python-packages/
+__pycache__/
+tmp/
+output/
 dist/
 .env
 *.local

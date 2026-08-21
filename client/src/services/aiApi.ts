@@ -32,6 +32,13 @@ interface ChatPayload {
   question: string;
 }
 
+interface BasicChatPayload {
+  scene: 'basic';
+  question: string;
+  history: Array<{ role: 'user' | 'assistant'; content: string }>;
+  studentLevel: 'mechanical_drawing_A1';
+}
+
 export interface AiResult {
   ok: boolean;
   content?: string;
@@ -60,13 +67,28 @@ async function request<T>(path: string, body: T): Promise<AiResult> {
   }
 }
 
-export async function getHealth(): Promise<{ online: boolean; model?: string }> {
+export async function getHealth(): Promise<{
+  online: boolean;
+  tutorOnline: boolean;
+  tutorProvider?: string;
+  model?: string;
+}> {
   try {
     const res = await fetch('/api/health');
-    const data = (await res.json()) as { aiConfigured: boolean; model?: string };
-    return { online: data.aiConfigured === true, model: data.model };
+    const data = (await res.json()) as {
+      aiConfigured: boolean;
+      tutorConfigured?: boolean;
+      tutorProvider?: string;
+      model?: string;
+    };
+    return {
+      online: data.aiConfigured === true,
+      tutorOnline: data.tutorConfigured === true,
+      tutorProvider: data.tutorProvider,
+      model: data.model,
+    };
   } catch {
-    return { online: false };
+    return { online: false, tutorOnline: false };
   }
 }
 
@@ -76,4 +98,16 @@ export function postExplain(payload: ExplainPayload): Promise<AiResult> {
 
 export function postChat(payload: ChatPayload): Promise<AiResult> {
   return request('/api/ai/chat', payload);
+}
+
+export function postBasicChat(
+  question: string,
+  history: BasicChatPayload['history'],
+): Promise<AiResult> {
+  return request('/api/ai/chat', {
+    scene: 'basic',
+    question,
+    history,
+    studentLevel: 'mechanical_drawing_A1',
+  } satisfies BasicChatPayload);
 }
