@@ -169,7 +169,7 @@ export function AiTutorPanel(props: Props) {
       Object.entries(question.givenViews).map(([view, entities]) => [
         view,
         (entities ?? []).map(
-          (e) => `${e.id}:${e.lineType}@${JSON.stringify(e.type === 'circle' ? [e.center, e.radius] : [e.start, e.end])}`,
+          (e) => `${e.id}:${e.lineType}@${JSON.stringify(e.type === 'circle' ? [e.center, e.radius] : e.type === 'curve' ? e.points : [e.start, e.end])}`,
         ),
       ]),
     );

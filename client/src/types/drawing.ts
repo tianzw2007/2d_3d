@@ -25,7 +25,18 @@ export interface DrawingCircle {
   scoreWeight: number;
 }
 
-export type DrawingEntity = DrawingLine | DrawingCircle;
+/** 平滑曲线必须经过所有控制点；点序即学生的作图顺序。 */
+export interface DrawingCurve {
+  id: string;
+  type: 'curve';
+  points: Array<[number, number]>;
+  lineType: LineType;
+  featureId: string;
+  label: string;
+  scoreWeight: number;
+}
+
+export type DrawingEntity = DrawingLine | DrawingCircle | DrawingCurve;
 
 export type ToolName =
   | 'select'
@@ -33,6 +44,7 @@ export type ToolName =
   | 'hidden'
   | 'center'
   | 'circle'
+  | 'curve'
   | 'rect'
   | 'eraser';
 

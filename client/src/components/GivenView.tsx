@@ -2,6 +2,7 @@
 import { useMemo, useRef } from 'react';
 import type { DrawingEntity, Question, ViewName } from '../types/drawing';
 import { buildEntityHighlightMap } from '../geometry/featureLinks';
+import { sampleSmoothCurve, smoothCurvePath } from '../geometry/smoothCurve';
 
 interface Props {
   question: Question;
@@ -130,6 +131,9 @@ export function GivenView({
       const c = toScreen(e.center[0], e.center[1]);
       return <circle key={e.id} cx={c.x} cy={c.y} r={e.radius * 2.2} fill="none" {...common} />;
     }
+    if (e.type === 'curve') {
+      return <path key={e.id} d={smoothCurvePath(e.points.map(([x, y]) => toScreen(x, y)))} fill="none" {...common} />;
+    }
     const a = toScreen(e.start[0], e.start[1]);
     const b = toScreen(e.end[0], e.end[1]);
     return <line key={e.id} x1={a.x} y1={a.y} x2={b.x} y2={b.y} {...common} />;
@@ -167,6 +171,14 @@ function entityDistance(
   if (entity.type === 'circle') {
     const center = toScreen(entity.center[0], entity.center[1]);
     return Math.abs(Math.hypot(x - center.x, y - center.y) - entity.radius * 2.2);
+  }
+  if (entity.type === 'curve') {
+    const points = sampleSmoothCurve(entity.points.map(([x, y]) => ({ x, y }))).map((point) => toScreen(point.x, point.y));
+    let nearest = Infinity;
+    for (let index = 0; index < points.length - 1; index += 1) {
+      nearest = Math.min(nearest, pointToSegmentDistance(x, y, points[index].x, points[index].y, points[index + 1].x, points[index + 1].y));
+    }
+    return nearest;
   }
   const start = toScreen(entity.start[0], entity.start[1]);
   const end = toScreen(entity.end[0], entity.end[1]);

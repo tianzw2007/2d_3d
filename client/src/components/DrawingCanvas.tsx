@@ -1,13 +1,15 @@
 // 电子画板：SVG 网格 + 画线/画圆/矩形/选择/橡皮擦/撤销/重做/清空 + 判题颜色 + 标准答案叠加
 import { useEffect, useMemo, useRef, useState, useCallback } from 'react';
 import { Highlighter, Maximize2, Ruler, ZoomIn, ZoomOut } from 'lucide-react';
-import type { DrawingCircle, DrawingEntity, DrawingLine, GradeResult, LineType, Question, ToolName, ViewName } from '../types/drawing';
+import type { DrawingCircle, DrawingCurve, DrawingEntity, DrawingLine, GradeResult, LineType, Question, ToolName, ViewName } from '../types/drawing';
 import { snapPoint, dist } from '../geometry/lineUtils';
 import { buildEntityHighlightMap, buildStudentHighlightMap } from '../geometry/featureLinks';
 import { svgToWorld, worldToSvg } from '../geometry/canvasCoordinates';
 import { type CanvasViewport } from '../geometry/canvasViewport';
 import { LineToolbar } from './LineToolbar';
 import { buildProjectionLayout } from '../geometry/projectionLayout';
+import { collectProjectionPoints, nearestProjectionPoint, projectSelectedPoints, type ProjectionPoint } from '../geometry/projectionPoints';
+import { sampleSmoothCurve, smoothCurvePath } from '../geometry/smoothCurve';
 
 interface Props {
   question: Question;
@@ -43,6 +45,7 @@ const LINK_HIGHLIGHT = '#0284c7';
 const MIN_BOARD_ZOOM = 0.5;
 const MAX_BOARD_ZOOM = 8;
 const DEFAULT_BOARD_ZOOM = 2.2;
+const PROJECTION_POINT_SNAP_PX = 14;
 
 interface PanSession {
   clientX: number;
@@ -80,7 +83,13 @@ function distToEntity(p: Pt, e: DrawingEntity): number {
   if (e.type === 'line') {
     return distToSegment(p, w2p(e.start), w2p(e.end));
   }
-  return Math.abs(dist([p.x, p.y], e.center) - e.radius);
+  if (e.type === 'circle') return Math.abs(dist([p.x, p.y], e.center) - e.radius);
+  const samples = sampleSmoothCurve(e.points.map(w2p));
+  let nearest = Infinity;
+  for (let index = 0; index < samples.length - 1; index += 1) {
+    nearest = Math.min(nearest, distToSegment(p, samples[index], samples[index + 1]));
+  }
+  return nearest;
 }
 
 /** 端点吸附：网格吸附后，再就近捕捉已画图元的端点/圆心，便于线段拼接 */
@@ -88,7 +97,11 @@ function snapToEndpoint(p: Pt, ents: DrawingEntity[]): Pt {
   let best = p;
   let bestD = SNAP_TOL;
   for (const e of ents) {
-    const pts: Pt[] = e.type === 'line' ? [w2p(e.start), w2p(e.end)] : [w2p(e.center)];
+    const pts: Pt[] = e.type === 'line'
+      ? [w2p(e.start), w2p(e.end)]
+      : e.type === 'circle'
+        ? [w2p(e.center)]
+        : e.points.map(w2p);
     for (const q of pts) {
       const d = dist([p.x, p.y], [q.x, q.y]);
       if (d < bestD) {
@@ -104,10 +117,19 @@ function isLineTool(t: ToolName): boolean {
   return t === 'visible' || t === 'hidden' || t === 'center';
 }
 
+function lineTypeForTool(tool: ToolName): LineType {
+  return tool === 'hidden' ? 'hidden' : tool === 'center' ? 'center' : 'visible';
+}
+
 function initialViewport(size: { width: number; height: number }, zoom = DEFAULT_BOARD_ZOOM): CanvasViewport {
   const width = size.width / zoom;
   const height = size.height / zoom;
   return { x: (size.width - width) / 2, y: (size.height - height) / 2, width, height };
+}
+
+function formatGridLength(value: number): string {
+  const rounded = Math.round(value * 10) / 10;
+  return Number.isInteger(rounded) ? String(rounded) : rounded.toFixed(1);
 }
 
 export function DrawingCanvas(props: Props) {
@@ -132,6 +154,15 @@ export function DrawingCanvas(props: Props) {
   } = props;
 
   const layout = useMemo(() => buildProjectionLayout(Q), [Q]);
+  const givenViews = useMemo(
+    () => (Object.keys(Q.givenViews) as ViewName[]).filter((view) => Q.givenViews[view] !== undefined),
+    [Q.givenViews],
+  );
+  const projectionPointsByView = useMemo(() => {
+    const result: Partial<Record<ViewName, ProjectionPoint[]>> = {};
+    for (const view of givenViews) result[view] = collectProjectionPoints(Q.givenViews[view] ?? []);
+    return result;
+  }, [Q.givenViews, givenViews]);
   const gridStep = Q.snapGrid * DISPLAY_GRID_MULTIPLIER;
   const targetPlacement = layout.placements[Q.targetView];
   const boardBounds = layout.boardBounds;
@@ -143,17 +174,98 @@ export function DrawingCanvas(props: Props) {
   const suppressNextClickRef = useRef(false);
   const [draft, setDraft] = useState<Pt | null>(null);
   const [preview, setPreview] = useState<Pt | null>(null);
+  const [curveDraft, setCurveDraft] = useState<Pt[]>([]);
+  const [drawingLineType, setDrawingLineType] = useState<LineType>(() => lineTypeForTool(tool));
   const [mouseWorld, setMouseWorld] = useState<Pt | null>(null);
   const [snapPreview, setSnapPreview] = useState<Pt | null>(null);
+  const [hoveredProjectionPoint, setHoveredProjectionPoint] = useState<{ view: ViewName; point: ProjectionPoint } | null>(null);
+  const [projectionSelections, setProjectionSelections] = useState<Partial<Record<ViewName, ProjectionPoint>>>({});
   const [measureMode, setMeasureMode] = useState(false);
   const [measurement, setMeasurement] = useState<MeasurementSelection | null>(null);
   const [viewport, setViewport] = useState<CanvasViewport>(() => initialViewport(canvasSize));
   const [panSession, setPanSession] = useState<PanSession | null>(null);
   const zoom = canvasSize.width / viewport.width;
+  const projectedTargetPoint = useMemo(
+    () => projectSelectedPoints(Q.targetView, projectionSelections),
+    [Q.targetView, projectionSelections],
+  );
+  const selectedLine = useMemo(() => {
+    const entity = entities.find((item) => item.id === selectedId);
+    return entity?.type === 'line' ? entity : null;
+  }, [entities, selectedId]);
+  const selectedCircle = useMemo(() => {
+    const entity = entities.find((item) => item.id === selectedId);
+    return entity?.type === 'circle' ? entity : null;
+  }, [entities, selectedId]);
+  const [lineLengthInput, setLineLengthInput] = useState('');
+  const [circleRadiusInput, setCircleRadiusInput] = useState('');
 
   useEffect(() => {
     setViewport(initialViewport(canvasSize));
   }, [Q.id, Q.targetView, canvasSize]);
+
+  useEffect(() => {
+    setProjectionSelections({});
+    setHoveredProjectionPoint(null);
+    setCurveDraft([]);
+  }, [Q.id, Q.targetView, Q.givenViews]);
+
+  useEffect(() => {
+    if (tool !== 'curve') {
+      setCurveDraft([]);
+    }
+  }, [tool]);
+
+  useEffect(() => {
+    if (isLineTool(tool)) setDrawingLineType(lineTypeForTool(tool));
+  }, [tool]);
+
+  useEffect(() => {
+    if (!selectedLine) {
+      setLineLengthInput('');
+      return;
+    }
+    setLineLengthInput(formatGridLength(dist(selectedLine.start, selectedLine.end) / gridStep));
+  }, [gridStep, selectedLine]);
+
+  useEffect(() => {
+    if (!selectedCircle) {
+      setCircleRadiusInput('');
+      return;
+    }
+    setCircleRadiusInput(formatGridLength(selectedCircle.radius / gridStep));
+  }, [gridStep, selectedCircle]);
+
+  const applyLineLength = useCallback(() => {
+    if (!selectedLine) return;
+    const requestedGrids = Number(lineLengthInput);
+    if (!Number.isFinite(requestedGrids) || requestedGrids <= 0) return;
+    const dx = selectedLine.end[0] - selectedLine.start[0];
+    const dy = selectedLine.end[1] - selectedLine.start[1];
+    const currentLength = Math.hypot(dx, dy);
+    if (currentLength < 1e-8) return;
+    const requestedLength = requestedGrids * gridStep;
+    const updated: DrawingLine = {
+      ...selectedLine,
+      // 保持第一次落笔的起点；仅沿原方向移动终点。
+      end: [
+        selectedLine.start[0] + (dx / currentLength) * requestedLength,
+        selectedLine.start[1] + (dy / currentLength) * requestedLength,
+      ],
+    };
+    onChange(entities.map((entity) => entity.id === selectedLine.id ? updated : entity));
+  }, [entities, gridStep, lineLengthInput, onChange, selectedLine]);
+
+  const applyCircleRadius = useCallback(() => {
+    if (!selectedCircle) return;
+    const requestedGrids = Number(circleRadiusInput);
+    if (!Number.isFinite(requestedGrids) || requestedGrids <= 0) return;
+    const updated: DrawingCircle = {
+      ...selectedCircle,
+      radius: requestedGrids * gridStep,
+    };
+    onChange(entities.map((entity) => entity.id === selectedCircle.id ? updated : entity));
+  }, [circleRadiusInput, entities, gridStep, onChange, selectedCircle]);
 
   const boardToScreen = useCallback((wx: number, wy: number): Pt => {
     return worldToSvg(
@@ -196,6 +308,22 @@ export function DrawingCanvas(props: Props) {
     const boardPoint = eventToBoard(e);
     return { x: boardPoint.x - targetPlacement.x, y: boardPoint.y - targetPlacement.y };
   }, [eventToBoard, targetPlacement]);
+
+  /** 在任一已知视图中查找光标附近的端点、圆心或交点。 */
+  const specialPointAtEvent = useCallback((e: React.MouseEvent) => {
+    const boardPoint = eventToBoard(e);
+    const tolerance = PROJECTION_POINT_SNAP_PX / (SCALE * zoom);
+    let best: { view: ViewName; point: ProjectionPoint; distance: number } | null = null;
+    for (const view of givenViews) {
+      const placement = layout.placements[view];
+      const localPoint = { x: boardPoint.x - placement.x, y: boardPoint.y - placement.y };
+      const point = nearestProjectionPoint(localPoint, projectionPointsByView[view] ?? [], tolerance);
+      if (!point) continue;
+      const distance = Math.hypot(localPoint.x - point.x, localPoint.y - point.y);
+      if (!best || distance < best.distance) best = { view, point, distance };
+    }
+    return best ? { view: best.view, point: best.point } : null;
+  }, [eventToBoard, givenViews, layout.placements, projectionPointsByView, zoom]);
 
   const snapWorldPoint = useCallback((point: Pt): Pt => {
     // 网格画在统一工作台坐标中；学生作图区有自己的偏移量。
@@ -352,11 +480,13 @@ export function DrawingCanvas(props: Props) {
         return;
       }
       const rawPoint = eventToWorld(e);
+      const specialPoint = specialPointAtEvent(e);
       const snappedPoint = snapWorldPoint(rawPoint);
       setMouseWorld(rawPoint);
+      setHoveredProjectionPoint(specialPoint);
       const endpointPoint = snapToEndpoint(snappedPoint, entities);
       setSnapPreview(
-        endpointPoint.x !== rawPoint.x || endpointPoint.y !== rawPoint.y
+        !specialPoint && (endpointPoint.x !== rawPoint.x || endpointPoint.y !== rawPoint.y)
           ? endpointPoint
           : null,
       );
@@ -368,8 +498,11 @@ export function DrawingCanvas(props: Props) {
             : snappedPoint,
         );
       }
+      if (tool === 'curve' && curveDraft.length > 0) {
+        setPreview(snapToEndpoint(snappedPoint, entities));
+      }
     },
-    [draft, entities, eventToWorld, panSession, snapWorldPoint, tool],
+    [curveDraft.length, draft, entities, eventToWorld, panSession, snapWorldPoint, specialPointAtEvent, tool],
   );
 
   const finishDraft = useCallback(
@@ -388,6 +521,7 @@ export function DrawingCanvas(props: Props) {
             scoreWeight: 0,
           };
           onChange([...entities, nl]);
+          onSelect(nl.id);
         }
       } else if (tool === 'circle') {
         const radius = dist([draft!.x, draft!.y], [p.x, p.y]);
@@ -397,12 +531,13 @@ export function DrawingCanvas(props: Props) {
             type: 'circle',
             center: [draft!.x, draft!.y],
             radius,
-            lineType: 'visible',
+            lineType: drawingLineType,
             featureId: '',
             label: '',
             scoreWeight: 0,
           };
           onChange([...entities, nc]);
+          onSelect(nc.id);
         }
       } else if (tool === 'rect') {
         const x1 = draft!.x;
@@ -415,7 +550,7 @@ export function DrawingCanvas(props: Props) {
             type: 'line',
             start: a,
             end: b,
-            lineType: 'visible',
+            lineType: drawingLineType,
             featureId: '',
             label: '',
             scoreWeight: 0,
@@ -432,8 +567,36 @@ export function DrawingCanvas(props: Props) {
       setDraft(null);
       setPreview(null);
     },
-    [tool, draft, entities, onChange],
+    [tool, draft, drawingLineType, entities, onChange, onSelect],
   );
+
+  const finishCurve = useCallback(() => {
+    if (curveDraft.length < 3) return;
+    const curve: DrawingCurve = {
+      id: makeId(),
+      type: 'curve',
+      points: curveDraft.map((point) => [point.x, point.y]),
+      lineType: drawingLineType,
+      featureId: '',
+      label: '',
+      scoreWeight: 0,
+    };
+    onChange([...entities, curve]);
+    onSelect(curve.id);
+    setCurveDraft([]);
+    setPreview(null);
+  }, [curveDraft, drawingLineType, entities, onChange, onSelect]);
+
+  useEffect(() => {
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === 'Enter' && tool === 'curve' && curveDraft.length >= 3 && !isTextInput(event.target)) {
+        event.preventDefault();
+        finishCurve();
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [curveDraft.length, finishCurve, tool]);
 
   const handleClick = useCallback(
     (e: React.MouseEvent) => {
@@ -441,7 +604,21 @@ export function DrawingCanvas(props: Props) {
         suppressNextClickRef.current = false;
         return;
       }
+      const specialPoint = specialPointAtEvent(e);
+      if (specialPoint && !measureMode) {
+        // 已知视图上的关键点优先作为投影取点，不会误写到待补视图。
+        setProjectionSelections((current) => ({ ...current, [specialPoint.view]: specialPoint.point }));
+        setDraft(null);
+        setPreview(null);
+        return;
+      }
       const rawPoint = eventToWorld(e);
+      const snappedCurvePoint = snapToEndpoint(snapWorldPoint(rawPoint), entities);
+      if (tool === 'curve') {
+        setCurveDraft((points) => [...points, snappedCurvePoint]);
+        setPreview(null);
+        return;
+      }
       const p = tool === 'select' || tool === 'eraser' ? rawPoint : snapWorldPoint(rawPoint);
       // 测量模式只读取图元，不改变学生作图。
       if (measureMode) return;
@@ -484,7 +661,7 @@ export function DrawingCanvas(props: Props) {
         finishDraft(sp);
       }
     },
-    [tool, draft, entities, measureMode, onChange, onSelect, eventToWorld, finishDraft, snapWorldPoint, zoom],
+    [tool, draft, entities, measureMode, onChange, onSelect, eventToWorld, finishDraft, snapWorldPoint, specialPointAtEvent, zoom],
   );
 
   const renderLine = (
@@ -578,12 +755,40 @@ export function DrawingCanvas(props: Props) {
         </g>
       );
     }
+    if (entity.type === 'curve') {
+      const points = entity.points.map(([x, y]) => toScreenForView(view, x, y));
+      return <path key={`given-${view}-${entity.id}`} d={smoothCurvePath(points)} fill="none" stroke={highlighted ? LINK_HIGHLIGHT : '#1e293b'} strokeWidth={highlighted ? 3.2 : 1.8} strokeDasharray={dashFor(entity.lineType)} className="given-entity" pointerEvents="none" />;
+    }
     const start = toScreenForView(view, entity.start[0], entity.start[1]);
     const end = toScreenForView(view, entity.end[0], entity.end[1]);
     return (
       <g key={`given-${view}-${entity.id}`}>
         <line x1={start.x} y1={start.y} x2={end.x} y2={end.y} stroke="transparent" strokeWidth={14} pointerEvents="stroke" {...events} />
         <line x1={start.x} y1={start.y} x2={end.x} y2={end.y} stroke={highlighted ? LINK_HIGHLIGHT : '#1e293b'} strokeWidth={highlighted ? 3.2 : entity.lineType === 'visible' ? 1.8 : 1.4} strokeDasharray={dashFor(entity.lineType)} className="given-entity" pointerEvents="none" />
+      </g>
+    );
+  };
+
+  const renderCurve = (
+    curve: DrawingCurve,
+    color: string,
+    strokeWidth: number,
+    opacity = 1,
+    emphasized = false,
+  ) => {
+    const screenPoints = curve.points.map(([x, y]) => toScreen(x, y));
+    return (
+      <g key={curve.id}>
+        <path
+          d={smoothCurvePath(screenPoints)}
+          fill="none"
+          stroke={emphasized ? LINK_HIGHLIGHT : color}
+          strokeWidth={emphasized ? strokeWidth + 2 : strokeWidth}
+          strokeDasharray={dashFor(curve.lineType)}
+          opacity={opacity}
+          className={emphasized ? 'draw-line draw-line--hl' : 'draw-line'}
+          pointerEvents="none"
+        />
       </g>
     );
   };
@@ -609,11 +814,12 @@ export function DrawingCanvas(props: Props) {
       return (
         <g className="measurement" pointerEvents="none">
           <line x1={start.x} y1={start.y} x2={end.x} y2={end.y} className="measurement__line" />
-          <rect x={x - 48} y={y - 15} width={96} height={22} rx={4} className="measurement__label-bg" />
-          <text x={x} y={y} className="measurement__label" textAnchor="middle">{label}</text>
+        <rect x={x - 132} y={y - 45} width={264} height={66} rx={7} className="measurement__label-bg" />
+        <text x={x} y={y + 10} className="measurement__label" textAnchor="middle">{label}</text>
         </g>
       );
     }
+    if (entity.type === 'curve') return null;
     const center = project(entity.center[0], entity.center[1]);
     const radius = entity.radius * SCALE;
     const angle = -Math.PI / 4;
@@ -625,8 +831,8 @@ export function DrawingCanvas(props: Props) {
         <circle cx={center.x} cy={center.y} r={radius} className="measurement__circle" />
         <line x1={center.x} y1={center.y} x2={edge.x} y2={edge.y} className="measurement__radius" />
         <line x1={edge.x} y1={edge.y} x2={labelPoint.x} y2={labelPoint.y} className="measurement__line" />
-        <rect x={labelPoint.x - 48} y={labelPoint.y - 20} width={96} height={22} rx={4} className="measurement__label-bg" />
-        <text x={labelPoint.x} y={labelPoint.y - 5} className="measurement__label" textAnchor="middle">{label}</text>
+        <rect x={labelPoint.x - 132} y={labelPoint.y - 48} width={264} height={66} rx={7} className="measurement__label-bg" />
+        <text x={labelPoint.x} y={labelPoint.y + 9} className="measurement__label" textAnchor="middle">{label}</text>
       </g>
     );
   };
@@ -646,7 +852,60 @@ export function DrawingCanvas(props: Props) {
     return <line x1={start.x} y1={start.y} x2={end.x} y2={end.y} className="first-angle-locator" pointerEvents="none" />;
   };
 
-  const activeLineType: LineType = tool === 'hidden' ? 'hidden' : tool === 'center' ? 'center' : 'visible';
+  const renderProjectionGuides = () => {
+    if (Q.projectionMethod !== 'first_angle' || Q.targetView !== 'left' || !projectedTargetPoint) return null;
+    const frontPoint = projectionSelections.front;
+    const topPoint = projectionSelections.top;
+    if (!frontPoint || !topPoint) return null;
+    const fromFront = toScreenForView('front', frontPoint.x, frontPoint.y);
+    const fromTop = toScreenForView('top', topPoint.x, topPoint.y);
+    const target = toScreen(projectedTargetPoint.x, projectedTargetPoint.y);
+    const turn = boardToScreen(
+      layout.placements.left.x - topPoint.y,
+      layout.placements.top.y + topPoint.y,
+    );
+    return (
+      <g className="projection-guide" pointerEvents="none">
+        <line x1={fromFront.x} y1={fromFront.y} x2={target.x} y2={target.y} />
+        <path d={`M ${fromTop.x} ${fromTop.y} L ${turn.x} ${turn.y} L ${target.x} ${target.y}`} />
+      </g>
+    );
+  };
+
+  const renderProjectionPoints = () => {
+    const samePoint = (a: ProjectionPoint | undefined, b: ProjectionPoint) =>
+      Boolean(a && Math.abs(a.x - b.x) < 0.01 && Math.abs(a.y - b.y) < 0.01);
+    return (
+      <g className="projection-points" pointerEvents="none">
+        {givenViews.flatMap((view) => (projectionPointsByView[view] ?? []).map((point, index) => {
+          const screenPoint = toScreenForView(view, point.x, point.y);
+          const selected = samePoint(projectionSelections[view], point);
+          const hovered = hoveredProjectionPoint?.view === view && samePoint(hoveredProjectionPoint.point, point);
+          return (
+            <circle
+              key={`projection-source-${view}-${index}`}
+              cx={screenPoint.x}
+              cy={screenPoint.y}
+              r={selected ? 5.5 : hovered ? 4.4 : 2.1}
+              className={selected ? 'projection-point projection-point--selected' : hovered ? 'projection-point projection-point--hovered' : 'projection-point'}
+            />
+          );
+        }))}
+        {projectedTargetPoint && (() => {
+          const target = toScreen(projectedTargetPoint.x, projectedTargetPoint.y);
+          return (
+            <g className="projection-target-point">
+              <circle cx={target.x} cy={target.y} r={9} />
+              <circle cx={target.x} cy={target.y} r={4.7} />
+              <text x={target.x + 12} y={target.y - 10}>投影点</text>
+            </g>
+          );
+        })()}
+      </g>
+    );
+  };
+
+  const activeLineType = drawingLineType;
 
   // 矩形预览的四条边
   const rectPreviewEdges = useMemo(() => {
@@ -661,48 +920,68 @@ export function DrawingCanvas(props: Props) {
     ];
   }, [tool, draft, preview, toScreen]);
 
-  const givenSheets = (Object.keys(Q.givenViews) as ViewName[])
-    .filter((view) => Q.givenViews[view] !== undefined)
-    .map((view) => ({ view }));
+  const givenSheets = givenViews.map((view) => ({ view }));
 
   return (
     <div className="canvas-wrap">
       <div className="canvas-toolbar">
-        <LineToolbar tool={tool} onToolChange={onToolChange} />
-        <button
-          className={`tool-btn${highlightEnabled ? ' tool-btn--active' : ''}`}
-          type="button"
-          onClick={() => onHighlightEnabledChange(!highlightEnabled)}
-          aria-pressed={highlightEnabled}
-          title="开启或关闭二维—三维高亮联动"
-        >
-          <Highlighter size={15} />
-          <span>高亮</span>
-        </button>
-        <button
-          className={`tool-btn${measureMode ? ' tool-btn--active' : ''}`}
-          type="button"
-          onClick={() => setMeasureMode((active) => {
-            if (active) setMeasurement(null);
-            return !active;
-          })}
-          aria-pressed={measureMode}
-          title="测量直线长度或圆的半径"
-        >
-          <Ruler size={15} />
-          <span>测量</span>
-        </button>
-        <div className="canvas-view-controls" role="toolbar" aria-label="画板缩放">
-          <button className="tool-btn" type="button" onClick={() => changeZoom(zoom / 1.25)} disabled={zoom <= MIN_BOARD_ZOOM} title="缩小画板">
-            <ZoomOut size={15} />
+        <div className="canvas-toolbar__primary">
+          <div className="canvas-toolbar__tools">
+            <LineToolbar tool={tool} activeLineType={drawingLineType} onToolChange={onToolChange} />
+          </div>
+          <div className="canvas-view-controls" role="toolbar" aria-label="画板缩放">
+            <button className="tool-btn" type="button" onClick={() => changeZoom(zoom / 1.25)} disabled={zoom <= MIN_BOARD_ZOOM} title="缩小画板">
+              <ZoomOut size={15} />
+            </button>
+            <span>{Math.round(zoom * 100)}%</span>
+            <button className="tool-btn" type="button" onClick={() => changeZoom(zoom * 1.25)} disabled={zoom >= MAX_BOARD_ZOOM} title="放大画板">
+              <ZoomIn size={15} />
+            </button>
+            <button className="tool-btn" type="button" onClick={() => setViewport(initialViewport(canvasSize))} disabled={Math.abs(zoom - DEFAULT_BOARD_ZOOM) < 0.01} title="回到默认视图">
+              <Maximize2 size={15} />
+            </button>
+          </div>
+        </div>
+        <div className="canvas-toolbar__secondary">
+          <button
+            className={`tool-btn${highlightEnabled ? ' tool-btn--active' : ''}`}
+            type="button"
+            onClick={() => onHighlightEnabledChange(!highlightEnabled)}
+            aria-pressed={highlightEnabled}
+            title="开启或关闭二维—三维高亮联动"
+          >
+            <Highlighter size={15} />
+            <span>高亮</span>
           </button>
-          <span>{Math.round(zoom * 100)}%</span>
-          <button className="tool-btn" type="button" onClick={() => changeZoom(zoom * 1.25)} disabled={zoom >= MAX_BOARD_ZOOM} title="放大画板">
-            <ZoomIn size={15} />
+          <button
+            className={`tool-btn${measureMode ? ' tool-btn--active' : ''}`}
+            type="button"
+            onClick={() => setMeasureMode((active) => {
+              if (active) setMeasurement(null);
+              return !active;
+            })}
+            aria-pressed={measureMode}
+            title="测量直线长度或圆的半径"
+          >
+            <Ruler size={15} />
+            <span>测量</span>
           </button>
-          <button className="tool-btn" type="button" onClick={() => setViewport(initialViewport(canvasSize))} disabled={Math.abs(zoom - DEFAULT_BOARD_ZOOM) < 0.01} title="回到默认视图">
-            <Maximize2 size={15} />
+          <button
+            className="tool-btn"
+            type="button"
+            onClick={() => setProjectionSelections({})}
+            disabled={Object.keys(projectionSelections).length === 0}
+            title="清除已选的投影点"
+          >
+            清除投影点
           </button>
+          {tool === 'curve' && (
+            <>
+              <button className="tool-btn" type="button" onClick={finishCurve} disabled={curveDraft.length < 3} title="至少三个控制点后完成曲线">
+                完成曲线
+              </button>
+            </>
+          )}
         </div>
       </div>
       <svg
@@ -716,7 +995,7 @@ export function DrawingCanvas(props: Props) {
         onMouseMove={handleMouseMove}
         onMouseUp={finishPan}
         onClick={handleClick}
-        onMouseLeave={() => { setMouseWorld(null); setSnapPreview(null); finishPan(); }}
+        onMouseLeave={() => { setMouseWorld(null); setSnapPreview(null); setHoveredProjectionPoint(null); finishPan(); }}
       >
         <defs>
           <marker id="dimension-arrow" viewBox="0 0 8 8" refX="6.5" refY="4" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
@@ -746,6 +1025,8 @@ export function DrawingCanvas(props: Props) {
             {(Q.givenViews[view] ?? []).map((entity) => renderGivenEntity(entity, view))}
           </g>
         ))}
+        {renderProjectionPoints()}
+        {renderProjectionGuides()}
         <g>
         {/* 标准答案叠加（可悬停联动，pointerEvents 需开启才能接收鼠标） */}
         {showOverlay &&
@@ -762,7 +1043,7 @@ export function DrawingCanvas(props: Props) {
                 onSelectHighlight(highlightId);
               } : undefined,
             };
-            if (entity.type === 'circle') {
+    if (entity.type === 'circle') {
               const center = toScreen(entity.center[0], entity.center[1]);
               return (
                 <circle
@@ -777,7 +1058,11 @@ export function DrawingCanvas(props: Props) {
                   opacity={overlayOpacity}
                   {...commonEvents}
                 />
-              );
+      );
+    }
+            if (entity.type === 'curve') {
+              const points = entity.points.map(([x, y]) => toScreen(x, y));
+              return <path key={`ov-${entity.id}`} d={smoothCurvePath(points)} fill="none" stroke={hovered ? LINK_HIGHLIGHT : Q.colors.overlay} strokeWidth={hovered ? 4 : 2.5} strokeDasharray={dashFor(entity.lineType)} opacity={overlayOpacity} {...commonEvents} />;
             }
             const a = toScreen(entity.start[0], entity.start[1]);
             const b = toScreen(entity.end[0], entity.end[1]);
@@ -803,8 +1088,7 @@ export function DrawingCanvas(props: Props) {
           const hovered = canHighlight && hoverHighlightId === highlightId;
           const onEnter = canHighlight ? () => onHoverHighlight(highlightId) : undefined;
           const onLeave = canHighlight ? () => onHoverHighlight(null) : undefined;
-          return entity.type === 'line'
-            ? renderLine(
+          if (entity.type === 'line') return renderLine(
                 entity,
                 hovered ? LINK_HIGHLIGHT : Q.colors.missing,
                 2.5,
@@ -813,8 +1097,8 @@ export function DrawingCanvas(props: Props) {
                 hovered,
                 onEnter,
                 onLeave,
-              )
-            : renderCircle(
+              );
+          if (entity.type === 'circle') return renderCircle(
                 entity,
                 hovered ? LINK_HIGHLIGHT : Q.colors.missing,
                 2.5,
@@ -822,6 +1106,7 @@ export function DrawingCanvas(props: Props) {
                 onEnter,
                 onLeave,
               );
+          return renderCurve(entity, hovered ? LINK_HIGHLIGHT : Q.colors.missing, 2.5, 0.55, hovered);
         })}
         {/* 学生图元 */}
         {entities.map((ent) => {
@@ -832,8 +1117,7 @@ export function DrawingCanvas(props: Props) {
             (highlightEnabled && hoverHighlightId !== null && linkedHighlightId === hoverHighlightId);
           const onEnter = highlightEnabled && linkedHighlightId ? () => onHoverHighlight(linkedHighlightId) : undefined;
           const onLeave = highlightEnabled && linkedHighlightId ? () => onHoverHighlight(null) : undefined;
-          return ent.type === 'line'
-            ? renderLine(
+          if (ent.type === 'line') return renderLine(
                 ent,
                 colorMap[ent.id] ?? '#1e293b',
                 ent.lineType === 'visible' ? 1.8 : 1.4,
@@ -843,8 +1127,8 @@ export function DrawingCanvas(props: Props) {
                 onEnter,
                 onLeave,
                 measureMode ? () => selectMeasurement(ent, Q.targetView) : undefined,
-              )
-            : renderCircle(
+              );
+          if (ent.type === 'circle') return renderCircle(
                 ent,
                 colorMap[ent.id] ?? '#1e293b',
                 ent.lineType === 'visible' ? 1.8 : 1.4,
@@ -853,6 +1137,7 @@ export function DrawingCanvas(props: Props) {
                 onLeave,
                 measureMode ? () => selectMeasurement(ent, Q.targetView) : undefined,
               );
+          return renderCurve(ent, colorMap[ent.id] ?? '#1e293b', ent.lineType === 'visible' ? 1.8 : 1.4, 1, emphasized);
         })}
         {/* 正在绘制的预览 */}
         {draft && preview && tool === 'circle' && (
@@ -883,18 +1168,66 @@ export function DrawingCanvas(props: Props) {
             pointerEvents="none"
           />
         )}
+        {curveDraft.length > 0 && tool === 'curve' && (
+          <g className="curve-preview" pointerEvents="none">
+            <path d={smoothCurvePath([...curveDraft, ...(preview ? [preview] : [])].map((point) => toScreen(point.x, point.y)))} fill="none" strokeDasharray={dashFor(activeLineType)} />
+            {curveDraft.map((point, index) => {
+              const screenPoint = toScreen(point.x, point.y);
+              return <circle key={`curve-draft-${index}`} cx={screenPoint.x} cy={screenPoint.y} r={4.4} />;
+            })}
+          </g>
+        )}
         </g>
         {renderMeasurement()}
-        {mouseWorld && !panSession && (
-          <circle
-            cx={toScreen(mouseWorld.x, mouseWorld.y).x}
-            cy={toScreen(mouseWorld.x, mouseWorld.y).y}
-            r={1.2}
-            className="canvas-pointer"
-            pointerEvents="none"
-          />
-        )}
       </svg>
+      {selectedLine && (
+        <div className="line-length-editor" aria-label="调整选中线段长度">
+          <span>已选线段</span>
+          <label htmlFor="line-length-input">长度</label>
+          <input
+            id="line-length-input"
+            type="number"
+            min="0.1"
+            step="0.1"
+            inputMode="decimal"
+            value={lineLengthInput}
+            onChange={(event) => setLineLengthInput(event.target.value)}
+            onKeyDown={(event) => {
+              if (event.key === 'Enter') applyLineLength();
+            }}
+            aria-label="线段长度，单位为格"
+          />
+          <span>格</span>
+          <button className="tool-btn" type="button" onClick={applyLineLength} title="固定起点，将终点调整到指定长度">
+            应用
+          </button>
+          <span className="line-length-editor__hint">起点固定，终点沿原方向调整</span>
+        </div>
+      )}
+      {selectedCircle && (
+        <div className="line-length-editor" aria-label="调整选中圆的半径">
+          <span>已选圆</span>
+          <label htmlFor="circle-radius-input">半径</label>
+          <input
+            id="circle-radius-input"
+            type="number"
+            min="0.1"
+            step="0.1"
+            inputMode="decimal"
+            value={circleRadiusInput}
+            onChange={(event) => setCircleRadiusInput(event.target.value)}
+            onKeyDown={(event) => {
+              if (event.key === 'Enter') applyCircleRadius();
+            }}
+            aria-label="圆半径，单位为格"
+          />
+          <span>格</span>
+          <button className="tool-btn" type="button" onClick={applyCircleRadius} title="固定圆心，将半径调整到指定数值">
+            应用
+          </button>
+          <span className="line-length-editor__hint">圆心固定，单位为格</span>
+        </div>
+      )}
       <div className="canvas-status">
         <span>工具：{toolName(tool)}</span>
         <span>线型：{lineTypeName(tool)}</span>
@@ -904,6 +1237,11 @@ export function DrawingCanvas(props: Props) {
           坐标：{mouseWorld ? `(${mouseWorld.x.toFixed(1)}, ${mouseWorld.y.toFixed(1)}) mm` : '—'}
         </span>
         <span>测量：打开后点线看长度、点圆看半径；读数单位为格</span>
+        <span>
+          投影取点：{Object.keys(projectionSelections).length === 0
+            ? '在两张已知图中各点一个对应的拐点、端点或交点'
+            : `${Object.keys(projectionSelections).map((view) => projectionViewName(view as ViewName)).join(' + ')}${projectedTargetPoint ? ' → 已在待补视图标出' : ' → 请在另一张已知图点击对应点'}`}
+        </span>
         <span>无限工作台：滚轮缩放 · 空格/中键拖动 · 靠近格点自动吸附 · Delete 删除 · Ctrl+Z 撤销</span>
       </div>
     </div>
@@ -929,4 +1267,10 @@ function lineTypeName(t: ToolName): string {
   if (t === 'center') return '中心线';
   if (t === 'visible' || t === 'circle' || t === 'rect') return '可见轮廓线';
   return '—';
+}
+
+function projectionViewName(view: ViewName): string {
+  if (view === 'front') return '主视图';
+  if (view === 'top') return '俯视图';
+  return '左视图';
 }
