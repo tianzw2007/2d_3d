@@ -5,7 +5,6 @@ import type { DiagnosticItem, DrawingEntity, DrawingLine, GradeResult, Question,
 import { defaultQuestionPackage, getQuestionPackage, getQuestionPackageForViews } from './data/questionCatalog';
 import { gradeEntities } from './geometry/gradeDrawing';
 import { DrawingCanvas } from './components/DrawingCanvas';
-import { GivenView } from './components/GivenView';
 import { ModelViewer } from './components/ModelViewer';
 import { DiagnosisPanel } from './components/DiagnosisPanel';
 import { AiTutorPanel } from './components/AiTutorPanel';
@@ -29,6 +28,7 @@ export default function App() {
   const [gradeResult, setGradeResult] = useState<GradeResult | null>(null);
   const [showOverlay, setShowOverlay] = useState(false);
   const [overlayOpacity, setOverlayOpacity] = useState(0.5);
+  const [highlightEnabled, setHighlightEnabled] = useState(false);
   const [activeFeatureId, setActiveFeatureId] = useState<string | null>(null);
   const [activeHighlightId, setActiveHighlightId] = useState<string | null>(null);
   const [hoverHighlightId, setHoverHighlightId] = useState<string | null>(null);
@@ -43,10 +43,6 @@ export default function App() {
     [activeGivenViews, activeQuestionId],
   );
   const question = activePackage.question;
-  const givenViewNames = useMemo(
-    () => VIEW_ORDER.filter((view) => question.givenViews[view] !== undefined),
-    [question],
-  );
 
   useEffect(() => {
     void getHealth().then((r) => setAiOnline(r.tutorOnline));
@@ -97,6 +93,7 @@ export default function App() {
     setGradeResult(null);
     setShowOverlay(false);
     setOverlayOpacity(0.5);
+    setHighlightEnabled(false);
     setActiveFeatureId(null);
     setActiveHighlightId(null);
     setHoverHighlightId(null);
@@ -162,6 +159,16 @@ export default function App() {
     const group = question.highlightGroups.find((item) => item.id === highlightId);
     setActiveFeatureId(group?.featureId ?? null);
   }, [question.highlightGroups]);
+
+  const handleHighlightEnabledChange = useCallback((enabled: boolean) => {
+    setHighlightEnabled(enabled);
+    if (!enabled) {
+      setActiveHighlightId(null);
+      setHoverHighlightId(null);
+      setHighlightStudentId(null);
+      setActiveFeatureId(null);
+    }
+  }, []);
 
   // 快捷键
   useEffect(() => {
@@ -245,43 +252,6 @@ export default function App() {
       </header>
 
       <main className="layout">
-        {/* 左栏：已知条件 */}
-        <aside className="col-left">
-          <section className="panel">
-            <div className="panel-title">题目说明</div>
-            <p className="panel-text">{question.instruction}</p>
-            {question.teachingNote && <p className="panel-text">{question.teachingNote}</p>}
-          </section>
-          {givenViewNames.map((view) => (
-            <GivenView
-              key={`${question.id}-${view}`}
-              question={question}
-              view={view}
-              title={`${viewLabel(view)}（已知）`}
-              activeHighlightId={activeHighlightId}
-              hoverHighlightId={hoverHighlightId}
-              onSelectHighlight={handleSelectHighlight}
-              onHoverHighlight={setHoverHighlightId}
-            />
-          ))}
-          <section className="panel">
-            <div className="panel-title">线型图例</div>
-            <ul className="legend-list">
-              <li><i className="legend-sample legend-sample--visible" />可见轮廓线</li>
-              <li><i className="legend-sample legend-sample--hidden" />虚线（不可见轮廓）</li>
-              <li><i className="legend-sample legend-sample--center" />中心线</li>
-            </ul>
-            <div className="panel-title">演示辅助</div>
-            <div className="demo-actions">
-              <button className="tool-btn" onClick={() => loadSample(question.correctSample)} title="载入正确答案用于快速演示">
-                <CheckCircle2 size={14} />
-                <span>载入正确答案</span>
-              </button>
-            </div>
-          </section>
-        </aside>
-
-        {/* 中栏：画板 */}
         <section className="col-center">
           <DrawingCanvas
             key={question.id}
@@ -296,6 +266,8 @@ export default function App() {
             submitted={submitted}
             showOverlay={showOverlay}
             overlayOpacity={overlayOpacity}
+            highlightEnabled={highlightEnabled}
+            onHighlightEnabledChange={handleHighlightEnabledChange}
             highlightStudentId={highlightStudentId}
             hoverHighlightId={hoverHighlightId}
             onHoverHighlight={setHoverHighlightId}
@@ -312,6 +284,10 @@ export default function App() {
             </button>
             <button className="tool-btn" onClick={clearAll} disabled={entities.length === 0} title="清空画板">
               <span>清空</span>
+            </button>
+            <button className="tool-btn" onClick={() => loadSample(question.correctSample)} title="载入正确答案用于快速演示">
+              <CheckCircle2 size={14} />
+              <span>演示答案</span>
             </button>
             <span className="canvas-actions__spacer" />
             <button className="tool-btn tool-btn--primary tool-btn--submit" onClick={submit} disabled={entities.length === 0} title="提交答案进行判题">
@@ -343,8 +319,9 @@ export default function App() {
                 key={question.id}
                 question={question}
                 model={activePackage.model}
-                activeHighlightId={activeHighlightId}
-                hoverHighlightId={hoverHighlightId}
+                activeHighlightId={highlightEnabled ? activeHighlightId : null}
+                hoverHighlightId={highlightEnabled ? hoverHighlightId : null}
+                highlightEnabled={highlightEnabled}
               />
             )}
             {rightTab === 'diagnosis' && (

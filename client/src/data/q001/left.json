@@ -19,8 +19,8 @@
     { "id": "L-H01", "type": "line", "line_type": "hidden", "start": [-85, -35], "end": [85, -35], "feature_id": "feature-cylinder-bore", "label": "圆筒内孔下边界", "score_weight": 10 },
     { "id": "L-H02", "type": "line", "line_type": "hidden", "start": [-85, 35], "end": [-25, 35], "feature_id": "feature-cylinder-bore", "label": "圆筒内孔上边界左段", "score_weight": 5 },
     { "id": "L-H03", "type": "line", "line_type": "hidden", "start": [25, 35], "end": [85, 35], "feature_id": "feature-cylinder-bore", "label": "圆筒内孔上边界右段", "score_weight": 5 },
-    { "id": "L-H04", "type": "line", "line_type": "hidden", "start": [-25, 20], "end": [-25, 70], "feature_id": "feature-square-recess", "label": "方孔左内壁", "score_weight": 8 },
-    { "id": "L-H05", "type": "line", "line_type": "hidden", "start": [25, 20], "end": [25, 70], "feature_id": "feature-square-recess", "label": "方孔右内壁", "score_weight": 8 },
-    { "id": "L-H06", "type": "line", "line_type": "hidden", "start": [-25, 20], "end": [25, 20], "feature_id": "feature-square-recess", "label": "方孔下边界", "score_weight": 6 }
+    { "id": "L-H04", "type": "line", "line_type": "hidden", "start": [-25, 24.5], "end": [-25, 70], "feature_id": "feature-square-recess", "label": "方孔左内壁", "score_weight": 8 },
+    { "id": "L-H05", "type": "line", "line_type": "hidden", "start": [25, 24.5], "end": [25, 70], "feature_id": "feature-square-recess", "label": "方孔右内壁", "score_weight": 8 },
+    { "id": "L-H06", "type": "line", "line_type": "hidden", "start": [-25, 24.5], "end": [25, 24.5], "feature_id": "feature-square-recess", "label": "方孔下边界", "score_weight": 6 }
   ]
 }

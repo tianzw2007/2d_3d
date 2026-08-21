@@ -1,23 +1,13 @@
 // 电子画板：SVG 网格 + 画线/画圆/矩形/选择/橡皮擦/撤销/重做/清空 + 判题颜色 + 标准答案叠加
 import { useEffect, useMemo, useRef, useState, useCallback } from 'react';
-import { Maximize2, ZoomIn, ZoomOut } from 'lucide-react';
-import type { DrawingCircle, DrawingEntity, DrawingLine, GradeResult, LineType, Question, ToolName } from '../types/drawing';
+import { Highlighter, Maximize2, Ruler, ZoomIn, ZoomOut } from 'lucide-react';
+import type { DrawingCircle, DrawingEntity, DrawingLine, GradeResult, LineType, Question, ToolName, ViewName } from '../types/drawing';
 import { snapPoint, dist } from '../geometry/lineUtils';
 import { buildEntityHighlightMap, buildStudentHighlightMap } from '../geometry/featureLinks';
 import { svgToWorld, worldToSvg } from '../geometry/canvasCoordinates';
-import {
-  clampWorldPoint,
-  fitViewport,
-  isInsideWorldBounds,
-  MAX_CANVAS_ZOOM,
-  maxCircleRadius,
-  MIN_CANVAS_ZOOM,
-  panViewport,
-  viewportZoom,
-  zoomViewport,
-  type CanvasViewport,
-} from '../geometry/canvasViewport';
+import { type CanvasViewport } from '../geometry/canvasViewport';
 import { LineToolbar } from './LineToolbar';
+import { buildProjectionLayout } from '../geometry/projectionLayout';
 
 interface Props {
   question: Question;
@@ -31,6 +21,8 @@ interface Props {
   submitted: boolean;
   showOverlay: boolean;
   overlayOpacity: number;
+  highlightEnabled: boolean;
+  onHighlightEnabledChange: (enabled: boolean) => void;
   highlightStudentId: string | null;
   hoverHighlightId: string | null;
   onHoverHighlight: (highlightId: string | null) => void;
@@ -45,12 +37,22 @@ interface Pt {
 const MARGIN = 15;
 const SCALE = 4; // px per mm
 const SNAP_TOL = 3; // 端点吸附容差（世界单位 mm）
+const GRID_SNAP_TOL = 5.5; // 约 22px 的近点吸附范围，仍保留大部分区域自由落笔
+const DISPLAY_GRID_MULTIPLIER = 2; // 例题以 5 mm 为底层单位，工作台采用 10 mm 粗格
 const LINK_HIGHLIGHT = '#0284c7';
+const MIN_BOARD_ZOOM = 0.5;
+const MAX_BOARD_ZOOM = 8;
+const DEFAULT_BOARD_ZOOM = 2.2;
 
 interface PanSession {
   clientX: number;
   clientY: number;
   viewport: CanvasViewport;
+}
+
+interface MeasurementSelection {
+  entity: DrawingEntity;
+  view: ViewName;
 }
 
 function makeId(): string {
@@ -102,6 +104,12 @@ function isLineTool(t: ToolName): boolean {
   return t === 'visible' || t === 'hidden' || t === 'center';
 }
 
+function initialViewport(size: { width: number; height: number }, zoom = DEFAULT_BOARD_ZOOM): CanvasViewport {
+  const width = size.width / zoom;
+  const height = size.height / zoom;
+  return { x: (size.width - width) / 2, y: (size.height - height) / 2, width, height };
+}
+
 export function DrawingCanvas(props: Props) {
   const {
     question: Q,
@@ -115,37 +123,53 @@ export function DrawingCanvas(props: Props) {
     submitted,
     showOverlay,
     overlayOpacity,
+    highlightEnabled,
+    onHighlightEnabledChange,
     highlightStudentId,
     hoverHighlightId,
     onHoverHighlight,
     onSelectHighlight,
   } = props;
 
-  const bounds = Q.bounds[Q.targetView];
-  const width = (bounds.maxX - bounds.minX + MARGIN * 2) * SCALE;
-  const height = (bounds.maxY - bounds.minY + MARGIN * 2) * SCALE;
+  const layout = useMemo(() => buildProjectionLayout(Q), [Q]);
+  const gridStep = Q.snapGrid * DISPLAY_GRID_MULTIPLIER;
+  const targetPlacement = layout.placements[Q.targetView];
+  const boardBounds = layout.boardBounds;
+  const width = (boardBounds.maxX - boardBounds.minX + MARGIN * 2) * SCALE;
+  const height = (boardBounds.maxY - boardBounds.minY + MARGIN * 2) * SCALE;
   const canvasSize = useMemo(() => ({ width, height }), [width, height]);
-
   const svgRef = useRef<SVGSVGElement>(null);
   const spacePressedRef = useRef(false);
   const suppressNextClickRef = useRef(false);
   const [draft, setDraft] = useState<Pt | null>(null);
   const [preview, setPreview] = useState<Pt | null>(null);
   const [mouseWorld, setMouseWorld] = useState<Pt | null>(null);
-  const [viewport, setViewport] = useState<CanvasViewport>(() => fitViewport(canvasSize));
+  const [snapPreview, setSnapPreview] = useState<Pt | null>(null);
+  const [measureMode, setMeasureMode] = useState(false);
+  const [measurement, setMeasurement] = useState<MeasurementSelection | null>(null);
+  const [viewport, setViewport] = useState<CanvasViewport>(() => initialViewport(canvasSize));
   const [panSession, setPanSession] = useState<PanSession | null>(null);
-  const zoom = viewportZoom(viewport, canvasSize);
+  const zoom = canvasSize.width / viewport.width;
 
   useEffect(() => {
-    setViewport(fitViewport(canvasSize));
+    setViewport(initialViewport(canvasSize));
   }, [Q.id, Q.targetView, canvasSize]);
 
-  const toScreen = useCallback((wx: number, wy: number): Pt => {
+  const boardToScreen = useCallback((wx: number, wy: number): Pt => {
     return worldToSvg(
       { x: wx, y: wy },
-      { bounds, height, margin: MARGIN, scale: SCALE },
+      { bounds: boardBounds, height, margin: MARGIN, scale: SCALE },
     );
-  }, [bounds.minX, bounds.minY, height]);
+  }, [boardBounds, height]);
+
+  const toScreen = useCallback((wx: number, wy: number): Pt => {
+    return boardToScreen(wx + targetPlacement.x, wy + targetPlacement.y);
+  }, [boardToScreen, targetPlacement]);
+
+  const toScreenForView = useCallback((view: ViewName, wx: number, wy: number): Pt => {
+    const placement = layout.placements[view];
+    return boardToScreen(wx + placement.x, wy + placement.y);
+  }, [boardToScreen, layout.placements]);
 
   const clientToSvg = useCallback((clientX: number, clientY: number): Pt => {
     const svg = svgRef.current!;
@@ -160,19 +184,30 @@ export function DrawingCanvas(props: Props) {
     return { x: localPoint.x, y: localPoint.y };
   }, []);
 
-  const eventToWorld = useCallback((e: React.MouseEvent): Pt => {
+  const eventToBoard = useCallback((e: React.MouseEvent): Pt => {
     const localPoint = clientToSvg(e.clientX, e.clientY);
     return svgToWorld(
       localPoint,
-      { bounds, height, margin: MARGIN, scale: SCALE },
+      { bounds: boardBounds, height, margin: MARGIN, scale: SCALE },
     );
-  }, [bounds, clientToSvg, height]);
+  }, [boardBounds, clientToSvg, height]);
+
+  const eventToWorld = useCallback((e: React.MouseEvent): Pt => {
+    const boardPoint = eventToBoard(e);
+    return { x: boardPoint.x - targetPlacement.x, y: boardPoint.y - targetPlacement.y };
+  }, [eventToBoard, targetPlacement]);
 
   const snapWorldPoint = useCallback((point: Pt): Pt => {
-    const bounded = clampWorldPoint(point, bounds);
-    const [x, y] = snapPoint([bounded.x, bounded.y], Q.snapGrid);
-    return clampWorldPoint({ x, y }, bounds);
-  }, [Q.snapGrid, bounds]);
+    // 网格画在统一工作台坐标中；学生作图区有自己的偏移量。
+    // 必须先换到工作台再取整，否则会吸到视觉格点之间的位置。
+    const boardPoint = { x: point.x + targetPlacement.x, y: point.y + targetPlacement.y };
+    const [boardX, boardY] = snapPoint([boardPoint.x, boardPoint.y], gridStep);
+    const candidate = { x: boardX - targetPlacement.x, y: boardY - targetPlacement.y };
+    // 缩放越大，世界单位容差越小，从而保持“光标附近”这一手感近似恒定。
+    return dist([point.x, point.y], [candidate.x, candidate.y]) <= GRID_SNAP_TOL / zoom
+      ? candidate
+      : point;
+  }, [gridStep, targetPlacement, zoom]);
 
   // Esc 取消草稿；按住空格拖动画板。
   useEffect(() => {
@@ -199,22 +234,32 @@ export function DrawingCanvas(props: Props) {
 
   const gridLines = useMemo(() => {
     const lines: Array<{ x1: number; y1: number; x2: number; y2: number }> = [];
-    const minX = Math.floor(bounds.minX / Q.snapGrid) * Q.snapGrid;
-    const maxX = Math.ceil(bounds.maxX / Q.snapGrid) * Q.snapGrid;
-    for (let gx = minX; gx <= maxX; gx += Q.snapGrid) {
-      const a = toScreen(gx, bounds.minY);
-      const b = toScreen(gx, bounds.maxY);
+    const points: Pt[] = [];
+    const visibleA = svgToWorld({ x: viewport.x, y: viewport.y + viewport.height }, { bounds: boardBounds, height, margin: MARGIN, scale: SCALE });
+    const visibleB = svgToWorld({ x: viewport.x + viewport.width, y: viewport.y }, { bounds: boardBounds, height, margin: MARGIN, scale: SCALE });
+    const minX = Math.floor(Math.min(visibleA.x, visibleB.x) / gridStep) * gridStep;
+    const maxX = Math.ceil(Math.max(visibleA.x, visibleB.x) / gridStep) * gridStep;
+    const minY = Math.floor(Math.min(visibleA.y, visibleB.y) / gridStep) * gridStep;
+    const maxY = Math.ceil(Math.max(visibleA.y, visibleB.y) / gridStep) * gridStep;
+    for (let gx = minX; gx <= maxX; gx += gridStep) {
+      const a = boardToScreen(gx, minY);
+      const b = boardToScreen(gx, maxY);
       lines.push({ x1: a.x, y1: a.y, x2: b.x, y2: b.y });
     }
-    const minY = Math.floor(bounds.minY / Q.snapGrid) * Q.snapGrid;
-    const maxY = Math.ceil(bounds.maxY / Q.snapGrid) * Q.snapGrid;
-    for (let gy = minY; gy <= maxY; gy += Q.snapGrid) {
-      const a = toScreen(bounds.minX, gy);
-      const b = toScreen(bounds.maxX, gy);
+    for (let gy = minY; gy <= maxY; gy += gridStep) {
+      const a = boardToScreen(minX, gy);
+      const b = boardToScreen(maxX, gy);
       lines.push({ x1: a.x, y1: a.y, x2: b.x, y2: b.y });
     }
-    return lines;
-  }, [bounds.maxX, bounds.maxY, bounds.minX, bounds.minY, Q.snapGrid, toScreen]);
+    if (zoom >= 0.75) {
+      for (let gx = minX; gx <= maxX; gx += gridStep) {
+        for (let gy = minY; gy <= maxY; gy += gridStep) {
+          points.push(boardToScreen(gx, gy));
+        }
+      }
+    }
+    return { lines, points };
+  }, [boardBounds, boardToScreen, gridStep, height, viewport, zoom]);
 
   // 判题后每条学生图元的状态颜色（圆不计分，保持默认色）
   const colorMap = useMemo(() => {
@@ -246,12 +291,20 @@ export function DrawingCanvas(props: Props) {
   }, [Q.answerEntities, Q.highlightGroups, Q.targetView, gradeResult]);
 
   const changeZoom = useCallback((nextZoom: number, anchor?: Pt) => {
-    setViewport((current) => zoomViewport(
-      current,
-      canvasSize,
-      nextZoom,
-      anchor ?? { x: current.x + current.width / 2, y: current.y + current.height / 2 },
-    ));
+    setViewport((current) => {
+      const next = Math.min(MAX_BOARD_ZOOM, Math.max(MIN_BOARD_ZOOM, nextZoom));
+      const target = anchor ?? { x: current.x + current.width / 2, y: current.y + current.height / 2 };
+      const nextWidth = canvasSize.width / next;
+      const nextHeight = canvasSize.height / next;
+      const ratioX = nextWidth / current.width;
+      const ratioY = nextHeight / current.height;
+      return {
+        x: target.x - (target.x - current.x) * ratioX,
+        y: target.y - (target.y - current.y) * ratioY,
+        width: nextWidth,
+        height: nextHeight,
+      };
+    });
   }, [canvasSize]);
 
   const handleWheel = useCallback((event: React.WheelEvent<SVGSVGElement>) => {
@@ -290,23 +343,33 @@ export function DrawingCanvas(props: Props) {
         const rect = svg.getBoundingClientRect();
         const deltaX = -((e.clientX - panSession.clientX) * panSession.viewport.width) / rect.width;
         const deltaY = -((e.clientY - panSession.clientY) * panSession.viewport.height) / rect.height;
-        setViewport(panViewport(panSession.viewport, canvasSize, deltaX, deltaY));
+        // 工作台没有边界：用户可以平移到任意位置，再通过“适合三视图”回到题面。
+        setViewport({
+          ...panSession.viewport,
+          x: panSession.viewport.x + deltaX,
+          y: panSession.viewport.y + deltaY,
+        });
         return;
       }
       const rawPoint = eventToWorld(e);
-      const boundedPoint = clampWorldPoint(rawPoint, bounds);
-      const snappedPoint = snapWorldPoint(boundedPoint);
-      setMouseWorld(isInsideWorldBounds(rawPoint, bounds) ? rawPoint : null);
+      const snappedPoint = snapWorldPoint(rawPoint);
+      setMouseWorld(rawPoint);
+      const endpointPoint = snapToEndpoint(snappedPoint, entities);
+      setSnapPreview(
+        endpointPoint.x !== rawPoint.x || endpointPoint.y !== rawPoint.y
+          ? endpointPoint
+          : null,
+      );
       if (draft) {
         // 绘制过程中对预览点做端点吸附，便于线段拼接
         setPreview(
           isLineTool(tool) || tool === 'circle' || tool === 'rect'
-            ? clampWorldPoint(snapToEndpoint(snappedPoint, entities), bounds)
+            ? snapToEndpoint(snappedPoint, entities)
             : snappedPoint,
         );
       }
     },
-    [bounds, canvasSize, draft, entities, eventToWorld, panSession, snapWorldPoint, tool],
+    [draft, entities, eventToWorld, panSession, snapWorldPoint, tool],
   );
 
   const finishDraft = useCallback(
@@ -327,10 +390,7 @@ export function DrawingCanvas(props: Props) {
           onChange([...entities, nl]);
         }
       } else if (tool === 'circle') {
-        const radius = Math.min(
-          dist([draft!.x, draft!.y], [p.x, p.y]),
-          maxCircleRadius(draft!, bounds),
-        );
+        const radius = dist([draft!.x, draft!.y], [p.x, p.y]);
         if (radius > 0.1) {
           const nc: DrawingCircle = {
             id: makeId(),
@@ -372,7 +432,7 @@ export function DrawingCanvas(props: Props) {
       setDraft(null);
       setPreview(null);
     },
-    [tool, draft, entities, onChange, bounds],
+    [tool, draft, entities, onChange],
   );
 
   const handleClick = useCallback(
@@ -382,8 +442,9 @@ export function DrawingCanvas(props: Props) {
         return;
       }
       const rawPoint = eventToWorld(e);
-      if (!isInsideWorldBounds(rawPoint, bounds)) return;
       const p = tool === 'select' || tool === 'eraser' ? rawPoint : snapWorldPoint(rawPoint);
+      // 测量模式只读取图元，不改变学生作图。
+      if (measureMode) return;
       if (tool === 'select') {
         // 就近选择图元
         let bestId: string | null = null;
@@ -414,7 +475,7 @@ export function DrawingCanvas(props: Props) {
       }
       // 绘制类工具：第一次点击定锚点，第二次点击成形
       const sp = isLineTool(tool) || tool === 'circle' || tool === 'rect'
-        ? clampWorldPoint(snapToEndpoint(p, entities), bounds)
+        ? snapToEndpoint(p, entities)
         : p;
       if (!draft) {
         setDraft(sp);
@@ -423,7 +484,7 @@ export function DrawingCanvas(props: Props) {
         finishDraft(sp);
       }
     },
-    [bounds, tool, draft, entities, onChange, onSelect, eventToWorld, finishDraft, snapWorldPoint, zoom],
+    [tool, draft, entities, measureMode, onChange, onSelect, eventToWorld, finishDraft, snapWorldPoint, zoom],
   );
 
   const renderLine = (
@@ -435,24 +496,26 @@ export function DrawingCanvas(props: Props) {
     emphasized = false,
     onEnter?: () => void,
     onLeave?: () => void,
+    onMeasure?: () => void,
   ) => {
     const a = toScreen(line.start[0], line.start[1]);
     const b = toScreen(line.end[0], line.end[1]);
     return (
-      <line
-        key={line.id}
-        x1={a.x}
-        y1={a.y}
-        x2={b.x}
-        y2={b.y}
-        stroke={emphasized ? LINK_HIGHLIGHT : color}
-        strokeWidth={emphasized ? strokeWidth + 2 : strokeWidth}
-        strokeDasharray={dash}
-        opacity={opacity}
-        onMouseEnter={onEnter}
-        onMouseLeave={onLeave}
-        className={emphasized ? 'draw-line draw-line--hl' : 'draw-line'}
-      />
+      <g key={line.id}>
+        {(onEnter || onMeasure) && <line x1={a.x} y1={a.y} x2={b.x} y2={b.y} stroke="transparent" strokeWidth={14} pointerEvents="stroke" onMouseEnter={onEnter} onMouseLeave={onLeave} onClick={(event) => { if (onMeasure) { event.stopPropagation(); onMeasure(); } }} />}
+        <line
+          x1={a.x}
+          y1={a.y}
+          x2={b.x}
+          y2={b.y}
+          stroke={emphasized ? LINK_HIGHLIGHT : color}
+          strokeWidth={emphasized ? strokeWidth + 2 : strokeWidth}
+          strokeDasharray={dash}
+          opacity={opacity}
+          className={emphasized ? 'draw-line draw-line--hl' : 'draw-line'}
+          pointerEvents="none"
+        />
+      </g>
     );
   };
 
@@ -463,26 +526,125 @@ export function DrawingCanvas(props: Props) {
     emphasized = false,
     onEnter?: () => void,
     onLeave?: () => void,
+    onMeasure?: () => void,
   ) => {
     const c = toScreen(circle.center[0], circle.center[1]);
     return (
-      <circle
-        key={circle.id}
-        cx={c.x}
-        cy={c.y}
-        r={circle.radius * SCALE}
-        stroke={emphasized ? LINK_HIGHLIGHT : color}
-        strokeWidth={emphasized ? strokeWidth + 2 : strokeWidth}
-        strokeDasharray={dashFor(circle.lineType)}
-        fill="none"
-        onMouseEnter={onEnter}
-        onMouseLeave={onLeave}
-        className={emphasized ? 'draw-line draw-line--hl' : 'draw-line'}
-      />
+      <g key={circle.id}>
+        {(onEnter || onMeasure) && <circle cx={c.x} cy={c.y} r={circle.radius * SCALE} fill="none" stroke="transparent" strokeWidth={14} pointerEvents="stroke" onMouseEnter={onEnter} onMouseLeave={onLeave} onClick={(event) => { if (onMeasure) { event.stopPropagation(); onMeasure(); } }} />}
+        <circle
+          cx={c.x}
+          cy={c.y}
+          r={circle.radius * SCALE}
+          stroke={emphasized ? LINK_HIGHLIGHT : color}
+          strokeWidth={emphasized ? strokeWidth + 2 : strokeWidth}
+          strokeDasharray={dashFor(circle.lineType)}
+          fill="none"
+          className={emphasized ? 'draw-line draw-line--hl' : 'draw-line'}
+          pointerEvents="none"
+        />
+      </g>
     );
   };
 
   const dashFor = (t: LineType) => (t === 'hidden' ? '8 5' : t === 'center' ? '16 4 4 4' : '');
+
+  const selectMeasurement = (entity: DrawingEntity, view: ViewName) => {
+    setMeasurement({ entity, view });
+  };
+
+  // 已知视图由结构化线段放入同一工作台，保留图元 ID，悬停/点击可继续联动三维模型。
+  const renderGivenEntity = (entity: DrawingEntity, view: ViewName) => {
+    const highlightId = Q.highlightGroups.find((group) => group.view === view && group.entityIds.includes(entity.id))?.id;
+    const highlighted = highlightEnabled && highlightId !== undefined && hoverHighlightId === highlightId;
+    const events = ((highlightEnabled && highlightId) || measureMode) ? {
+      onMouseEnter: highlightEnabled && highlightId ? () => onHoverHighlight(highlightId) : undefined,
+      onMouseLeave: highlightEnabled && highlightId ? () => onHoverHighlight(null) : undefined,
+      onClick: (event: React.MouseEvent) => {
+        event.stopPropagation();
+        if (measureMode) {
+          selectMeasurement(entity, view);
+        } else if (highlightEnabled && highlightId) {
+          onSelectHighlight(highlightId);
+        }
+      },
+    } : undefined;
+    if (entity.type === 'circle') {
+      const center = toScreenForView(view, entity.center[0], entity.center[1]);
+      return (
+        <g key={`given-${view}-${entity.id}`}>
+          <circle cx={center.x} cy={center.y} r={entity.radius * SCALE} fill="none" stroke="transparent" strokeWidth={14} pointerEvents="stroke" {...events} />
+          <circle cx={center.x} cy={center.y} r={entity.radius * SCALE} fill="none" stroke={highlighted ? LINK_HIGHLIGHT : '#1e293b'} strokeWidth={highlighted ? 3.2 : 1.8} strokeDasharray={dashFor(entity.lineType)} className="given-entity" pointerEvents="none" />
+        </g>
+      );
+    }
+    const start = toScreenForView(view, entity.start[0], entity.start[1]);
+    const end = toScreenForView(view, entity.end[0], entity.end[1]);
+    return (
+      <g key={`given-${view}-${entity.id}`}>
+        <line x1={start.x} y1={start.y} x2={end.x} y2={end.y} stroke="transparent" strokeWidth={14} pointerEvents="stroke" {...events} />
+        <line x1={start.x} y1={start.y} x2={end.x} y2={end.y} stroke={highlighted ? LINK_HIGHLIGHT : '#1e293b'} strokeWidth={highlighted ? 3.2 : entity.lineType === 'visible' ? 1.8 : 1.4} strokeDasharray={dashFor(entity.lineType)} className="given-entity" pointerEvents="none" />
+      </g>
+    );
+  };
+
+  const formatGrids = (value: number) => {
+    const rounded = Math.round(value * 10) / 10;
+    return Number.isInteger(rounded) ? String(rounded) : rounded.toFixed(1);
+  };
+
+  const renderMeasurement = () => {
+    if (!measurement) return null;
+    const { entity, view } = measurement;
+    const project = (x: number, y: number) => view === Q.targetView
+      ? toScreen(x, y)
+      : toScreenForView(view, x, y);
+    if (entity.type === 'line') {
+      const start = project(entity.start[0], entity.start[1]);
+      const end = project(entity.end[0], entity.end[1]);
+      const length = dist(entity.start, entity.end) / gridStep;
+      const label = `长度 ${formatGrids(length)} 格`;
+      const x = (start.x + end.x) / 2;
+      const y = (start.y + end.y) / 2 - 18;
+      return (
+        <g className="measurement" pointerEvents="none">
+          <line x1={start.x} y1={start.y} x2={end.x} y2={end.y} className="measurement__line" />
+          <rect x={x - 48} y={y - 15} width={96} height={22} rx={4} className="measurement__label-bg" />
+          <text x={x} y={y} className="measurement__label" textAnchor="middle">{label}</text>
+        </g>
+      );
+    }
+    const center = project(entity.center[0], entity.center[1]);
+    const radius = entity.radius * SCALE;
+    const angle = -Math.PI / 4;
+    const edge = { x: center.x + Math.cos(angle) * radius, y: center.y + Math.sin(angle) * radius };
+    const labelPoint = { x: center.x + Math.cos(angle) * (radius + 34), y: center.y + Math.sin(angle) * (radius + 34) };
+    const label = `半径 ${formatGrids(entity.radius / gridStep)} 格`;
+    return (
+      <g className="measurement" pointerEvents="none">
+        <circle cx={center.x} cy={center.y} r={radius} className="measurement__circle" />
+        <line x1={center.x} y1={center.y} x2={edge.x} y2={edge.y} className="measurement__radius" />
+        <line x1={edge.x} y1={edge.y} x2={labelPoint.x} y2={labelPoint.y} className="measurement__line" />
+        <rect x={labelPoint.x - 48} y={labelPoint.y - 20} width={96} height={22} rx={4} className="measurement__label-bg" />
+        <text x={labelPoint.x} y={labelPoint.y - 5} className="measurement__label" textAnchor="middle">{label}</text>
+      </g>
+    );
+  };
+
+  const renderFirstAngleLocator = () => {
+    if (Q.projectionMethod !== 'first_angle') return null;
+    const topPlacement = layout.placements.top;
+    const leftPlacement = layout.placements.left;
+    // 第一角投影中，俯视图和左视图靠近主视图的一侧都表示“后方”。
+    // 因此前后坐标转移时方向相反：俯视图 d → 左视图 -d。
+    // 这使屏幕上的 45° 线为“\\”，从俯视图水平引出、折到该线后向左视图
+    // 竖直引出，便会落在同一前后位置，而不是落到镜像位置。
+    const minDepth = Math.max(Q.bounds.top.minY, -Q.bounds.left.maxX);
+    const maxDepth = Math.min(Q.bounds.top.maxY, -Q.bounds.left.minX);
+    const start = boardToScreen(leftPlacement.x - minDepth, topPlacement.y + minDepth);
+    const end = boardToScreen(leftPlacement.x - maxDepth, topPlacement.y + maxDepth);
+    return <line x1={start.x} y1={start.y} x2={end.x} y2={end.y} className="first-angle-locator" pointerEvents="none" />;
+  };
 
   const activeLineType: LineType = tool === 'hidden' ? 'hidden' : tool === 'center' ? 'center' : 'visible';
 
@@ -499,24 +661,46 @@ export function DrawingCanvas(props: Props) {
     ];
   }, [tool, draft, preview, toScreen]);
 
-  const sheetTopLeft = toScreen(bounds.minX, bounds.maxY);
-  const sheetWidth = (bounds.maxX - bounds.minX) * SCALE;
-  const sheetHeight = (bounds.maxY - bounds.minY) * SCALE;
-  const clipId = `drawing-area-${Q.id}`;
+  const givenSheets = (Object.keys(Q.givenViews) as ViewName[])
+    .filter((view) => Q.givenViews[view] !== undefined)
+    .map((view) => ({ view }));
 
   return (
     <div className="canvas-wrap">
       <div className="canvas-toolbar">
         <LineToolbar tool={tool} onToolChange={onToolChange} />
+        <button
+          className={`tool-btn${highlightEnabled ? ' tool-btn--active' : ''}`}
+          type="button"
+          onClick={() => onHighlightEnabledChange(!highlightEnabled)}
+          aria-pressed={highlightEnabled}
+          title="开启或关闭二维—三维高亮联动"
+        >
+          <Highlighter size={15} />
+          <span>高亮</span>
+        </button>
+        <button
+          className={`tool-btn${measureMode ? ' tool-btn--active' : ''}`}
+          type="button"
+          onClick={() => setMeasureMode((active) => {
+            if (active) setMeasurement(null);
+            return !active;
+          })}
+          aria-pressed={measureMode}
+          title="测量直线长度或圆的半径"
+        >
+          <Ruler size={15} />
+          <span>测量</span>
+        </button>
         <div className="canvas-view-controls" role="toolbar" aria-label="画板缩放">
-          <button className="tool-btn" type="button" onClick={() => changeZoom(zoom / 1.25)} disabled={zoom <= MIN_CANVAS_ZOOM} title="缩小画板">
+          <button className="tool-btn" type="button" onClick={() => changeZoom(zoom / 1.25)} disabled={zoom <= MIN_BOARD_ZOOM} title="缩小画板">
             <ZoomOut size={15} />
           </button>
           <span>{Math.round(zoom * 100)}%</span>
-          <button className="tool-btn" type="button" onClick={() => changeZoom(zoom * 1.25)} disabled={zoom >= MAX_CANVAS_ZOOM} title="放大画板">
+          <button className="tool-btn" type="button" onClick={() => changeZoom(zoom * 1.25)} disabled={zoom >= MAX_BOARD_ZOOM} title="放大画板">
             <ZoomIn size={15} />
           </button>
-          <button className="tool-btn" type="button" onClick={() => setViewport(fitViewport(canvasSize))} disabled={zoom === 1} title="适合画板">
+          <button className="tool-btn" type="button" onClick={() => setViewport(initialViewport(canvasSize))} disabled={Math.abs(zoom - DEFAULT_BOARD_ZOOM) < 0.01} title="回到默认视图">
             <Maximize2 size={15} />
           </button>
         </div>
@@ -532,17 +716,15 @@ export function DrawingCanvas(props: Props) {
         onMouseMove={handleMouseMove}
         onMouseUp={finishPan}
         onClick={handleClick}
-        onMouseLeave={() => { setMouseWorld(null); finishPan(); }}
+        onMouseLeave={() => { setMouseWorld(null); setSnapPreview(null); finishPan(); }}
       >
         <defs>
-          <clipPath id={clipId}>
-            <rect x={sheetTopLeft.x} y={sheetTopLeft.y} width={sheetWidth} height={sheetHeight} />
-          </clipPath>
+          <marker id="dimension-arrow" viewBox="0 0 8 8" refX="6.5" refY="4" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+            <path d="M 0 0 L 8 4 L 0 8 z" className="dimension__arrow" />
+          </marker>
         </defs>
-        <rect x={0} y={0} width={width} height={height} className="canvas-viewport-bg" />
-        <rect x={sheetTopLeft.x} y={sheetTopLeft.y} width={sheetWidth} height={sheetHeight} className="canvas-sheet" />
-        <g clipPath={`url(#${clipId})`}>
-        {gridLines.map((g, i) => (
+        <rect x={viewport.x} y={viewport.y} width={viewport.width} height={viewport.height} className="canvas-viewport-bg" />
+        {gridLines.lines.map((g, i) => (
           <line
             key={i}
             x1={g.x1}
@@ -552,16 +734,30 @@ export function DrawingCanvas(props: Props) {
             className="grid-line"
           />
         ))}
+        {gridLines.points.map((point, index) => (
+          <circle key={`grid-point-${index}`} cx={point.x} cy={point.y} r={1.35} className="grid-point" pointerEvents="none" />
+        ))}
+        {renderFirstAngleLocator()}
+        {snapPreview && (
+          <circle cx={toScreen(snapPreview.x, snapPreview.y).x} cy={toScreen(snapPreview.x, snapPreview.y).y} r={3.4} className="grid-snap-indicator" pointerEvents="none" />
+        )}
+        {givenSheets.map(({ view }) => (
+          <g key={`given-${view}`}>
+            {(Q.givenViews[view] ?? []).map((entity) => renderGivenEntity(entity, view))}
+          </g>
+        ))}
+        <g>
         {/* 标准答案叠加（可悬停联动，pointerEvents 需开启才能接收鼠标） */}
         {showOverlay &&
           Q.answerEntities.map((entity) => {
             const highlightId = answerHighlightMap[entity.id];
-            const hovered = Boolean(highlightId) && hoverHighlightId === highlightId;
+            const canHighlight = highlightEnabled && Boolean(highlightId);
+            const hovered = canHighlight && hoverHighlightId === highlightId;
             const commonEvents = {
-              pointerEvents: highlightId ? 'auto' as const : 'none' as const,
-              onMouseEnter: highlightId ? () => onHoverHighlight(highlightId) : undefined,
-              onMouseLeave: highlightId ? () => onHoverHighlight(null) : undefined,
-              onClick: highlightId ? (event: React.MouseEvent) => {
+              pointerEvents: canHighlight ? 'auto' as const : 'none' as const,
+              onMouseEnter: canHighlight ? () => onHoverHighlight(highlightId) : undefined,
+              onMouseLeave: canHighlight ? () => onHoverHighlight(null) : undefined,
+              onClick: canHighlight ? (event: React.MouseEvent) => {
                 event.stopPropagation();
                 onSelectHighlight(highlightId);
               } : undefined,
@@ -603,9 +799,10 @@ export function DrawingCanvas(props: Props) {
         {/* 漏画标准图元 */}
         {missingEntities.map((entity) => {
           const highlightId = answerHighlightMap[entity.id];
-          const hovered = Boolean(highlightId) && hoverHighlightId === highlightId;
-          const onEnter = highlightId ? () => onHoverHighlight(highlightId) : undefined;
-          const onLeave = highlightId ? () => onHoverHighlight(null) : undefined;
+          const canHighlight = highlightEnabled && Boolean(highlightId);
+          const hovered = canHighlight && hoverHighlightId === highlightId;
+          const onEnter = canHighlight ? () => onHoverHighlight(highlightId) : undefined;
+          const onLeave = canHighlight ? () => onHoverHighlight(null) : undefined;
           return entity.type === 'line'
             ? renderLine(
                 entity,
@@ -631,10 +828,10 @@ export function DrawingCanvas(props: Props) {
           const linkedHighlightId = studentHighlightMap[ent.id] || '';
           const emphasized =
             selectedId === ent.id ||
-            highlightStudentId === ent.id ||
-            (hoverHighlightId !== null && linkedHighlightId === hoverHighlightId);
-          const onEnter = linkedHighlightId ? () => onHoverHighlight(linkedHighlightId) : undefined;
-          const onLeave = linkedHighlightId ? () => onHoverHighlight(null) : undefined;
+            (highlightEnabled && highlightStudentId === ent.id) ||
+            (highlightEnabled && hoverHighlightId !== null && linkedHighlightId === hoverHighlightId);
+          const onEnter = highlightEnabled && linkedHighlightId ? () => onHoverHighlight(linkedHighlightId) : undefined;
+          const onLeave = highlightEnabled && linkedHighlightId ? () => onHoverHighlight(null) : undefined;
           return ent.type === 'line'
             ? renderLine(
                 ent,
@@ -645,6 +842,7 @@ export function DrawingCanvas(props: Props) {
                 emphasized,
                 onEnter,
                 onLeave,
+                measureMode ? () => selectMeasurement(ent, Q.targetView) : undefined,
               )
             : renderCircle(
                 ent,
@@ -653,6 +851,7 @@ export function DrawingCanvas(props: Props) {
                 emphasized,
                 onEnter,
                 onLeave,
+                measureMode ? () => selectMeasurement(ent, Q.targetView) : undefined,
               );
         })}
         {/* 正在绘制的预览 */}
@@ -660,10 +859,7 @@ export function DrawingCanvas(props: Props) {
           <circle
             cx={toScreen(draft.x, draft.y).x}
             cy={toScreen(draft.x, draft.y).y}
-            r={Math.max(0.5, Math.min(
-              dist([draft.x, draft.y], [preview.x, preview.y]),
-              maxCircleRadius(draft, bounds),
-            ) * SCALE)}
+            r={Math.max(0.5, dist([draft.x, draft.y], [preview.x, preview.y]) * SCALE)}
             className="preview-line"
             fill="none"
             pointerEvents="none"
@@ -688,15 +884,27 @@ export function DrawingCanvas(props: Props) {
           />
         )}
         </g>
+        {renderMeasurement()}
+        {mouseWorld && !panSession && (
+          <circle
+            cx={toScreen(mouseWorld.x, mouseWorld.y).x}
+            cy={toScreen(mouseWorld.x, mouseWorld.y).y}
+            r={1.2}
+            className="canvas-pointer"
+            pointerEvents="none"
+          />
+        )}
       </svg>
       <div className="canvas-status">
         <span>工具：{toolName(tool)}</span>
         <span>线型：{lineTypeName(tool)}</span>
         <span>缩放：{Math.round(zoom * 100)}%</span>
+        <span>测量单位：格</span>
         <span>
           坐标：{mouseWorld ? `(${mouseWorld.x.toFixed(1)}, ${mouseWorld.y.toFixed(1)}) mm` : '—'}
         </span>
-        <span>操作：滚轮缩放 · 空格/中键拖动 · Delete 删除 · Ctrl+Z 撤销 · Esc 取消</span>
+        <span>测量：打开后点线看长度、点圆看半径；读数单位为格</span>
+        <span>无限工作台：滚轮缩放 · 空格/中键拖动 · 靠近格点自动吸附 · Delete 删除 · Ctrl+Z 撤销</span>
       </div>
     </div>
   );

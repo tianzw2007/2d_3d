@@ -17,9 +17,9 @@
     { "id": "S-C10", "type": "line", "line_type": "hidden", "start": [-85, -35], "end": [85, -35] },
     { "id": "S-C11", "type": "line", "line_type": "hidden", "start": [-85, 35], "end": [-25, 35] },
     { "id": "S-C12", "type": "line", "line_type": "hidden", "start": [85, 35], "end": [25, 35] },
-    { "id": "S-C13", "type": "line", "line_type": "hidden", "start": [-25, 20], "end": [-25, 70] },
-    { "id": "S-C14", "type": "line", "line_type": "hidden", "start": [25, 20], "end": [25, 70] },
-    { "id": "S-C15", "type": "line", "line_type": "hidden", "start": [-25, 20], "end": [25, 20] }
+    { "id": "S-C13", "type": "line", "line_type": "hidden", "start": [-25, 24.5], "end": [-25, 70] },
+    { "id": "S-C14", "type": "line", "line_type": "hidden", "start": [25, 24.5], "end": [25, 70] },
+    { "id": "S-C15", "type": "line", "line_type": "hidden", "start": [-25, 24.5], "end": [25, 24.5] }
   ],
   "expected_diagnostics": []
 }

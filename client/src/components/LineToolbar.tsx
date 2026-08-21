@@ -1,5 +1,5 @@
-// 画板工具工具栏：选择 / 三种线型 / 圆 / 矩形 / 橡皮擦
-import { MousePointer2, Minus, SquareDashed, Crosshair, Circle, Square, Eraser } from 'lucide-react';
+// 画板工具工具栏：选择 / 三种线型 / 圆 / 橡皮擦
+import { MousePointer2, Minus, SquareDashed, Crosshair, Circle, Eraser } from 'lucide-react';
 import type { ToolName } from '../types/drawing';
 
 interface Props {
@@ -17,7 +17,6 @@ const lineTools: Array<{ name: ToolName; label: string; icon: React.ReactNode }>
 
 const shapeTools: Array<{ name: ToolName; label: string; icon: React.ReactNode }> = [
   { name: 'circle', label: '圆', icon: <Circle size={16} /> },
-  { name: 'rect', label: '矩形', icon: <Square size={16} /> },
   { name: 'eraser', label: '橡皮擦', icon: <Eraser size={16} /> },
 ];
 

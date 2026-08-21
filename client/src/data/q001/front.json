@@ -12,8 +12,8 @@
     { "id": "F-V03", "type": "line", "line_type": "visible", "start": [-40, 70], "end": [40, 70], "feature_id": "feature-square-boss", "label": "方形凸台顶边", "score_weight": 0 },
     { "id": "F-V04", "type": "line", "line_type": "visible", "start": [-40, 30], "end": [-40, 70], "feature_id": "feature-square-boss", "label": "方形凸台左侧轮廓", "score_weight": 0 },
     { "id": "F-V05", "type": "line", "line_type": "visible", "start": [40, 30], "end": [40, 70], "feature_id": "feature-square-boss", "label": "方形凸台右侧轮廓", "score_weight": 0 },
-    { "id": "F-H01", "type": "line", "line_type": "hidden", "start": [-25, 45], "end": [-25, 70], "feature_id": "feature-square-recess", "label": "方孔左内壁投影", "score_weight": 0 },
-    { "id": "F-H02", "type": "line", "line_type": "hidden", "start": [25, 45], "end": [25, 70], "feature_id": "feature-square-recess", "label": "方孔右内壁投影", "score_weight": 0 },
+    { "id": "F-H01", "type": "line", "line_type": "hidden", "start": [-25, 24.5], "end": [-25, 70], "feature_id": "feature-square-recess", "label": "方孔左内壁投影（止于内圆交点）", "score_weight": 0 },
+    { "id": "F-H02", "type": "line", "line_type": "hidden", "start": [25, 24.5], "end": [25, 70], "feature_id": "feature-square-recess", "label": "方孔右内壁投影（止于内圆交点）", "score_weight": 0 },
     { "id": "F-C01", "type": "line", "line_type": "center", "start": [-60, 0], "end": [60, 0], "feature_id": "feature-axis", "label": "圆筒水平中心线", "score_weight": 0 },
     { "id": "F-C02", "type": "line", "line_type": "center", "start": [0, -60], "end": [0, 80], "feature_id": "feature-axis", "label": "圆筒竖直中心线", "score_weight": 0 }
   ]

@@ -13,6 +13,7 @@ interface Props {
   model: QuestionModelDefinition;
   activeHighlightId: string | null;
   hoverHighlightId: string | null;
+  highlightEnabled: boolean;
 }
 
 const HIGHLIGHT_COLOR = '#38bdf8';
@@ -58,7 +59,7 @@ function ModelMesh({
   );
 }
 
-function ModelContent({ question, model, activeHighlightId, hoverHighlightId }: Props) {
+function ModelContent({ question, model, activeHighlightId, hoverHighlightId }: Omit<Props, 'highlightEnabled'>) {
   const parts = useMemo(() => model.buildParts(), [model]);
   // 悬停高亮优先；移开鼠标后回落到点击选中
   const effectiveHighlightId = hoverHighlightId ?? activeHighlightId;
@@ -92,7 +93,7 @@ function ModelContent({ question, model, activeHighlightId, hoverHighlightId }: 
   );
 }
 
-export function ModelViewer({ question, model, activeHighlightId, hoverHighlightId }: Props) {
+export function ModelViewer({ question, model, activeHighlightId, hoverHighlightId, highlightEnabled }: Props) {
   const controlsRef = useRef<OrbitControlsImpl>(null);
   const [cam, target] = [question.defaultCamera, question.defaultTarget];
 
@@ -136,7 +137,9 @@ export function ModelViewer({ question, model, activeHighlightId, hoverHighlight
         </Canvas>
       </div>
       <div className="model-viewer__hint">
-        {hoverHighlightId
+        {!highlightEnabled
+          ? '高亮联动已关闭；可在画板工具栏打开“高亮”。'
+          : hoverHighlightId
           ? `悬停高亮：${highlightLabel(question, hoverHighlightId)}`
           : activeHighlightId
             ? `已高亮：${highlightLabel(question, activeHighlightId)}`
