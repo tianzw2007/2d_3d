@@ -1,0 +1,316 @@
+{
+  "schema_version": "scene-mesh.v1",
+  "meshes": [
+    {
+      "id": "q013-body",
+      "vertices": [
+        [
+          -50,
+          -25,
+          -30
+        ],
+        [
+          -50,
+          25,
+          -30
+        ],
+        [
+          -50,
+          25,
+          30
+        ],
+        [
+          -50,
+          -25,
+          30
+        ],
+        [
+          -50,
+          -25,
+          15
+        ],
+        [
+          -50,
+          -5,
+          15
+        ],
+        [
+          -50,
+          -5,
+          -15
+        ],
+        [
+          -50,
+          -25,
+          -15
+        ],
+        [
+          50,
+          -25,
+          -30
+        ],
+        [
+          50,
+          25,
+          -30
+        ],
+        [
+          50,
+          25,
+          30
+        ],
+        [
+          50,
+          -25,
+          30
+        ],
+        [
+          50,
+          -25,
+          15
+        ],
+        [
+          50,
+          -5,
+          15
+        ],
+        [
+          50,
+          -5,
+          -15
+        ],
+        [
+          50,
+          -25,
+          -15
+        ]
+      ],
+      "faces": [
+        {
+          "vertices": [
+            0,
+            6,
+            7
+          ],
+          "featureId": "q013-body:x-"
+        },
+        {
+          "vertices": [
+            8,
+            15,
+            14
+          ],
+          "featureId": "q013-body:x+"
+        },
+        {
+          "vertices": [
+            5,
+            3,
+            4
+          ],
+          "featureId": "q013-body:x-"
+        },
+        {
+          "vertices": [
+            13,
+            12,
+            11
+          ],
+          "featureId": "q013-body:x+"
+        },
+        {
+          "vertices": [
+            5,
+            2,
+            3
+          ],
+          "featureId": "q013-body:x-"
+        },
+        {
+          "vertices": [
+            13,
+            11,
+            10
+          ],
+          "featureId": "q013-body:x+"
+        },
+        {
+          "vertices": [
+            6,
+            2,
+            5
+          ],
+          "featureId": "q013-body:x-"
+        },
+        {
+          "vertices": [
+            14,
+            13,
+            10
+          ],
+          "featureId": "q013-body:x+"
+        },
+        {
+          "vertices": [
+            6,
+            1,
+            2
+          ],
+          "featureId": "q013-body:x-"
+        },
+        {
+          "vertices": [
+            14,
+            10,
+            9
+          ],
+          "featureId": "q013-body:x+"
+        },
+        {
+          "vertices": [
+            6,
+            0,
+            1
+          ],
+          "featureId": "q013-body:x-"
+        },
+        {
+          "vertices": [
+            14,
+            9,
+            8
+          ],
+          "featureId": "q013-body:x+"
+        },
+        {
+          "vertices": [
+            0,
+            1,
+            9
+          ],
+          "featureId": "q013-body:side-0"
+        },
+        {
+          "vertices": [
+            0,
+            9,
+            8
+          ],
+          "featureId": "q013-body:side-0"
+        },
+        {
+          "vertices": [
+            1,
+            2,
+            10
+          ],
+          "featureId": "q013-body:side-1"
+        },
+        {
+          "vertices": [
+            1,
+            10,
+            9
+          ],
+          "featureId": "q013-body:side-1"
+        },
+        {
+          "vertices": [
+            2,
+            3,
+            11
+          ],
+          "featureId": "q013-body:side-2"
+        },
+        {
+          "vertices": [
+            2,
+            11,
+            10
+          ],
+          "featureId": "q013-body:side-2"
+        },
+        {
+          "vertices": [
+            3,
+            4,
+            12
+          ],
+          "featureId": "q013-body:side-3"
+        },
+        {
+          "vertices": [
+            3,
+            12,
+            11
+          ],
+          "featureId": "q013-body:side-3"
+        },
+        {
+          "vertices": [
+            4,
+            5,
+            13
+          ],
+          "featureId": "q013-body:side-4"
+        },
+        {
+          "vertices": [
+            4,
+            13,
+            12
+          ],
+          "featureId": "q013-body:side-4"
+        },
+        {
+          "vertices": [
+            5,
+            6,
+            14
+          ],
+          "featureId": "q013-body:side-5"
+        },
+        {
+          "vertices": [
+            5,
+            14,
+            13
+          ],
+          "featureId": "q013-body:side-5"
+        },
+        {
+          "vertices": [
+            6,
+            7,
+            15
+          ],
+          "featureId": "q013-body:side-6"
+        },
+        {
+          "vertices": [
+            6,
+            15,
+            14
+          ],
+          "featureId": "q013-body:side-6"
+        },
+        {
+          "vertices": [
+            7,
+            0,
+            8
+          ],
+          "featureId": "q013-body:side-7"
+        },
+        {
+          "vertices": [
+            7,
+            8,
+            15
+          ],
+          "featureId": "q013-body:side-7"
+        }
+      ]
+    }
+  ]
+}

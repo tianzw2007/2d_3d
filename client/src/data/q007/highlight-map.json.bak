@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.0",
+  "question_id": "Q008",
+  "highlight_groups": [
+    {
+      "id": "hg-front-cylinder",
+      "label": "圆柱端面",
+      "feature_id": "feature-cylinder",
+      "view": "front",
+      "entity_ids": [
+        "F-V01"
+      ],
+      "model_node_ids": [
+        "cylinder_end_left"
+      ]
+    },
+    {
+      "id": "hg-top-cylinder",
+      "label": "圆柱侧面",
+      "feature_id": "feature-cylinder",
+      "view": "top",
+      "entity_ids": [
+        "T-V01",
+        "T-V02",
+        "T-V03",
+        "T-V04"
+      ],
+      "model_node_ids": [
+        "cylinder_side"
+      ]
+    },
+    {
+      "id": "hg-left-cylinder",
+      "label": "圆柱左视轮廓",
+      "feature_id": "feature-cylinder",
+      "view": "left",
+      "entity_ids": [
+        "L-V01",
+        "L-V02",
+        "L-V03",
+        "L-V04"
+      ],
+      "model_node_ids": [
+        "cylinder_side",
+        "cylinder_end_left",
+        "cylinder_end_right"
+      ]
+    }
+  ]
+}

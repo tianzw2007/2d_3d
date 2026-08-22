@@ -1,0 +1,112 @@
+{
+  "schema_version": "1.0",
+  "question_id": "Q004",
+  "highlight_groups": [
+    {
+      "id": "hg-q004-front-feature-block",
+      "label": "长方体",
+      "feature_id": "feature-block",
+      "view": "front",
+      "entity_ids": [
+        "F-V01",
+        "F-V02",
+        "F-V03",
+        "F-V04",
+        "F-V05"
+      ],
+      "model_node_ids": [
+        "block_top",
+        "block_bottom",
+        "block_side_pos_z",
+        "block_side_neg_z",
+        "block_side_pos_x",
+        "block_side_neg_x"
+      ]
+    },
+    {
+      "id": "hg-q004-front-feature-slot",
+      "label": "方槽",
+      "feature_id": "feature-slot",
+      "view": "front",
+      "entity_ids": [
+        "F-V06",
+        "F-V07",
+        "F-V08"
+      ],
+      "model_node_ids": [
+        "slot_wall_pos_z",
+        "slot_wall_neg_z",
+        "slot_bottom"
+      ]
+    },
+    {
+      "id": "hg-q004-top-feature-block",
+      "label": "长方体",
+      "feature_id": "feature-block",
+      "view": "top",
+      "entity_ids": [
+        "T-V01",
+        "T-V02",
+        "T-V03",
+        "T-V04"
+      ],
+      "model_node_ids": [
+        "block_top",
+        "block_bottom",
+        "block_side_pos_z",
+        "block_side_neg_z",
+        "block_side_pos_x",
+        "block_side_neg_x"
+      ]
+    },
+    {
+      "id": "hg-q004-top-feature-slot",
+      "label": "方槽",
+      "feature_id": "feature-slot",
+      "view": "top",
+      "entity_ids": [
+        "T-V05",
+        "T-V06"
+      ],
+      "model_node_ids": [
+        "slot_wall_pos_z",
+        "slot_wall_neg_z",
+        "slot_bottom"
+      ]
+    },
+    {
+      "id": "hg-q004-left-feature-block",
+      "label": "长方体",
+      "feature_id": "feature-block",
+      "view": "left",
+      "entity_ids": [
+        "L-V01",
+        "L-V02",
+        "L-V03",
+        "L-V04"
+      ],
+      "model_node_ids": [
+        "block_top",
+        "block_bottom",
+        "block_side_pos_z",
+        "block_side_neg_z",
+        "block_side_pos_x",
+        "block_side_neg_x"
+      ]
+    },
+    {
+      "id": "hg-q004-left-feature-slot",
+      "label": "方槽",
+      "feature_id": "feature-slot",
+      "view": "left",
+      "entity_ids": [
+        "L-H01"
+      ],
+      "model_node_ids": [
+        "slot_wall_pos_z",
+        "slot_wall_neg_z",
+        "slot_bottom"
+      ]
+    }
+  ]
+}

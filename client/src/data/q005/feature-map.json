@@ -1,0 +1,62 @@
+{
+  "schema_version": "1.0",
+  "question_id": "Q005",
+  "features": [
+    {
+      "feature_id": "feature-block",
+      "label": "长方体",
+      "model_node_ids": [
+        "block_top",
+        "block_bottom",
+        "block_side_pos_z",
+        "block_side_neg_z",
+        "block_side_pos_x",
+        "block_side_neg_x"
+      ],
+      "view_entities": {
+        "front": [
+          "F-V01",
+          "F-V02",
+          "F-V03",
+          "F-V04",
+          "F-V05"
+        ],
+        "top": [
+          "T-V01",
+          "T-V02",
+          "T-V03",
+          "T-V04"
+        ],
+        "left": [
+          "L-V01",
+          "L-V02",
+          "L-V03",
+          "L-V04"
+        ]
+      },
+      "teaching_note": "长方体在三个视图中都投影为矩形轮廓。"
+    },
+    {
+      "feature_id": "feature-v-slot",
+      "label": "V形槽",
+      "model_node_ids": [
+        "v_slot_face_neg",
+        "v_slot_face_pos"
+      ],
+      "view_entities": {
+        "front": [
+          "F-V06",
+          "F-V07"
+        ],
+        "top": [
+          "T-V05",
+          "T-V06"
+        ],
+        "left": [
+          "L-H01"
+        ]
+      },
+      "teaching_note": "V 形槽沿长方向贯穿；主视图看到 V 形截面，俯视图看到两条边界，左视图中槽底被近侧完整外壁遮挡，使用虚线。"
+    }
+  ]
+}

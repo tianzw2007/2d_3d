@@ -1,0 +1,131 @@
+{
+  "schema_version": "1.0",
+  "question_id": "Q005",
+  "view": "front",
+  "role": "given",
+  "coordinate_axes": {
+    "u": "Z",
+    "v": "Y"
+  },
+  "view_direction": "+X",
+  "bounds_mm": {
+    "min_x": -40,
+    "min_y": -30,
+    "max_x": 40,
+    "max_y": 30
+  },
+  "entities": [
+    {
+      "id": "F-V01",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        -30,
+        -20
+      ],
+      "end": [
+        30,
+        -20
+      ],
+      "feature_id": "feature-block",
+      "label": "块底边",
+      "score_weight": 0
+    },
+    {
+      "id": "F-V02",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        -30,
+        -20
+      ],
+      "end": [
+        -30,
+        20
+      ],
+      "feature_id": "feature-block",
+      "label": "块左边",
+      "score_weight": 0
+    },
+    {
+      "id": "F-V03",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        30,
+        -20
+      ],
+      "end": [
+        30,
+        20
+      ],
+      "feature_id": "feature-block",
+      "label": "块右边",
+      "score_weight": 0
+    },
+    {
+      "id": "F-V04",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        -30,
+        20
+      ],
+      "end": [
+        -20,
+        20
+      ],
+      "feature_id": "feature-block",
+      "label": "块顶边左段",
+      "score_weight": 0
+    },
+    {
+      "id": "F-V05",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        20,
+        20
+      ],
+      "end": [
+        30,
+        20
+      ],
+      "feature_id": "feature-block",
+      "label": "块顶边右段",
+      "score_weight": 0
+    },
+    {
+      "id": "F-V06",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        -20,
+        20
+      ],
+      "end": [
+        0,
+        0
+      ],
+      "feature_id": "feature-v-slot",
+      "label": "V槽左斜面",
+      "score_weight": 0
+    },
+    {
+      "id": "F-V07",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        20,
+        20
+      ],
+      "end": [
+        0,
+        0
+      ],
+      "feature_id": "feature-v-slot",
+      "label": "V槽右斜面",
+      "score_weight": 0
+    }
+  ]
+}

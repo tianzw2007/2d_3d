@@ -1,0 +1,41 @@
+{
+  "schema_version": "1.0",
+  "unit": "mm",
+  "coordinate_system": {
+    "handedness": "right",
+    "origin": "base_center",
+    "x_axis": "base_x",
+    "y_axis": "vertical_up",
+    "z_axis": "base_z",
+    "front_view_direction": "+X",
+    "top_view_direction": "-Y",
+    "left_view_direction": "-Z"
+  },
+  "pyramid": {
+    "base_side": 60,
+    "height_y": 50,
+    "circum_radius": 35,
+    "apex": [
+      0,
+      50,
+      0
+    ],
+    "base_vertices": [
+      [
+        0,
+        0,
+        35
+      ],
+      [
+        -30,
+        0,
+        -20
+      ],
+      [
+        30,
+        0,
+        -20
+      ]
+    ]
+  }
+}

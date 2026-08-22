@@ -1,0 +1,99 @@
+{
+  "schema_version": "2.0",
+  "question_id": "Q016",
+  "view": "top",
+  "role": "target_answer",
+  "coordinate_axes": {
+    "u": "Z",
+    "v": "X"
+  },
+  "view_direction": "-Y",
+  "bounds_mm": {
+    "min_x": -70,
+    "min_y": -45,
+    "max_x": 70,
+    "max_y": 45
+  },
+  "entities": [
+    {
+      "id": "T-V001",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        -45,
+        30
+      ],
+      "end": [
+        45,
+        30
+      ],
+      "feature_id": "q016-cylinder:surface",
+      "label": "q016-cylinder:surface",
+      "score_weight": 20
+    },
+    {
+      "id": "T-V002",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        -45,
+        -30
+      ],
+      "end": [
+        -45,
+        30
+      ],
+      "feature_id": "q016-cylinder:cap-end",
+      "label": "q016-cylinder:cap-end",
+      "score_weight": 20
+    },
+    {
+      "id": "T-V003",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        45,
+        -30
+      ],
+      "end": [
+        45,
+        30
+      ],
+      "feature_id": "q016-cylinder:cap-start",
+      "label": "q016-cylinder:cap-start",
+      "score_weight": 20
+    },
+    {
+      "id": "T-V004",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        -45,
+        -30
+      ],
+      "end": [
+        45,
+        -30
+      ],
+      "feature_id": "q016-cylinder:surface",
+      "label": "q016-cylinder:surface",
+      "score_weight": 20
+    },
+    {
+      "id": "T-C01",
+      "type": "line",
+      "line_type": "center",
+      "start": [
+        -55,
+        0
+      ],
+      "end": [
+        55,
+        0
+      ],
+      "feature_id": "q016-cylinder:surface",
+      "label": "轴线",
+      "score_weight": 20
+    }
+  ]
+}

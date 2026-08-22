@@ -1,0 +1,1107 @@
+{
+  "schema_version": "2.0",
+  "question_id": "Q019",
+  "view": "top",
+  "role": "given",
+  "coordinate_axes": {
+    "u": "Z",
+    "v": "X"
+  },
+  "view_direction": "-Y",
+  "bounds_mm": {
+    "min_x": -80,
+    "min_y": -37,
+    "max_x": 80,
+    "max_y": 37
+  },
+  "entities": [
+    {
+      "id": "T-V001",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        55.730994,
+        2.731265
+      ],
+      "end": [
+        56,
+        0
+      ],
+      "feature_id": "q019-half-ring:end-start",
+      "label": "q019-half-ring:end-start",
+      "score_weight": 0
+    },
+    {
+      "id": "T-V002",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        54.934313,
+        5.357568
+      ],
+      "end": [
+        55.730994,
+        2.731265
+      ],
+      "feature_id": "q019-half-ring:end-start",
+      "label": "q019-half-ring:end-start",
+      "score_weight": 0
+    },
+    {
+      "id": "T-V003",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        53.640575,
+        7.777983
+      ],
+      "end": [
+        54.934313,
+        5.357568
+      ],
+      "feature_id": "q019-half-ring:end-start",
+      "label": "q019-half-ring:end-start",
+      "score_weight": 0
+    },
+    {
+      "id": "T-V004",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        51.899495,
+        9.899495
+      ],
+      "end": [
+        53.640575,
+        7.777983
+      ],
+      "feature_id": "q019-half-ring:end-start",
+      "label": "q019-half-ring:end-start",
+      "score_weight": 0
+    },
+    {
+      "id": "T-V005",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        49.777983,
+        11.640575
+      ],
+      "end": [
+        51.899495,
+        9.899495
+      ],
+      "feature_id": "q019-half-ring:end-start",
+      "label": "q019-half-ring:end-start",
+      "score_weight": 0
+    },
+    {
+      "id": "T-V006",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        47.357568,
+        12.934313
+      ],
+      "end": [
+        49.777983,
+        11.640575
+      ],
+      "feature_id": "q019-half-ring:end-start",
+      "label": "q019-half-ring:end-start",
+      "score_weight": 0
+    },
+    {
+      "id": "T-V007",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        44.731265,
+        13.730994
+      ],
+      "end": [
+        47.357568,
+        12.934313
+      ],
+      "feature_id": "q019-half-ring:end-start",
+      "label": "q019-half-ring:end-start",
+      "score_weight": 0
+    },
+    {
+      "id": "T-V008",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        -42,
+        14
+      ],
+      "end": [
+        42,
+        14
+      ],
+      "feature_id": "q019-half-ring:surface",
+      "label": "q019-half-ring:surface",
+      "score_weight": 0
+    },
+    {
+      "id": "T-V009",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        42,
+        14
+      ],
+      "end": [
+        44.731265,
+        13.730994
+      ],
+      "feature_id": "q019-half-ring:end-start",
+      "label": "q019-half-ring:end-start",
+      "score_weight": 0
+    },
+    {
+      "id": "T-H010",
+      "type": "line",
+      "line_type": "hidden",
+      "start": [
+        39.268735,
+        13.730994
+      ],
+      "end": [
+        42,
+        14
+      ],
+      "feature_id": "q019-half-ring:end-start",
+      "label": "q019-half-ring:end-start",
+      "score_weight": 0
+    },
+    {
+      "id": "T-H011",
+      "type": "line",
+      "line_type": "hidden",
+      "start": [
+        36.642432,
+        12.934313
+      ],
+      "end": [
+        39.268735,
+        13.730994
+      ],
+      "feature_id": "q019-half-ring:end-start",
+      "label": "q019-half-ring:end-start",
+      "score_weight": 0
+    },
+    {
+      "id": "T-H012",
+      "type": "line",
+      "line_type": "hidden",
+      "start": [
+        34.222017,
+        11.640575
+      ],
+      "end": [
+        36.642432,
+        12.934313
+      ],
+      "feature_id": "q019-half-ring:end-start",
+      "label": "q019-half-ring:end-start",
+      "score_weight": 0
+    },
+    {
+      "id": "T-H013",
+      "type": "line",
+      "line_type": "hidden",
+      "start": [
+        32.100505,
+        9.899495
+      ],
+      "end": [
+        34.222017,
+        11.640575
+      ],
+      "feature_id": "q019-half-ring:end-start",
+      "label": "q019-half-ring:end-start",
+      "score_weight": 0
+    },
+    {
+      "id": "T-H014",
+      "type": "line",
+      "line_type": "hidden",
+      "start": [
+        30.359425,
+        7.777983
+      ],
+      "end": [
+        32.100505,
+        9.899495
+      ],
+      "feature_id": "q019-half-ring:end-start",
+      "label": "q019-half-ring:end-start",
+      "score_weight": 0
+    },
+    {
+      "id": "T-H015",
+      "type": "line",
+      "line_type": "hidden",
+      "start": [
+        29.065687,
+        5.357568
+      ],
+      "end": [
+        30.359425,
+        7.777983
+      ],
+      "feature_id": "q019-half-ring:end-start",
+      "label": "q019-half-ring:end-start",
+      "score_weight": 0
+    },
+    {
+      "id": "T-H016",
+      "type": "line",
+      "line_type": "hidden",
+      "start": [
+        28.269006,
+        2.731265
+      ],
+      "end": [
+        29.065687,
+        5.357568
+      ],
+      "feature_id": "q019-half-ring:end-start",
+      "label": "q019-half-ring:end-start",
+      "score_weight": 0
+    },
+    {
+      "id": "T-H017",
+      "type": "line",
+      "line_type": "hidden",
+      "start": [
+        28,
+        0
+      ],
+      "end": [
+        28.269006,
+        2.731265
+      ],
+      "feature_id": "q019-half-ring:end-start",
+      "label": "q019-half-ring:end-start",
+      "score_weight": 0
+    },
+    {
+      "id": "T-H018",
+      "type": "line",
+      "line_type": "hidden",
+      "start": [
+        28,
+        0
+      ],
+      "end": [
+        28.269006,
+        -2.731265
+      ],
+      "feature_id": "q019-half-ring:end-start",
+      "label": "q019-half-ring:end-start",
+      "score_weight": 0
+    },
+    {
+      "id": "T-H019",
+      "type": "line",
+      "line_type": "hidden",
+      "start": [
+        28.269006,
+        -2.731265
+      ],
+      "end": [
+        29.065687,
+        -5.357568
+      ],
+      "feature_id": "q019-half-ring:end-start",
+      "label": "q019-half-ring:end-start",
+      "score_weight": 0
+    },
+    {
+      "id": "T-H020",
+      "type": "line",
+      "line_type": "hidden",
+      "start": [
+        29.065687,
+        -5.357568
+      ],
+      "end": [
+        30.359425,
+        -7.777983
+      ],
+      "feature_id": "q019-half-ring:end-start",
+      "label": "q019-half-ring:end-start",
+      "score_weight": 0
+    },
+    {
+      "id": "T-H021",
+      "type": "line",
+      "line_type": "hidden",
+      "start": [
+        30.359425,
+        -7.777983
+      ],
+      "end": [
+        32.100505,
+        -9.899495
+      ],
+      "feature_id": "q019-half-ring:end-start",
+      "label": "q019-half-ring:end-start",
+      "score_weight": 0
+    },
+    {
+      "id": "T-H022",
+      "type": "line",
+      "line_type": "hidden",
+      "start": [
+        32.100505,
+        -9.899495
+      ],
+      "end": [
+        34.222017,
+        -11.640575
+      ],
+      "feature_id": "q019-half-ring:end-start",
+      "label": "q019-half-ring:end-start",
+      "score_weight": 0
+    },
+    {
+      "id": "T-H023",
+      "type": "line",
+      "line_type": "hidden",
+      "start": [
+        34.222017,
+        -11.640575
+      ],
+      "end": [
+        36.642432,
+        -12.934313
+      ],
+      "feature_id": "q019-half-ring:end-start",
+      "label": "q019-half-ring:end-start",
+      "score_weight": 0
+    },
+    {
+      "id": "T-H024",
+      "type": "line",
+      "line_type": "hidden",
+      "start": [
+        36.642432,
+        -12.934313
+      ],
+      "end": [
+        39.268735,
+        -13.730994
+      ],
+      "feature_id": "q019-half-ring:end-start",
+      "label": "q019-half-ring:end-start",
+      "score_weight": 0
+    },
+    {
+      "id": "T-V025",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        -42,
+        -14
+      ],
+      "end": [
+        42,
+        -14
+      ],
+      "feature_id": "q019-half-ring:surface",
+      "label": "q019-half-ring:surface",
+      "score_weight": 0
+    },
+    {
+      "id": "T-H026",
+      "type": "line",
+      "line_type": "hidden",
+      "start": [
+        39.268735,
+        -13.730994
+      ],
+      "end": [
+        42,
+        -14
+      ],
+      "feature_id": "q019-half-ring:end-start",
+      "label": "q019-half-ring:end-start",
+      "score_weight": 0
+    },
+    {
+      "id": "T-V027",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        42,
+        -14
+      ],
+      "end": [
+        44.731265,
+        -13.730994
+      ],
+      "feature_id": "q019-half-ring:end-start",
+      "label": "q019-half-ring:end-start",
+      "score_weight": 0
+    },
+    {
+      "id": "T-V028",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        44.731265,
+        -13.730994
+      ],
+      "end": [
+        47.357568,
+        -12.934313
+      ],
+      "feature_id": "q019-half-ring:end-start",
+      "label": "q019-half-ring:end-start",
+      "score_weight": 0
+    },
+    {
+      "id": "T-V029",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        47.357568,
+        -12.934313
+      ],
+      "end": [
+        49.777983,
+        -11.640575
+      ],
+      "feature_id": "q019-half-ring:end-start",
+      "label": "q019-half-ring:end-start",
+      "score_weight": 0
+    },
+    {
+      "id": "T-V030",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        49.777983,
+        -11.640575
+      ],
+      "end": [
+        51.899495,
+        -9.899495
+      ],
+      "feature_id": "q019-half-ring:end-start",
+      "label": "q019-half-ring:end-start",
+      "score_weight": 0
+    },
+    {
+      "id": "T-V031",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        51.899495,
+        -9.899495
+      ],
+      "end": [
+        53.640575,
+        -7.777983
+      ],
+      "feature_id": "q019-half-ring:end-start",
+      "label": "q019-half-ring:end-start",
+      "score_weight": 0
+    },
+    {
+      "id": "T-V032",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        53.640575,
+        -7.777983
+      ],
+      "end": [
+        54.934313,
+        -5.357568
+      ],
+      "feature_id": "q019-half-ring:end-start",
+      "label": "q019-half-ring:end-start",
+      "score_weight": 0
+    },
+    {
+      "id": "T-V033",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        54.934313,
+        -5.357568
+      ],
+      "end": [
+        55.730994,
+        -2.731265
+      ],
+      "feature_id": "q019-half-ring:end-start",
+      "label": "q019-half-ring:end-start",
+      "score_weight": 0
+    },
+    {
+      "id": "T-V034",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        55.730994,
+        -2.731265
+      ],
+      "end": [
+        56,
+        0
+      ],
+      "feature_id": "q019-half-ring:end-start",
+      "label": "q019-half-ring:end-start",
+      "score_weight": 0
+    },
+    {
+      "id": "T-V035",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        -56,
+        0
+      ],
+      "end": [
+        -55.730994,
+        2.731265
+      ],
+      "feature_id": "q019-half-ring:end-end",
+      "label": "q019-half-ring:end-end",
+      "score_weight": 0
+    },
+    {
+      "id": "T-V036",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        -55.730994,
+        2.731265
+      ],
+      "end": [
+        -54.934313,
+        5.357568
+      ],
+      "feature_id": "q019-half-ring:end-end",
+      "label": "q019-half-ring:end-end",
+      "score_weight": 0
+    },
+    {
+      "id": "T-V037",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        -54.934313,
+        5.357568
+      ],
+      "end": [
+        -53.640575,
+        7.777983
+      ],
+      "feature_id": "q019-half-ring:end-end",
+      "label": "q019-half-ring:end-end",
+      "score_weight": 0
+    },
+    {
+      "id": "T-V038",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        -53.640575,
+        7.777983
+      ],
+      "end": [
+        -51.899495,
+        9.899495
+      ],
+      "feature_id": "q019-half-ring:end-end",
+      "label": "q019-half-ring:end-end",
+      "score_weight": 0
+    },
+    {
+      "id": "T-V039",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        -51.899495,
+        9.899495
+      ],
+      "end": [
+        -49.777983,
+        11.640575
+      ],
+      "feature_id": "q019-half-ring:end-end",
+      "label": "q019-half-ring:end-end",
+      "score_weight": 0
+    },
+    {
+      "id": "T-V040",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        -49.777983,
+        11.640575
+      ],
+      "end": [
+        -47.357568,
+        12.934313
+      ],
+      "feature_id": "q019-half-ring:end-end",
+      "label": "q019-half-ring:end-end",
+      "score_weight": 0
+    },
+    {
+      "id": "T-V041",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        -47.357568,
+        12.934313
+      ],
+      "end": [
+        -44.731265,
+        13.730994
+      ],
+      "feature_id": "q019-half-ring:end-end",
+      "label": "q019-half-ring:end-end",
+      "score_weight": 0
+    },
+    {
+      "id": "T-V042",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        -44.731265,
+        13.730994
+      ],
+      "end": [
+        -42,
+        14
+      ],
+      "feature_id": "q019-half-ring:end-end",
+      "label": "q019-half-ring:end-end",
+      "score_weight": 0
+    },
+    {
+      "id": "T-H043",
+      "type": "line",
+      "line_type": "hidden",
+      "start": [
+        -42,
+        14
+      ],
+      "end": [
+        -39.268735,
+        13.730994
+      ],
+      "feature_id": "q019-half-ring:end-end",
+      "label": "q019-half-ring:end-end",
+      "score_weight": 0
+    },
+    {
+      "id": "T-H044",
+      "type": "line",
+      "line_type": "hidden",
+      "start": [
+        -39.268735,
+        13.730994
+      ],
+      "end": [
+        -36.642432,
+        12.934313
+      ],
+      "feature_id": "q019-half-ring:end-end",
+      "label": "q019-half-ring:end-end",
+      "score_weight": 0
+    },
+    {
+      "id": "T-H045",
+      "type": "line",
+      "line_type": "hidden",
+      "start": [
+        -36.642432,
+        12.934313
+      ],
+      "end": [
+        -34.222017,
+        11.640575
+      ],
+      "feature_id": "q019-half-ring:end-end",
+      "label": "q019-half-ring:end-end",
+      "score_weight": 0
+    },
+    {
+      "id": "T-H046",
+      "type": "line",
+      "line_type": "hidden",
+      "start": [
+        -34.222017,
+        11.640575
+      ],
+      "end": [
+        -32.100505,
+        9.899495
+      ],
+      "feature_id": "q019-half-ring:end-end",
+      "label": "q019-half-ring:end-end",
+      "score_weight": 0
+    },
+    {
+      "id": "T-H047",
+      "type": "line",
+      "line_type": "hidden",
+      "start": [
+        -32.100505,
+        9.899495
+      ],
+      "end": [
+        -30.359425,
+        7.777983
+      ],
+      "feature_id": "q019-half-ring:end-end",
+      "label": "q019-half-ring:end-end",
+      "score_weight": 0
+    },
+    {
+      "id": "T-H048",
+      "type": "line",
+      "line_type": "hidden",
+      "start": [
+        -30.359425,
+        7.777983
+      ],
+      "end": [
+        -29.065687,
+        5.357568
+      ],
+      "feature_id": "q019-half-ring:end-end",
+      "label": "q019-half-ring:end-end",
+      "score_weight": 0
+    },
+    {
+      "id": "T-H049",
+      "type": "line",
+      "line_type": "hidden",
+      "start": [
+        -29.065687,
+        5.357568
+      ],
+      "end": [
+        -28.269006,
+        2.731265
+      ],
+      "feature_id": "q019-half-ring:end-end",
+      "label": "q019-half-ring:end-end",
+      "score_weight": 0
+    },
+    {
+      "id": "T-H050",
+      "type": "line",
+      "line_type": "hidden",
+      "start": [
+        -28.269006,
+        2.731265
+      ],
+      "end": [
+        -28,
+        0
+      ],
+      "feature_id": "q019-half-ring:end-end",
+      "label": "q019-half-ring:end-end",
+      "score_weight": 0
+    },
+    {
+      "id": "T-H051",
+      "type": "line",
+      "line_type": "hidden",
+      "start": [
+        -28.269006,
+        -2.731265
+      ],
+      "end": [
+        -28,
+        0
+      ],
+      "feature_id": "q019-half-ring:end-end",
+      "label": "q019-half-ring:end-end",
+      "score_weight": 0
+    },
+    {
+      "id": "T-H052",
+      "type": "line",
+      "line_type": "hidden",
+      "start": [
+        -29.065687,
+        -5.357568
+      ],
+      "end": [
+        -28.269006,
+        -2.731265
+      ],
+      "feature_id": "q019-half-ring:end-end",
+      "label": "q019-half-ring:end-end",
+      "score_weight": 0
+    },
+    {
+      "id": "T-H053",
+      "type": "line",
+      "line_type": "hidden",
+      "start": [
+        -30.359425,
+        -7.777983
+      ],
+      "end": [
+        -29.065687,
+        -5.357568
+      ],
+      "feature_id": "q019-half-ring:end-end",
+      "label": "q019-half-ring:end-end",
+      "score_weight": 0
+    },
+    {
+      "id": "T-H054",
+      "type": "line",
+      "line_type": "hidden",
+      "start": [
+        -32.100505,
+        -9.899495
+      ],
+      "end": [
+        -30.359425,
+        -7.777983
+      ],
+      "feature_id": "q019-half-ring:end-end",
+      "label": "q019-half-ring:end-end",
+      "score_weight": 0
+    },
+    {
+      "id": "T-H055",
+      "type": "line",
+      "line_type": "hidden",
+      "start": [
+        -34.222017,
+        -11.640575
+      ],
+      "end": [
+        -32.100505,
+        -9.899495
+      ],
+      "feature_id": "q019-half-ring:end-end",
+      "label": "q019-half-ring:end-end",
+      "score_weight": 0
+    },
+    {
+      "id": "T-H056",
+      "type": "line",
+      "line_type": "hidden",
+      "start": [
+        -36.642432,
+        -12.934313
+      ],
+      "end": [
+        -34.222017,
+        -11.640575
+      ],
+      "feature_id": "q019-half-ring:end-end",
+      "label": "q019-half-ring:end-end",
+      "score_weight": 0
+    },
+    {
+      "id": "T-H057",
+      "type": "line",
+      "line_type": "hidden",
+      "start": [
+        -39.268735,
+        -13.730994
+      ],
+      "end": [
+        -36.642432,
+        -12.934313
+      ],
+      "feature_id": "q019-half-ring:end-end",
+      "label": "q019-half-ring:end-end",
+      "score_weight": 0
+    },
+    {
+      "id": "T-H058",
+      "type": "line",
+      "line_type": "hidden",
+      "start": [
+        -42,
+        -14
+      ],
+      "end": [
+        -39.268735,
+        -13.730994
+      ],
+      "feature_id": "q019-half-ring:end-end",
+      "label": "q019-half-ring:end-end",
+      "score_weight": 0
+    },
+    {
+      "id": "T-V059",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        -44.731265,
+        -13.730994
+      ],
+      "end": [
+        -42,
+        -14
+      ],
+      "feature_id": "q019-half-ring:end-end",
+      "label": "q019-half-ring:end-end",
+      "score_weight": 0
+    },
+    {
+      "id": "T-V060",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        -47.357568,
+        -12.934313
+      ],
+      "end": [
+        -44.731265,
+        -13.730994
+      ],
+      "feature_id": "q019-half-ring:end-end",
+      "label": "q019-half-ring:end-end",
+      "score_weight": 0
+    },
+    {
+      "id": "T-V061",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        -49.777983,
+        -11.640575
+      ],
+      "end": [
+        -47.357568,
+        -12.934313
+      ],
+      "feature_id": "q019-half-ring:end-end",
+      "label": "q019-half-ring:end-end",
+      "score_weight": 0
+    },
+    {
+      "id": "T-V062",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        -51.899495,
+        -9.899495
+      ],
+      "end": [
+        -49.777983,
+        -11.640575
+      ],
+      "feature_id": "q019-half-ring:end-end",
+      "label": "q019-half-ring:end-end",
+      "score_weight": 0
+    },
+    {
+      "id": "T-V063",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        -53.640575,
+        -7.777983
+      ],
+      "end": [
+        -51.899495,
+        -9.899495
+      ],
+      "feature_id": "q019-half-ring:end-end",
+      "label": "q019-half-ring:end-end",
+      "score_weight": 0
+    },
+    {
+      "id": "T-V064",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        -54.934313,
+        -5.357568
+      ],
+      "end": [
+        -53.640575,
+        -7.777983
+      ],
+      "feature_id": "q019-half-ring:end-end",
+      "label": "q019-half-ring:end-end",
+      "score_weight": 0
+    },
+    {
+      "id": "T-V065",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        -55.730994,
+        -2.731265
+      ],
+      "end": [
+        -54.934313,
+        -5.357568
+      ],
+      "feature_id": "q019-half-ring:end-end",
+      "label": "q019-half-ring:end-end",
+      "score_weight": 0
+    },
+    {
+      "id": "T-V066",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        -56,
+        0
+      ],
+      "end": [
+        -55.730994,
+        -2.731265
+      ],
+      "feature_id": "q019-half-ring:end-end",
+      "label": "q019-half-ring:end-end",
+      "score_weight": 0
+    },
+    {
+      "id": "T-C01",
+      "type": "line",
+      "line_type": "center",
+      "start": [
+        -65,
+        0
+      ],
+      "end": [
+        65,
+        0
+      ],
+      "feature_id": "q019-half-ring:surface",
+      "label": "水平中心线",
+      "score_weight": 0
+    },
+    {
+      "id": "T-C02",
+      "type": "line",
+      "line_type": "center",
+      "start": [
+        0,
+        -22
+      ],
+      "end": [
+        0,
+        22
+      ],
+      "feature_id": "q019-half-ring:surface",
+      "label": "竖直中心线",
+      "score_weight": 0
+    }
+  ]
+}

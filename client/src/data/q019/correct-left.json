@@ -1,0 +1,99 @@
+{
+  "schema_version": "1.0",
+  "question_id": "Q019",
+  "view": "left",
+  "sample_type": "correct",
+  "expected_score": 100,
+  "student_entities": [
+    {
+      "id": "S-1",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        -14,
+        0
+      ],
+      "end": [
+        14,
+        0
+      ]
+    },
+    {
+      "id": "S-2",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        -14,
+        0
+      ],
+      "end": [
+        -14,
+        42
+      ]
+    },
+    {
+      "id": "S-3",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        14,
+        0
+      ],
+      "end": [
+        14,
+        42
+      ]
+    },
+    {
+      "id": "S-4",
+      "type": "arc",
+      "line_type": "visible",
+      "center": [
+        0,
+        42
+      ],
+      "radius": 14,
+      "start_angle_deg": 0,
+      "end_angle_deg": 180
+    },
+    {
+      "id": "S-5",
+      "type": "arc",
+      "line_type": "hidden",
+      "center": [
+        0,
+        42
+      ],
+      "radius": 14,
+      "start_angle_deg": 180,
+      "end_angle_deg": 360
+    },
+    {
+      "id": "S-6",
+      "type": "line",
+      "line_type": "center",
+      "start": [
+        -22,
+        42
+      ],
+      "end": [
+        22,
+        42
+      ]
+    },
+    {
+      "id": "S-7",
+      "type": "line",
+      "line_type": "center",
+      "start": [
+        0,
+        -8
+      ],
+      "end": [
+        0,
+        64
+      ]
+    }
+  ],
+  "expected_diagnostics": []
+}

@@ -1,0 +1,46 @@
+{
+  "schema_version": "1.0",
+  "question_id": "Q020",
+  "hints": [
+    {
+      "level": 1,
+      "title": "先定外轮廓",
+      "text": "按长对正、高平齐、宽相等确定目标视图外轮廓。",
+      "highlight_features": [
+        "q020-solid"
+      ]
+    },
+    {
+      "level": 2,
+      "title": "补齐结构线",
+      "text": "把所有可见棱边画成实线，被遮挡棱边画成虚线。",
+      "highlight_features": [
+        "q020-solid"
+      ]
+    },
+    {
+      "level": 3,
+      "title": "逐线核对",
+      "text": "检查目标视图中的轮廓线、棱边线和线型是否完整。",
+      "reveal_answer_entities": [
+        "P-001",
+        "P-002",
+        "T-V002",
+        "P-003",
+        "T-V030",
+        "T-C01"
+      ]
+    }
+  ],
+  "local_demo_explanations": {
+    "missing_line": "目标视图仍缺少轮廓线或棱边线。",
+    "wrong_line_type": "请重新判断该棱边是否被实体遮挡。",
+    "wrong_position": "该线没有与已知视图保持投影对应。",
+    "extra_line": "该线在统一三维场景中没有对应结构。",
+    "all_correct": "目标视图的几何和线型均正确。"
+  },
+  "suggested_questions": [
+    "目标视图的外轮廓怎样确定？",
+    "哪些棱边需要画成虚线？"
+  ]
+}

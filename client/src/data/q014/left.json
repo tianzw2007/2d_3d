@@ -1,0 +1,147 @@
+{
+  "schema_version": "2.0",
+  "question_id": "Q014",
+  "view": "left",
+  "role": "given",
+  "coordinate_axes": {
+    "u": "X",
+    "v": "Y"
+  },
+  "view_direction": "+Z",
+  "bounds_mm": {
+    "min_x": -45,
+    "min_y": -48,
+    "max_x": 45,
+    "max_y": 48
+  },
+  "entities": [
+    {
+      "id": "L-V001",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        30,
+        -25
+      ],
+      "end": [
+        30,
+        25
+      ],
+      "feature_id": "q014-body:side-5",
+      "label": "q014-body:side-5",
+      "score_weight": 0
+    },
+    {
+      "id": "L-V002",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        -30,
+        -25
+      ],
+      "end": [
+        30,
+        -25
+      ],
+      "feature_id": "q014-body:side-6",
+      "label": "q014-body:side-6",
+      "score_weight": 0
+    },
+    {
+      "id": "L-V003",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        0,
+        5
+      ],
+      "end": [
+        15,
+        25
+      ],
+      "feature_id": "q014-body:side-3",
+      "label": "q014-body:side-3",
+      "score_weight": 0
+    },
+    {
+      "id": "L-V004",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        -30,
+        25
+      ],
+      "end": [
+        -15,
+        25
+      ],
+      "feature_id": "q014-body:side-1",
+      "label": "q014-body:side-1",
+      "score_weight": 0
+    },
+    {
+      "id": "L-V005",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        15,
+        25
+      ],
+      "end": [
+        30,
+        25
+      ],
+      "feature_id": "q014-body:side-4",
+      "label": "q014-body:side-4",
+      "score_weight": 0
+    },
+    {
+      "id": "L-V006",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        -15,
+        25
+      ],
+      "end": [
+        0,
+        5
+      ],
+      "feature_id": "q014-body:side-2",
+      "label": "q014-body:side-2",
+      "score_weight": 0
+    },
+    {
+      "id": "L-V007",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        -30,
+        -25
+      ],
+      "end": [
+        -30,
+        25
+      ],
+      "feature_id": "q014-body:side-0",
+      "label": "q014-body:side-0",
+      "score_weight": 0
+    },
+    {
+      "id": "L-C01",
+      "type": "line",
+      "line_type": "center",
+      "start": [
+        0,
+        -33
+      ],
+      "end": [
+        0,
+        33
+      ],
+      "feature_id": "q014-body:side-3",
+      "label": "V槽对称中心线",
+      "score_weight": 0
+    }
+  ]
+}

@@ -1,0 +1,1603 @@
+{
+  "schema_version": "2.0",
+  "question_id": "Q019",
+  "view": "front",
+  "role": "given",
+  "coordinate_axes": {
+    "u": "Z",
+    "v": "Y"
+  },
+  "view_direction": "+X",
+  "bounds_mm": {
+    "min_x": -71,
+    "min_y": -25,
+    "max_x": 71,
+    "max_y": 79
+  },
+  "entities": [
+    {
+      "id": "F-V001",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        55.8801,
+        3.662575
+      ],
+      "end": [
+        56,
+        0
+      ],
+      "feature_id": "q019-half-ring:surface",
+      "label": "q019-half-ring:surface",
+      "score_weight": 0
+    },
+    {
+      "id": "F-V002",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        -56,
+        0
+      ],
+      "end": [
+        -28,
+        0
+      ],
+      "feature_id": "q019-half-ring:end-end",
+      "label": "q019-half-ring:end-end",
+      "score_weight": 0
+    },
+    {
+      "id": "F-V003",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        28,
+        0
+      ],
+      "end": [
+        56,
+        0
+      ],
+      "feature_id": "q019-half-ring:end-start",
+      "label": "q019-half-ring:end-start",
+      "score_weight": 0
+    },
+    {
+      "id": "F-V004",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        27.94005,
+        1.831288
+      ],
+      "end": [
+        28,
+        0
+      ],
+      "feature_id": "q019-half-ring:surface",
+      "label": "q019-half-ring:surface",
+      "score_weight": 0
+    },
+    {
+      "id": "F-V005",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        55.520912,
+        7.309467
+      ],
+      "end": [
+        55.8801,
+        3.662575
+      ],
+      "feature_id": "q019-half-ring:surface",
+      "label": "q019-half-ring:surface",
+      "score_weight": 0
+    },
+    {
+      "id": "F-V006",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        27.760456,
+        3.654733
+      ],
+      "end": [
+        27.94005,
+        1.831288
+      ],
+      "feature_id": "q019-half-ring:surface",
+      "label": "q019-half-ring:surface",
+      "score_weight": 0
+    },
+    {
+      "id": "F-V007",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        54.923976,
+        10.925058
+      ],
+      "end": [
+        55.520912,
+        7.309467
+      ],
+      "feature_id": "q019-half-ring:surface",
+      "label": "q019-half-ring:surface",
+      "score_weight": 0
+    },
+    {
+      "id": "F-V008",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        27.461988,
+        5.462529
+      ],
+      "end": [
+        27.760456,
+        3.654733
+      ],
+      "feature_id": "q019-half-ring:surface",
+      "label": "q019-half-ring:surface",
+      "score_weight": 0
+    },
+    {
+      "id": "F-V009",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        54.091846,
+        14.493867
+      ],
+      "end": [
+        54.923976,
+        10.925058
+      ],
+      "feature_id": "q019-half-ring:surface",
+      "label": "q019-half-ring:surface",
+      "score_weight": 0
+    },
+    {
+      "id": "F-V010",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        27.045923,
+        7.246933
+      ],
+      "end": [
+        27.461988,
+        5.462529
+      ],
+      "feature_id": "q019-half-ring:surface",
+      "label": "q019-half-ring:surface",
+      "score_weight": 0
+    },
+    {
+      "id": "F-V011",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        53.028087,
+        18.00061
+      ],
+      "end": [
+        54.091846,
+        14.493867
+      ],
+      "feature_id": "q019-half-ring:surface",
+      "label": "q019-half-ring:surface",
+      "score_weight": 0
+    },
+    {
+      "id": "F-V012",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        26.514044,
+        9.000305
+      ],
+      "end": [
+        27.045923,
+        7.246933
+      ],
+      "feature_id": "q019-half-ring:surface",
+      "label": "q019-half-ring:surface",
+      "score_weight": 0
+    },
+    {
+      "id": "F-V013",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        51.737254,
+        21.430272
+      ],
+      "end": [
+        53.028087,
+        18.00061
+      ],
+      "feature_id": "q019-half-ring:surface",
+      "label": "q019-half-ring:surface",
+      "score_weight": 0
+    },
+    {
+      "id": "F-V014",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        25.868627,
+        10.715136
+      ],
+      "end": [
+        26.514044,
+        9.000305
+      ],
+      "feature_id": "q019-half-ring:surface",
+      "label": "q019-half-ring:surface",
+      "score_weight": 0
+    },
+    {
+      "id": "F-V015",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        50.224874,
+        24.768167
+      ],
+      "end": [
+        51.737254,
+        21.430272
+      ],
+      "feature_id": "q019-half-ring:surface",
+      "label": "q019-half-ring:surface",
+      "score_weight": 0
+    },
+    {
+      "id": "F-V016",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        25.112437,
+        12.384083
+      ],
+      "end": [
+        25.868627,
+        10.715136
+      ],
+      "feature_id": "q019-half-ring:surface",
+      "label": "q019-half-ring:surface",
+      "score_weight": 0
+    },
+    {
+      "id": "F-V017",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        48.497423,
+        28
+      ],
+      "end": [
+        50.224874,
+        24.768167
+      ],
+      "feature_id": "q019-half-ring:surface",
+      "label": "q019-half-ring:surface",
+      "score_weight": 0
+    },
+    {
+      "id": "F-V018",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        24.248711,
+        14
+      ],
+      "end": [
+        25.112437,
+        12.384083
+      ],
+      "feature_id": "q019-half-ring:surface",
+      "label": "q019-half-ring:surface",
+      "score_weight": 0
+    },
+    {
+      "id": "F-V019",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        46.562298,
+        31.111933
+      ],
+      "end": [
+        48.497423,
+        28
+      ],
+      "feature_id": "q019-half-ring:surface",
+      "label": "q019-half-ring:surface",
+      "score_weight": 0
+    },
+    {
+      "id": "F-V020",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        23.281149,
+        15.555967
+      ],
+      "end": [
+        24.248711,
+        14
+      ],
+      "feature_id": "q019-half-ring:surface",
+      "label": "q019-half-ring:surface",
+      "score_weight": 0
+    },
+    {
+      "id": "F-V021",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        44.427787,
+        34.09064
+      ],
+      "end": [
+        46.562298,
+        31.111933
+      ],
+      "feature_id": "q019-half-ring:surface",
+      "label": "q019-half-ring:surface",
+      "score_weight": 0
+    },
+    {
+      "id": "F-V022",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        22.213894,
+        17.04532
+      ],
+      "end": [
+        23.281149,
+        15.555967
+      ],
+      "feature_id": "q019-half-ring:surface",
+      "label": "q019-half-ring:surface",
+      "score_weight": 0
+    },
+    {
+      "id": "F-V023",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        42.103029,
+        36.923366
+      ],
+      "end": [
+        44.427787,
+        34.09064
+      ],
+      "feature_id": "q019-half-ring:surface",
+      "label": "q019-half-ring:surface",
+      "score_weight": 0
+    },
+    {
+      "id": "F-V024",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        21.051515,
+        18.461683
+      ],
+      "end": [
+        22.213894,
+        17.04532
+      ],
+      "feature_id": "q019-half-ring:surface",
+      "label": "q019-half-ring:surface",
+      "score_weight": 0
+    },
+    {
+      "id": "F-V025",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        39.59798,
+        39.59798
+      ],
+      "end": [
+        42.103029,
+        36.923366
+      ],
+      "feature_id": "q019-half-ring:surface",
+      "label": "q019-half-ring:surface",
+      "score_weight": 0
+    },
+    {
+      "id": "F-V026",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        19.79899,
+        19.79899
+      ],
+      "end": [
+        21.051515,
+        18.461683
+      ],
+      "feature_id": "q019-half-ring:surface",
+      "label": "q019-half-ring:surface",
+      "score_weight": 0
+    },
+    {
+      "id": "F-V027",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        36.923366,
+        42.103029
+      ],
+      "end": [
+        39.59798,
+        39.59798
+      ],
+      "feature_id": "q019-half-ring:surface",
+      "label": "q019-half-ring:surface",
+      "score_weight": 0
+    },
+    {
+      "id": "F-V028",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        18.461683,
+        21.051515
+      ],
+      "end": [
+        19.79899,
+        19.79899
+      ],
+      "feature_id": "q019-half-ring:surface",
+      "label": "q019-half-ring:surface",
+      "score_weight": 0
+    },
+    {
+      "id": "F-V029",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        34.09064,
+        44.427787
+      ],
+      "end": [
+        36.923366,
+        42.103029
+      ],
+      "feature_id": "q019-half-ring:surface",
+      "label": "q019-half-ring:surface",
+      "score_weight": 0
+    },
+    {
+      "id": "F-V030",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        17.04532,
+        22.213894
+      ],
+      "end": [
+        18.461683,
+        21.051515
+      ],
+      "feature_id": "q019-half-ring:surface",
+      "label": "q019-half-ring:surface",
+      "score_weight": 0
+    },
+    {
+      "id": "F-V031",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        31.111933,
+        46.562298
+      ],
+      "end": [
+        34.09064,
+        44.427787
+      ],
+      "feature_id": "q019-half-ring:surface",
+      "label": "q019-half-ring:surface",
+      "score_weight": 0
+    },
+    {
+      "id": "F-V032",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        15.555967,
+        23.281149
+      ],
+      "end": [
+        17.04532,
+        22.213894
+      ],
+      "feature_id": "q019-half-ring:surface",
+      "label": "q019-half-ring:surface",
+      "score_weight": 0
+    },
+    {
+      "id": "F-V033",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        28,
+        48.497423
+      ],
+      "end": [
+        31.111933,
+        46.562298
+      ],
+      "feature_id": "q019-half-ring:surface",
+      "label": "q019-half-ring:surface",
+      "score_weight": 0
+    },
+    {
+      "id": "F-V034",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        14,
+        24.248711
+      ],
+      "end": [
+        15.555967,
+        23.281149
+      ],
+      "feature_id": "q019-half-ring:surface",
+      "label": "q019-half-ring:surface",
+      "score_weight": 0
+    },
+    {
+      "id": "F-V035",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        24.768167,
+        50.224874
+      ],
+      "end": [
+        28,
+        48.497423
+      ],
+      "feature_id": "q019-half-ring:surface",
+      "label": "q019-half-ring:surface",
+      "score_weight": 0
+    },
+    {
+      "id": "F-V036",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        12.384083,
+        25.112437
+      ],
+      "end": [
+        14,
+        24.248711
+      ],
+      "feature_id": "q019-half-ring:surface",
+      "label": "q019-half-ring:surface",
+      "score_weight": 0
+    },
+    {
+      "id": "F-V037",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        21.430272,
+        51.737254
+      ],
+      "end": [
+        24.768167,
+        50.224874
+      ],
+      "feature_id": "q019-half-ring:surface",
+      "label": "q019-half-ring:surface",
+      "score_weight": 0
+    },
+    {
+      "id": "F-V038",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        10.715136,
+        25.868627
+      ],
+      "end": [
+        12.384083,
+        25.112437
+      ],
+      "feature_id": "q019-half-ring:surface",
+      "label": "q019-half-ring:surface",
+      "score_weight": 0
+    },
+    {
+      "id": "F-V039",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        18.00061,
+        53.028087
+      ],
+      "end": [
+        21.430272,
+        51.737254
+      ],
+      "feature_id": "q019-half-ring:surface",
+      "label": "q019-half-ring:surface",
+      "score_weight": 0
+    },
+    {
+      "id": "F-V040",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        9.000305,
+        26.514044
+      ],
+      "end": [
+        10.715136,
+        25.868627
+      ],
+      "feature_id": "q019-half-ring:surface",
+      "label": "q019-half-ring:surface",
+      "score_weight": 0
+    },
+    {
+      "id": "F-V041",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        14.493867,
+        54.091846
+      ],
+      "end": [
+        18.00061,
+        53.028087
+      ],
+      "feature_id": "q019-half-ring:surface",
+      "label": "q019-half-ring:surface",
+      "score_weight": 0
+    },
+    {
+      "id": "F-V042",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        7.246933,
+        27.045923
+      ],
+      "end": [
+        9.000305,
+        26.514044
+      ],
+      "feature_id": "q019-half-ring:surface",
+      "label": "q019-half-ring:surface",
+      "score_weight": 0
+    },
+    {
+      "id": "F-V043",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        10.925058,
+        54.923976
+      ],
+      "end": [
+        14.493867,
+        54.091846
+      ],
+      "feature_id": "q019-half-ring:surface",
+      "label": "q019-half-ring:surface",
+      "score_weight": 0
+    },
+    {
+      "id": "F-V044",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        5.462529,
+        27.461988
+      ],
+      "end": [
+        7.246933,
+        27.045923
+      ],
+      "feature_id": "q019-half-ring:surface",
+      "label": "q019-half-ring:surface",
+      "score_weight": 0
+    },
+    {
+      "id": "F-V045",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        7.309467,
+        55.520912
+      ],
+      "end": [
+        10.925058,
+        54.923976
+      ],
+      "feature_id": "q019-half-ring:surface",
+      "label": "q019-half-ring:surface",
+      "score_weight": 0
+    },
+    {
+      "id": "F-V046",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        3.654733,
+        27.760456
+      ],
+      "end": [
+        5.462529,
+        27.461988
+      ],
+      "feature_id": "q019-half-ring:surface",
+      "label": "q019-half-ring:surface",
+      "score_weight": 0
+    },
+    {
+      "id": "F-V047",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        3.662575,
+        55.8801
+      ],
+      "end": [
+        7.309467,
+        55.520912
+      ],
+      "feature_id": "q019-half-ring:surface",
+      "label": "q019-half-ring:surface",
+      "score_weight": 0
+    },
+    {
+      "id": "F-V048",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        1.831288,
+        27.94005
+      ],
+      "end": [
+        3.654733,
+        27.760456
+      ],
+      "feature_id": "q019-half-ring:surface",
+      "label": "q019-half-ring:surface",
+      "score_weight": 0
+    },
+    {
+      "id": "F-V049",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        0,
+        56
+      ],
+      "end": [
+        3.662575,
+        55.8801
+      ],
+      "feature_id": "q019-half-ring:surface",
+      "label": "q019-half-ring:surface",
+      "score_weight": 0
+    },
+    {
+      "id": "F-V050",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        0,
+        28
+      ],
+      "end": [
+        1.831288,
+        27.94005
+      ],
+      "feature_id": "q019-half-ring:surface",
+      "label": "q019-half-ring:surface",
+      "score_weight": 0
+    },
+    {
+      "id": "F-V051",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        -3.662575,
+        55.8801
+      ],
+      "end": [
+        0,
+        56
+      ],
+      "feature_id": "q019-half-ring:surface",
+      "label": "q019-half-ring:surface",
+      "score_weight": 0
+    },
+    {
+      "id": "F-V052",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        -1.831288,
+        27.94005
+      ],
+      "end": [
+        0,
+        28
+      ],
+      "feature_id": "q019-half-ring:surface",
+      "label": "q019-half-ring:surface",
+      "score_weight": 0
+    },
+    {
+      "id": "F-V053",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        -7.309467,
+        55.520912
+      ],
+      "end": [
+        -3.662575,
+        55.8801
+      ],
+      "feature_id": "q019-half-ring:surface",
+      "label": "q019-half-ring:surface",
+      "score_weight": 0
+    },
+    {
+      "id": "F-V054",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        -3.654733,
+        27.760456
+      ],
+      "end": [
+        -1.831288,
+        27.94005
+      ],
+      "feature_id": "q019-half-ring:surface",
+      "label": "q019-half-ring:surface",
+      "score_weight": 0
+    },
+    {
+      "id": "F-V055",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        -10.925058,
+        54.923976
+      ],
+      "end": [
+        -7.309467,
+        55.520912
+      ],
+      "feature_id": "q019-half-ring:surface",
+      "label": "q019-half-ring:surface",
+      "score_weight": 0
+    },
+    {
+      "id": "F-V056",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        -5.462529,
+        27.461988
+      ],
+      "end": [
+        -3.654733,
+        27.760456
+      ],
+      "feature_id": "q019-half-ring:surface",
+      "label": "q019-half-ring:surface",
+      "score_weight": 0
+    },
+    {
+      "id": "F-V057",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        -14.493867,
+        54.091846
+      ],
+      "end": [
+        -10.925058,
+        54.923976
+      ],
+      "feature_id": "q019-half-ring:surface",
+      "label": "q019-half-ring:surface",
+      "score_weight": 0
+    },
+    {
+      "id": "F-V058",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        -7.246933,
+        27.045923
+      ],
+      "end": [
+        -5.462529,
+        27.461988
+      ],
+      "feature_id": "q019-half-ring:surface",
+      "label": "q019-half-ring:surface",
+      "score_weight": 0
+    },
+    {
+      "id": "F-V059",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        -18.00061,
+        53.028087
+      ],
+      "end": [
+        -14.493867,
+        54.091846
+      ],
+      "feature_id": "q019-half-ring:surface",
+      "label": "q019-half-ring:surface",
+      "score_weight": 0
+    },
+    {
+      "id": "F-V060",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        -9.000305,
+        26.514044
+      ],
+      "end": [
+        -7.246933,
+        27.045923
+      ],
+      "feature_id": "q019-half-ring:surface",
+      "label": "q019-half-ring:surface",
+      "score_weight": 0
+    },
+    {
+      "id": "F-V061",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        -21.430272,
+        51.737254
+      ],
+      "end": [
+        -18.00061,
+        53.028087
+      ],
+      "feature_id": "q019-half-ring:surface",
+      "label": "q019-half-ring:surface",
+      "score_weight": 0
+    },
+    {
+      "id": "F-V062",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        -10.715136,
+        25.868627
+      ],
+      "end": [
+        -9.000305,
+        26.514044
+      ],
+      "feature_id": "q019-half-ring:surface",
+      "label": "q019-half-ring:surface",
+      "score_weight": 0
+    },
+    {
+      "id": "F-V063",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        -24.768167,
+        50.224874
+      ],
+      "end": [
+        -21.430272,
+        51.737254
+      ],
+      "feature_id": "q019-half-ring:surface",
+      "label": "q019-half-ring:surface",
+      "score_weight": 0
+    },
+    {
+      "id": "F-V064",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        -12.384083,
+        25.112437
+      ],
+      "end": [
+        -10.715136,
+        25.868627
+      ],
+      "feature_id": "q019-half-ring:surface",
+      "label": "q019-half-ring:surface",
+      "score_weight": 0
+    },
+    {
+      "id": "F-V065",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        -28,
+        48.497423
+      ],
+      "end": [
+        -24.768167,
+        50.224874
+      ],
+      "feature_id": "q019-half-ring:surface",
+      "label": "q019-half-ring:surface",
+      "score_weight": 0
+    },
+    {
+      "id": "F-V066",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        -14,
+        24.248711
+      ],
+      "end": [
+        -12.384083,
+        25.112437
+      ],
+      "feature_id": "q019-half-ring:surface",
+      "label": "q019-half-ring:surface",
+      "score_weight": 0
+    },
+    {
+      "id": "F-V067",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        -31.111933,
+        46.562298
+      ],
+      "end": [
+        -28,
+        48.497423
+      ],
+      "feature_id": "q019-half-ring:surface",
+      "label": "q019-half-ring:surface",
+      "score_weight": 0
+    },
+    {
+      "id": "F-V068",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        -15.555967,
+        23.281149
+      ],
+      "end": [
+        -14,
+        24.248711
+      ],
+      "feature_id": "q019-half-ring:surface",
+      "label": "q019-half-ring:surface",
+      "score_weight": 0
+    },
+    {
+      "id": "F-V069",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        -34.09064,
+        44.427787
+      ],
+      "end": [
+        -31.111933,
+        46.562298
+      ],
+      "feature_id": "q019-half-ring:surface",
+      "label": "q019-half-ring:surface",
+      "score_weight": 0
+    },
+    {
+      "id": "F-V070",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        -17.04532,
+        22.213894
+      ],
+      "end": [
+        -15.555967,
+        23.281149
+      ],
+      "feature_id": "q019-half-ring:surface",
+      "label": "q019-half-ring:surface",
+      "score_weight": 0
+    },
+    {
+      "id": "F-V071",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        -36.923366,
+        42.103029
+      ],
+      "end": [
+        -34.09064,
+        44.427787
+      ],
+      "feature_id": "q019-half-ring:surface",
+      "label": "q019-half-ring:surface",
+      "score_weight": 0
+    },
+    {
+      "id": "F-V072",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        -18.461683,
+        21.051515
+      ],
+      "end": [
+        -17.04532,
+        22.213894
+      ],
+      "feature_id": "q019-half-ring:surface",
+      "label": "q019-half-ring:surface",
+      "score_weight": 0
+    },
+    {
+      "id": "F-V073",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        -39.59798,
+        39.59798
+      ],
+      "end": [
+        -36.923366,
+        42.103029
+      ],
+      "feature_id": "q019-half-ring:surface",
+      "label": "q019-half-ring:surface",
+      "score_weight": 0
+    },
+    {
+      "id": "F-V074",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        -19.79899,
+        19.79899
+      ],
+      "end": [
+        -18.461683,
+        21.051515
+      ],
+      "feature_id": "q019-half-ring:surface",
+      "label": "q019-half-ring:surface",
+      "score_weight": 0
+    },
+    {
+      "id": "F-V075",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        -42.103029,
+        36.923366
+      ],
+      "end": [
+        -39.59798,
+        39.59798
+      ],
+      "feature_id": "q019-half-ring:surface",
+      "label": "q019-half-ring:surface",
+      "score_weight": 0
+    },
+    {
+      "id": "F-V076",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        -21.051515,
+        18.461683
+      ],
+      "end": [
+        -19.79899,
+        19.79899
+      ],
+      "feature_id": "q019-half-ring:surface",
+      "label": "q019-half-ring:surface",
+      "score_weight": 0
+    },
+    {
+      "id": "F-V077",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        -44.427787,
+        34.09064
+      ],
+      "end": [
+        -42.103029,
+        36.923366
+      ],
+      "feature_id": "q019-half-ring:surface",
+      "label": "q019-half-ring:surface",
+      "score_weight": 0
+    },
+    {
+      "id": "F-V078",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        -22.213894,
+        17.04532
+      ],
+      "end": [
+        -21.051515,
+        18.461683
+      ],
+      "feature_id": "q019-half-ring:surface",
+      "label": "q019-half-ring:surface",
+      "score_weight": 0
+    },
+    {
+      "id": "F-V079",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        -46.562298,
+        31.111933
+      ],
+      "end": [
+        -44.427787,
+        34.09064
+      ],
+      "feature_id": "q019-half-ring:surface",
+      "label": "q019-half-ring:surface",
+      "score_weight": 0
+    },
+    {
+      "id": "F-V080",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        -23.281149,
+        15.555967
+      ],
+      "end": [
+        -22.213894,
+        17.04532
+      ],
+      "feature_id": "q019-half-ring:surface",
+      "label": "q019-half-ring:surface",
+      "score_weight": 0
+    },
+    {
+      "id": "F-V081",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        -48.497423,
+        28
+      ],
+      "end": [
+        -46.562298,
+        31.111933
+      ],
+      "feature_id": "q019-half-ring:surface",
+      "label": "q019-half-ring:surface",
+      "score_weight": 0
+    },
+    {
+      "id": "F-V082",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        -24.248711,
+        14
+      ],
+      "end": [
+        -23.281149,
+        15.555967
+      ],
+      "feature_id": "q019-half-ring:surface",
+      "label": "q019-half-ring:surface",
+      "score_weight": 0
+    },
+    {
+      "id": "F-V083",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        -50.224874,
+        24.768167
+      ],
+      "end": [
+        -48.497423,
+        28
+      ],
+      "feature_id": "q019-half-ring:surface",
+      "label": "q019-half-ring:surface",
+      "score_weight": 0
+    },
+    {
+      "id": "F-V084",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        -25.112437,
+        12.384083
+      ],
+      "end": [
+        -24.248711,
+        14
+      ],
+      "feature_id": "q019-half-ring:surface",
+      "label": "q019-half-ring:surface",
+      "score_weight": 0
+    },
+    {
+      "id": "F-V085",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        -51.737254,
+        21.430272
+      ],
+      "end": [
+        -50.224874,
+        24.768167
+      ],
+      "feature_id": "q019-half-ring:surface",
+      "label": "q019-half-ring:surface",
+      "score_weight": 0
+    },
+    {
+      "id": "F-V086",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        -25.868627,
+        10.715136
+      ],
+      "end": [
+        -25.112437,
+        12.384083
+      ],
+      "feature_id": "q019-half-ring:surface",
+      "label": "q019-half-ring:surface",
+      "score_weight": 0
+    },
+    {
+      "id": "F-V087",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        -53.028087,
+        18.00061
+      ],
+      "end": [
+        -51.737254,
+        21.430272
+      ],
+      "feature_id": "q019-half-ring:surface",
+      "label": "q019-half-ring:surface",
+      "score_weight": 0
+    },
+    {
+      "id": "F-V088",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        -26.514044,
+        9.000305
+      ],
+      "end": [
+        -25.868627,
+        10.715136
+      ],
+      "feature_id": "q019-half-ring:surface",
+      "label": "q019-half-ring:surface",
+      "score_weight": 0
+    },
+    {
+      "id": "F-V089",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        -54.091846,
+        14.493867
+      ],
+      "end": [
+        -53.028087,
+        18.00061
+      ],
+      "feature_id": "q019-half-ring:surface",
+      "label": "q019-half-ring:surface",
+      "score_weight": 0
+    },
+    {
+      "id": "F-V090",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        -27.045923,
+        7.246933
+      ],
+      "end": [
+        -26.514044,
+        9.000305
+      ],
+      "feature_id": "q019-half-ring:surface",
+      "label": "q019-half-ring:surface",
+      "score_weight": 0
+    },
+    {
+      "id": "F-V091",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        -54.923976,
+        10.925058
+      ],
+      "end": [
+        -54.091846,
+        14.493867
+      ],
+      "feature_id": "q019-half-ring:surface",
+      "label": "q019-half-ring:surface",
+      "score_weight": 0
+    },
+    {
+      "id": "F-V092",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        -27.461988,
+        5.462529
+      ],
+      "end": [
+        -27.045923,
+        7.246933
+      ],
+      "feature_id": "q019-half-ring:surface",
+      "label": "q019-half-ring:surface",
+      "score_weight": 0
+    },
+    {
+      "id": "F-V093",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        -55.520912,
+        7.309467
+      ],
+      "end": [
+        -54.923976,
+        10.925058
+      ],
+      "feature_id": "q019-half-ring:surface",
+      "label": "q019-half-ring:surface",
+      "score_weight": 0
+    },
+    {
+      "id": "F-V094",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        -27.760456,
+        3.654733
+      ],
+      "end": [
+        -27.461988,
+        5.462529
+      ],
+      "feature_id": "q019-half-ring:surface",
+      "label": "q019-half-ring:surface",
+      "score_weight": 0
+    },
+    {
+      "id": "F-V095",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        -55.8801,
+        3.662575
+      ],
+      "end": [
+        -55.520912,
+        7.309467
+      ],
+      "feature_id": "q019-half-ring:surface",
+      "label": "q019-half-ring:surface",
+      "score_weight": 0
+    },
+    {
+      "id": "F-V096",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        -27.94005,
+        1.831288
+      ],
+      "end": [
+        -27.760456,
+        3.654733
+      ],
+      "feature_id": "q019-half-ring:surface",
+      "label": "q019-half-ring:surface",
+      "score_weight": 0
+    },
+    {
+      "id": "F-V097",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        -56,
+        0
+      ],
+      "end": [
+        -55.8801,
+        3.662575
+      ],
+      "feature_id": "q019-half-ring:surface",
+      "label": "q019-half-ring:surface",
+      "score_weight": 0
+    },
+    {
+      "id": "F-V098",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        -28,
+        0
+      ],
+      "end": [
+        -27.94005,
+        1.831288
+      ],
+      "feature_id": "q019-half-ring:surface",
+      "label": "q019-half-ring:surface",
+      "score_weight": 0
+    },
+    {
+      "id": "F-C01",
+      "type": "line",
+      "line_type": "center",
+      "start": [
+        0,
+        -8
+      ],
+      "end": [
+        0,
+        64
+      ],
+      "feature_id": "q019-half-ring:surface",
+      "label": "对称中心线",
+      "score_weight": 0
+    }
+  ]
+}

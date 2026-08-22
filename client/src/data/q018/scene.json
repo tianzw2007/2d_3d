@@ -1,0 +1,13 @@
+{
+  "schema_version": "scene.v1",
+  "nodes": [
+    {
+      "id": "q018-sphere",
+      "primitive": {
+        "type": "sphere",
+        "radius": 35,
+        "segments": 48
+      }
+    }
+  ]
+}

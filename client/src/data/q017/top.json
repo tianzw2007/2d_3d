@@ -1,0 +1,83 @@
+{
+  "schema_version": "2.0",
+  "question_id": "Q017",
+  "view": "top",
+  "role": "given",
+  "coordinate_axes": {
+    "u": "Z",
+    "v": "X"
+  },
+  "view_direction": "-Y",
+  "bounds_mm": {
+    "min_x": -70,
+    "min_y": -50,
+    "max_x": 70,
+    "max_y": 50
+  },
+  "entities": [
+    {
+      "id": "T-V001",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        -45,
+        0
+      ],
+      "end": [
+        45,
+        -35
+      ],
+      "feature_id": "q017-cone:surface",
+      "label": "q017-cone:surface",
+      "score_weight": 0
+    },
+    {
+      "id": "T-V002",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        45,
+        -35
+      ],
+      "end": [
+        45,
+        35
+      ],
+      "feature_id": "q017-cone:cap-end",
+      "label": "q017-cone:cap-end",
+      "score_weight": 0
+    },
+    {
+      "id": "T-V003",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        -45,
+        0
+      ],
+      "end": [
+        45,
+        35
+      ],
+      "feature_id": "q017-cone:surface",
+      "label": "q017-cone:surface",
+      "score_weight": 0
+    },
+    {
+      "id": "T-C01",
+      "type": "line",
+      "line_type": "center",
+      "start": [
+        -55,
+        0
+      ],
+      "end": [
+        55,
+        0
+      ],
+      "feature_id": "q017-cone:surface",
+      "label": "轴线",
+      "score_weight": 0
+    }
+  ]
+}

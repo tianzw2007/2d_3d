@@ -1,0 +1,101 @@
+{
+  "schema_version": "1.0",
+  "question_id": "Q014",
+  "view": "top",
+  "sample_type": "correct",
+  "expected_score": 100,
+  "student_entities": [
+    {
+      "id": "S-1",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        50,
+        -30
+      ],
+      "end": [
+        50,
+        30
+      ]
+    },
+    {
+      "id": "S-2",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        -50,
+        -30
+      ],
+      "end": [
+        -50,
+        30
+      ]
+    },
+    {
+      "id": "S-3",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        -50,
+        -30
+      ],
+      "end": [
+        50,
+        -30
+      ]
+    },
+    {
+      "id": "S-4",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        -50,
+        -15
+      ],
+      "end": [
+        50,
+        -15
+      ]
+    },
+    {
+      "id": "S-5",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        -50,
+        0
+      ],
+      "end": [
+        50,
+        0
+      ]
+    },
+    {
+      "id": "S-6",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        -50,
+        15
+      ],
+      "end": [
+        50,
+        15
+      ]
+    },
+    {
+      "id": "S-7",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        -50,
+        30
+      ],
+      "end": [
+        50,
+        30
+      ]
+    }
+  ],
+  "expected_diagnostics": []
+}

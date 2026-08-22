@@ -1,0 +1,111 @@
+{
+  "schema_version": "scene.v1",
+  "nodes": [
+    {
+      "id": "q020-body",
+      "primitive": {
+        "type": "revolve",
+        "segments": 64,
+        "profile": [
+          {
+            "x": -45,
+            "radius": 18,
+            "featureId": "q020-body:outer",
+            "smoothGroup": "q020-outer"
+          },
+          {
+            "x": -35,
+            "radius": 18,
+            "featureId": "q020-body:outer",
+            "smoothGroup": "q020-outer"
+          },
+          {
+            "x": -31.5,
+            "radius": 18.1875,
+            "featureId": "q020-body:outer",
+            "smoothGroup": "q020-outer"
+          },
+          {
+            "x": -28,
+            "radius": 18.75,
+            "featureId": "q020-body:outer",
+            "smoothGroup": "q020-outer"
+          },
+          {
+            "x": -24.5,
+            "radius": 19.6875,
+            "featureId": "q020-body:outer",
+            "smoothGroup": "q020-outer"
+          },
+          {
+            "x": -21,
+            "radius": 21,
+            "featureId": "q020-body:outer",
+            "smoothGroup": "q020-outer"
+          },
+          {
+            "x": -17.5,
+            "radius": 22.6875,
+            "featureId": "q020-body:outer",
+            "smoothGroup": "q020-outer"
+          },
+          {
+            "x": -14,
+            "radius": 24.75,
+            "featureId": "q020-body:outer",
+            "smoothGroup": "q020-outer"
+          },
+          {
+            "x": -10.5,
+            "radius": 27.1875,
+            "featureId": "q020-body:outer",
+            "smoothGroup": "q020-outer"
+          },
+          {
+            "x": -7,
+            "radius": 30,
+            "featureId": "q020-body:outer",
+            "smoothGroup": "q020-outer"
+          },
+          {
+            "x": -3.5,
+            "radius": 33.1875,
+            "featureId": "q020-body:outer",
+            "smoothGroup": "q020-outer"
+          },
+          {
+            "x": 0,
+            "radius": 36.75,
+            "featureId": "q020-body:outer",
+            "smoothGroup": "q020-outer"
+          },
+          {
+            "x": 3.5,
+            "radius": 40.6875,
+            "featureId": "q020-body:outer",
+            "smoothGroup": "q020-outer"
+          },
+          {
+            "x": 7,
+            "radius": 45,
+            "featureId": "q020-body:flange",
+            "smoothGroup": "q020-flange"
+          },
+          {
+            "x": 25,
+            "radius": 45,
+            "featureId": "q020-body:end",
+            "smoothGroup": "q020-end"
+          }
+        ]
+      },
+      "transform": {
+        "rotationDeg": [
+          0,
+          -90,
+          0
+        ]
+      }
+    }
+  ]
+}

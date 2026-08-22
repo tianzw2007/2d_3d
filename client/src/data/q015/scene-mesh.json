@@ -1,0 +1,64 @@
+{
+  "schema_version": "scene-mesh.v1",
+  "meshes": [
+    {
+      "id": "q015-pyramid",
+      "vertices": [
+        [
+          -2.1431318985078682e-15,
+          35,
+          0
+        ],
+        [
+          -40,
+          -35,
+          2.4492935982947065e-15
+        ],
+        [
+          20,
+          -35,
+          34.64101615137755
+        ],
+        [
+          20.000000000000018,
+          -35,
+          -34.64101615137754
+        ]
+      ],
+      "faces": [
+        {
+          "vertices": [
+            0,
+            1,
+            2
+          ],
+          "featureId": "q015-pyramid:side-0"
+        },
+        {
+          "vertices": [
+            0,
+            2,
+            3
+          ],
+          "featureId": "q015-pyramid:side-1"
+        },
+        {
+          "vertices": [
+            0,
+            3,
+            1
+          ],
+          "featureId": "q015-pyramid:side-2"
+        },
+        {
+          "vertices": [
+            1,
+            2,
+            3
+          ],
+          "featureId": "q015-pyramid:base"
+        }
+      ]
+    }
+  ]
+}

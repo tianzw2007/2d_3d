@@ -1,0 +1,1059 @@
+{
+  "schema_version": "2.0",
+  "question_id": "Q021",
+  "view": "left",
+  "role": "given",
+  "coordinate_axes": {
+    "u": "X",
+    "v": "Y"
+  },
+  "view_direction": "+Z",
+  "bounds_mm": {
+    "min_x": -62,
+    "min_y": -63,
+    "max_x": 62,
+    "max_y": 63
+  },
+  "entities": [
+    {
+      "id": "L-V001",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        14.375497,
+        35.713214
+      ],
+      "end": [
+        16.714856,
+        34.075178
+      ],
+      "feature_id": "q021-cylinder:cap-end",
+      "label": "q021-cylinder:cap-end",
+      "score_weight": 0
+    },
+    {
+      "id": "L-V002",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        19.100388,
+        32.404811
+      ],
+      "end": [
+        23.917845,
+        29.031592
+      ],
+      "feature_id": "q021-cylinder:cap-end",
+      "label": "q021-cylinder:cap-end",
+      "score_weight": 0
+    },
+    {
+      "id": "L-V003",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        38.885957,
+        18.550811
+      ],
+      "end": [
+        40.505511,
+        17.416787
+      ],
+      "feature_id": "q021-cylinder:cap-end",
+      "label": "q021-cylinder:cap-end",
+      "score_weight": 0
+    },
+    {
+      "id": "L-V004",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        -40.50551,
+        -17.416785
+      ],
+      "end": [
+        -38.885956,
+        -18.550809
+      ],
+      "feature_id": "q021-cylinder:cap-start",
+      "label": "q021-cylinder:cap-start",
+      "score_weight": 0
+    },
+    {
+      "id": "L-V005",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        -23.917845,
+        -29.031592
+      ],
+      "end": [
+        -19.100388,
+        -32.404811
+      ],
+      "feature_id": "q021-cylinder:cap-start",
+      "label": "q021-cylinder:cap-start",
+      "score_weight": 0
+    },
+    {
+      "id": "L-V006",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        -16.714857,
+        -34.075178
+      ],
+      "end": [
+        -14.375498,
+        -35.713215
+      ],
+      "feature_id": "q021-cylinder:cap-start",
+      "label": "q021-cylinder:cap-start",
+      "score_weight": 0
+    },
+    {
+      "id": "L-V007",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        16.714857,
+        34.075178
+      ],
+      "end": [
+        19.100388,
+        32.404811
+      ],
+      "feature_id": "q021-cylinder:cap-end",
+      "label": "q021-cylinder:cap-end",
+      "score_weight": 0
+    },
+    {
+      "id": "L-V008",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        26.303375,
+        27.361225
+      ],
+      "end": [
+        28.642734,
+        25.723187
+      ],
+      "feature_id": "q021-cylinder:cap-end",
+      "label": "q021-cylinder:cap-end",
+      "score_weight": 0
+    },
+    {
+      "id": "L-V009",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        33.093483,
+        22.606739
+      ],
+      "end": [
+        35.16201,
+        21.15834
+      ],
+      "feature_id": "q021-cylinder:cap-end",
+      "label": "q021-cylinder:cap-end",
+      "score_weight": 0
+    },
+    {
+      "id": "L-V010",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        -26.303375,
+        -27.361225
+      ],
+      "end": [
+        -23.917845,
+        -29.031592
+      ],
+      "feature_id": "q021-cylinder:cap-start",
+      "label": "q021-cylinder:cap-start",
+      "score_weight": 0
+    },
+    {
+      "id": "L-V011",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        -35.162011,
+        -21.158343
+      ],
+      "end": [
+        -33.093484,
+        -22.606741
+      ],
+      "feature_id": "q021-cylinder:cap-start",
+      "label": "q021-cylinder:cap-start",
+      "score_weight": 0
+    },
+    {
+      "id": "L-V012",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        -28.642735,
+        -25.723188
+      ],
+      "end": [
+        -26.303375,
+        -27.361225
+      ],
+      "feature_id": "q021-cylinder:cap-start",
+      "label": "q021-cylinder:cap-start",
+      "score_weight": 0
+    },
+    {
+      "id": "L-V013",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        -19.100387,
+        -32.40481
+      ],
+      "end": [
+        -16.714856,
+        -34.075176
+      ],
+      "feature_id": "q021-cylinder:cap-start",
+      "label": "q021-cylinder:cap-start",
+      "score_weight": 0
+    },
+    {
+      "id": "L-V014",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        12.104839,
+        37.303148
+      ],
+      "end": [
+        14.375498,
+        35.713215
+      ],
+      "feature_id": "q021-cylinder:cap-end",
+      "label": "q021-cylinder:cap-end",
+      "score_weight": 0
+    },
+    {
+      "id": "L-V015",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        -38.885956,
+        -18.55081
+      ],
+      "end": [
+        -37.099054,
+        -19.802012
+      ],
+      "feature_id": "q021-cylinder:cap-start",
+      "label": "q021-cylinder:cap-start",
+      "score_weight": 0
+    },
+    {
+      "id": "L-V016",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        -30.913394,
+        -24.133256
+      ],
+      "end": [
+        -28.642735,
+        -25.723188
+      ],
+      "feature_id": "q021-cylinder:cap-start",
+      "label": "q021-cylinder:cap-start",
+      "score_weight": 0
+    },
+    {
+      "id": "L-V017",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        9.924748,
+        38.829663
+      ],
+      "end": [
+        12.104839,
+        37.303148
+      ],
+      "feature_id": "q021-cylinder:cap-end",
+      "label": "q021-cylinder:cap-end",
+      "score_weight": 0
+    },
+    {
+      "id": "L-V018",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        -41.942116,
+        -16.410859
+      ],
+      "end": [
+        -40.505508,
+        -17.416783
+      ],
+      "feature_id": "q021-cylinder:cap-start",
+      "label": "q021-cylinder:cap-start",
+      "score_weight": 0
+    },
+    {
+      "id": "L-V019",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        -33.093484,
+        -22.60674
+      ],
+      "end": [
+        -30.913394,
+        -24.133256
+      ],
+      "feature_id": "q021-cylinder:cap-start",
+      "label": "q021-cylinder:cap-start",
+      "score_weight": 0
+    },
+    {
+      "id": "L-V020",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        -2.593251,
+        47.594863
+      ],
+      "end": [
+        -2.007271,
+        47.184556
+      ],
+      "feature_id": "q021-cylinder:cap-end",
+      "label": "q021-cylinder:cap-end",
+      "score_weight": 0
+    },
+    {
+      "id": "L-V021",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        7.856222,
+        40.278061
+      ],
+      "end": [
+        9.924748,
+        38.829663
+      ],
+      "feature_id": "q021-cylinder:cap-end",
+      "label": "q021-cylinder:cap-end",
+      "score_weight": 0
+    },
+    {
+      "id": "L-V022",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        5.91918,
+        41.634393
+      ],
+      "end": [
+        7.856222,
+        40.278061
+      ],
+      "feature_id": "q021-cylinder:cap-end",
+      "label": "q021-cylinder:cap-end",
+      "score_weight": 0
+    },
+    {
+      "id": "L-V023",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        -45.611482,
+        -13.84154
+      ],
+      "end": [
+        -45.025504,
+        -14.251847
+      ],
+      "feature_id": "q021-cylinder:cap-start",
+      "label": "q021-cylinder:cap-start",
+      "score_weight": 0
+    },
+    {
+      "id": "L-V024",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        -37.099053,
+        -19.80201
+      ],
+      "end": [
+        -35.162011,
+        -21.158342
+      ],
+      "feature_id": "q021-cylinder:cap-start",
+      "label": "q021-cylinder:cap-start",
+      "score_weight": 0
+    },
+    {
+      "id": "L-V025",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        4.132277,
+        42.885595
+      ],
+      "end": [
+        5.91918,
+        41.634393
+      ],
+      "feature_id": "q021-cylinder:cap-end",
+      "label": "q021-cylinder:cap-end",
+      "score_weight": 0
+    },
+    {
+      "id": "L-V026",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        2.512724,
+        44.019619
+      ],
+      "end": [
+        4.132277,
+        42.885595
+      ],
+      "feature_id": "q021-cylinder:cap-end",
+      "label": "q021-cylinder:cap-end",
+      "score_weight": 0
+    },
+    {
+      "id": "L-V027",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        1.076115,
+        45.025543
+      ],
+      "end": [
+        2.512724,
+        44.019619
+      ],
+      "feature_id": "q021-cylinder:cap-end",
+      "label": "q021-cylinder:cap-end",
+      "score_weight": 0
+    },
+    {
+      "id": "L-V028",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        -0.163712,
+        45.893679
+      ],
+      "end": [
+        1.076115,
+        45.025543
+      ],
+      "feature_id": "q021-cylinder:cap-end",
+      "label": "q021-cylinder:cap-end",
+      "score_weight": 0
+    },
+    {
+      "id": "L-V029",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        -43.181945,
+        -15.542724
+      ],
+      "end": [
+        -41.942117,
+        -16.41086
+      ],
+      "feature_id": "q021-cylinder:cap-start",
+      "label": "q021-cylinder:cap-start",
+      "score_weight": 0
+    },
+    {
+      "id": "L-V030",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        -1.194818,
+        46.615668
+      ],
+      "end": [
+        -0.163712,
+        45.893679
+      ],
+      "feature_id": "q021-cylinder:cap-end",
+      "label": "q021-cylinder:cap-end",
+      "score_weight": 0
+    },
+    {
+      "id": "L-V031",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        -44.213051,
+        -14.820736
+      ],
+      "end": [
+        -43.181945,
+        -15.542724
+      ],
+      "feature_id": "q021-cylinder:cap-start",
+      "label": "q021-cylinder:cap-start",
+      "score_weight": 0
+    },
+    {
+      "id": "L-V032",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        -2.007273,
+        47.184554
+      ],
+      "end": [
+        -1.194818,
+        46.615668
+      ],
+      "feature_id": "q021-cylinder:cap-end",
+      "label": "q021-cylinder:cap-end",
+      "score_weight": 0
+    },
+    {
+      "id": "L-V033",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        -45.025505,
+        -14.251849
+      ],
+      "end": [
+        -44.213051,
+        -14.820736
+      ],
+      "feature_id": "q021-cylinder:cap-start",
+      "label": "q021-cylinder:cap-start",
+      "score_weight": 0
+    },
+    {
+      "id": "L-V034",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        -2.947112,
+        47.842637
+      ],
+      "end": [
+        -2.593252,
+        47.594861
+      ],
+      "feature_id": "q021-cylinder:cap-end",
+      "label": "q021-cylinder:cap-end",
+      "score_weight": 0
+    },
+    {
+      "id": "L-V035",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        -45.965344,
+        -13.593766
+      ],
+      "end": [
+        -45.611484,
+        -13.841542
+      ],
+      "feature_id": "q021-cylinder:cap-start",
+      "label": "q021-cylinder:cap-start",
+      "score_weight": 0
+    },
+    {
+      "id": "L-V036",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        -3.065445,
+        47.925495
+      ],
+      "end": [
+        -2.947112,
+        47.842637
+      ],
+      "feature_id": "q021-cylinder:cap-end",
+      "label": "q021-cylinder:cap-end",
+      "score_weight": 0
+    },
+    {
+      "id": "L-V037",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        -46.083678,
+        -13.510909
+      ],
+      "end": [
+        -3.065445,
+        47.925495
+      ],
+      "feature_id": "q021-cylinder:surface",
+      "label": "q021-cylinder:surface",
+      "score_weight": 0
+    },
+    {
+      "id": "L-V038",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        -46.083678,
+        -13.510909
+      ],
+      "end": [
+        -45.965344,
+        -13.593766
+      ],
+      "feature_id": "q021-cylinder:cap-start",
+      "label": "q021-cylinder:cap-start",
+      "score_weight": 0
+    },
+    {
+      "id": "L-V039",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        23.917845,
+        29.031592
+      ],
+      "end": [
+        26.303375,
+        27.361225
+      ],
+      "feature_id": "q021-cylinder:cap-end",
+      "label": "q021-cylinder:cap-end",
+      "score_weight": 0
+    },
+    {
+      "id": "L-V040",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        28.642735,
+        25.723188
+      ],
+      "end": [
+        30.913394,
+        24.133256
+      ],
+      "feature_id": "q021-cylinder:cap-end",
+      "label": "q021-cylinder:cap-end",
+      "score_weight": 0
+    },
+    {
+      "id": "L-V041",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        37.099054,
+        19.802012
+      ],
+      "end": [
+        38.885956,
+        18.55081
+      ],
+      "feature_id": "q021-cylinder:cap-end",
+      "label": "q021-cylinder:cap-end",
+      "score_weight": 0
+    },
+    {
+      "id": "L-V042",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        -14.375498,
+        -35.713215
+      ],
+      "end": [
+        -12.104839,
+        -37.303148
+      ],
+      "feature_id": "q021-cylinder:cap-start",
+      "label": "q021-cylinder:cap-start",
+      "score_weight": 0
+    },
+    {
+      "id": "L-V043",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        30.913394,
+        24.133256
+      ],
+      "end": [
+        33.093484,
+        22.60674
+      ],
+      "feature_id": "q021-cylinder:cap-end",
+      "label": "q021-cylinder:cap-end",
+      "score_weight": 0
+    },
+    {
+      "id": "L-V044",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        40.505508,
+        17.416783
+      ],
+      "end": [
+        41.942116,
+        16.410859
+      ],
+      "feature_id": "q021-cylinder:cap-end",
+      "label": "q021-cylinder:cap-end",
+      "score_weight": 0
+    },
+    {
+      "id": "L-V045",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        -12.104839,
+        -37.303148
+      ],
+      "end": [
+        -9.924748,
+        -38.829663
+      ],
+      "feature_id": "q021-cylinder:cap-start",
+      "label": "q021-cylinder:cap-start",
+      "score_weight": 0
+    },
+    {
+      "id": "L-V046",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        -9.924748,
+        -38.829663
+      ],
+      "end": [
+        -7.856222,
+        -40.278061
+      ],
+      "feature_id": "q021-cylinder:cap-start",
+      "label": "q021-cylinder:cap-start",
+      "score_weight": 0
+    },
+    {
+      "id": "L-V047",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        2.007271,
+        -47.184556
+      ],
+      "end": [
+        2.593251,
+        -47.594863
+      ],
+      "feature_id": "q021-cylinder:cap-start",
+      "label": "q021-cylinder:cap-start",
+      "score_weight": 0
+    },
+    {
+      "id": "L-V048",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        35.162011,
+        21.158342
+      ],
+      "end": [
+        37.099053,
+        19.80201
+      ],
+      "feature_id": "q021-cylinder:cap-end",
+      "label": "q021-cylinder:cap-end",
+      "score_weight": 0
+    },
+    {
+      "id": "L-V049",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        45.025504,
+        14.251847
+      ],
+      "end": [
+        45.611482,
+        13.84154
+      ],
+      "feature_id": "q021-cylinder:cap-end",
+      "label": "q021-cylinder:cap-end",
+      "score_weight": 0
+    },
+    {
+      "id": "L-V050",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        -7.856222,
+        -40.278061
+      ],
+      "end": [
+        -5.91918,
+        -41.634393
+      ],
+      "feature_id": "q021-cylinder:cap-start",
+      "label": "q021-cylinder:cap-start",
+      "score_weight": 0
+    },
+    {
+      "id": "L-V051",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        -5.91918,
+        -41.634393
+      ],
+      "end": [
+        -4.132277,
+        -42.885595
+      ],
+      "feature_id": "q021-cylinder:cap-start",
+      "label": "q021-cylinder:cap-start",
+      "score_weight": 0
+    },
+    {
+      "id": "L-V052",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        -4.132277,
+        -42.885595
+      ],
+      "end": [
+        -2.512724,
+        -44.019619
+      ],
+      "feature_id": "q021-cylinder:cap-start",
+      "label": "q021-cylinder:cap-start",
+      "score_weight": 0
+    },
+    {
+      "id": "L-V053",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        -2.512724,
+        -44.019619
+      ],
+      "end": [
+        -1.076115,
+        -45.025543
+      ],
+      "feature_id": "q021-cylinder:cap-start",
+      "label": "q021-cylinder:cap-start",
+      "score_weight": 0
+    },
+    {
+      "id": "L-V054",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        41.942117,
+        16.41086
+      ],
+      "end": [
+        43.181945,
+        15.542724
+      ],
+      "feature_id": "q021-cylinder:cap-end",
+      "label": "q021-cylinder:cap-end",
+      "score_weight": 0
+    },
+    {
+      "id": "L-V055",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        -1.076115,
+        -45.025543
+      ],
+      "end": [
+        0.163712,
+        -45.893679
+      ],
+      "feature_id": "q021-cylinder:cap-start",
+      "label": "q021-cylinder:cap-start",
+      "score_weight": 0
+    },
+    {
+      "id": "L-V056",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        43.181945,
+        15.542724
+      ],
+      "end": [
+        44.213051,
+        14.820736
+      ],
+      "feature_id": "q021-cylinder:cap-end",
+      "label": "q021-cylinder:cap-end",
+      "score_weight": 0
+    },
+    {
+      "id": "L-V057",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        0.163712,
+        -45.893679
+      ],
+      "end": [
+        1.194818,
+        -46.615668
+      ],
+      "feature_id": "q021-cylinder:cap-start",
+      "label": "q021-cylinder:cap-start",
+      "score_weight": 0
+    },
+    {
+      "id": "L-V058",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        44.213051,
+        14.820736
+      ],
+      "end": [
+        45.025505,
+        14.251849
+      ],
+      "feature_id": "q021-cylinder:cap-end",
+      "label": "q021-cylinder:cap-end",
+      "score_weight": 0
+    },
+    {
+      "id": "L-V059",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        1.194818,
+        -46.615668
+      ],
+      "end": [
+        2.007273,
+        -47.184554
+      ],
+      "feature_id": "q021-cylinder:cap-start",
+      "label": "q021-cylinder:cap-start",
+      "score_weight": 0
+    },
+    {
+      "id": "L-V060",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        45.611484,
+        13.841542
+      ],
+      "end": [
+        45.965344,
+        13.593766
+      ],
+      "feature_id": "q021-cylinder:cap-end",
+      "label": "q021-cylinder:cap-end",
+      "score_weight": 0
+    },
+    {
+      "id": "L-V061",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        2.593252,
+        -47.594861
+      ],
+      "end": [
+        2.947112,
+        -47.842637
+      ],
+      "feature_id": "q021-cylinder:cap-start",
+      "label": "q021-cylinder:cap-start",
+      "score_weight": 0
+    },
+    {
+      "id": "L-V062",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        45.965344,
+        13.593766
+      ],
+      "end": [
+        46.083678,
+        13.510909
+      ],
+      "feature_id": "q021-cylinder:cap-end",
+      "label": "q021-cylinder:cap-end",
+      "score_weight": 0
+    },
+    {
+      "id": "L-V063",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        3.065445,
+        -47.925495
+      ],
+      "end": [
+        46.083678,
+        13.510909
+      ],
+      "feature_id": "q021-cylinder:surface",
+      "label": "q021-cylinder:surface",
+      "score_weight": 0
+    },
+    {
+      "id": "L-V064",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        2.947112,
+        -47.842637
+      ],
+      "end": [
+        3.065445,
+        -47.925495
+      ],
+      "feature_id": "q021-cylinder:cap-start",
+      "label": "q021-cylinder:cap-start",
+      "score_weight": 0
+    },
+    {
+      "id": "L-C01",
+      "type": "line",
+      "line_type": "center",
+      "start": [
+        -30,
+        -43
+      ],
+      "end": [
+        30,
+        43
+      ],
+      "feature_id": "q021-cylinder:surface",
+      "label": "轴线",
+      "score_weight": 0
+    }
+  ]
+}

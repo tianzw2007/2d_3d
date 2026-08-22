@@ -1,0 +1,42 @@
+{
+  "schema_version": "1.0",
+  "question_id": "Q018",
+  "highlight_groups": [
+    {
+      "id": "hg-q018-front-q018-sphere-surface",
+      "label": "表面",
+      "feature_id": "q018-sphere:surface",
+      "view": "front",
+      "entity_ids": [
+        "F-V01"
+      ],
+      "model_node_ids": [
+        "q018-sphere:surface"
+      ]
+    },
+    {
+      "id": "hg-q018-top-q018-sphere-surface",
+      "label": "表面",
+      "feature_id": "q018-sphere:surface",
+      "view": "top",
+      "entity_ids": [
+        "T-V01"
+      ],
+      "model_node_ids": [
+        "q018-sphere:surface"
+      ]
+    },
+    {
+      "id": "hg-q018-left-q018-sphere-surface",
+      "label": "表面",
+      "feature_id": "q018-sphere:surface",
+      "view": "left",
+      "entity_ids": [
+        "L-V01"
+      ],
+      "model_node_ids": [
+        "q018-sphere:surface"
+      ]
+    }
+  ]
+}

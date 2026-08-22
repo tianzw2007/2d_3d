@@ -1,0 +1,48 @@
+{
+  "schema_version": "1.0",
+  "question_id": "Q006",
+  "hints": [
+    {
+      "level": 1,
+      "title": "先画块的外轮廓",
+      "text": "从俯视图读取块的长和宽，从主视图读取块的高度，先画出左视图的矩形外轮廓。",
+      "highlight_features": [
+        "feature-block"
+      ]
+    },
+    {
+      "level": 2,
+      "title": "判断孔的可见性",
+      "text": "圆孔沿长方向贯穿。主视图能看到圆孔口，但从左视方向看不到孔壁，因此左视图中应画成两条虚线。",
+      "highlight_features": [
+        "feature-hole"
+      ],
+      "highlight_entities": [
+        "F-V05",
+        "T-H01",
+        "T-H02"
+      ]
+    },
+    {
+      "level": 3,
+      "title": "显示孔的关键位置",
+      "text": "孔在左视图中对应 Y=-10 mm 和 Y=10 mm 两条水平虚线，贯穿整个块长。",
+      "reveal_answer_entities": [
+        "L-H01",
+        "L-H02"
+      ]
+    }
+  ],
+  "local_demo_explanations": {
+    "missing_line": "你已经画出了块的外轮廓，但还缺少圆孔的投影。请从主视图的圆孔向左视图投影，补上两条虚线。",
+    "wrong_line_type": "这条线的位置接近正确，但可见性判断有误。从左视方向看不到孔壁，应使用虚线。",
+    "wrong_position": "线型没问题，但孔的位置没有与主视图对齐。请根据孔中心位置确定两条虚线的 Y 坐标。",
+    "extra_line": "这条线在已知视图中找不到对应结构，可能是多画的轮廓。",
+    "all_correct": "左视图的矩形轮廓和孔的两条虚线都与标准答案一致。"
+  },
+  "suggested_questions": [
+    "为什么主视图中的圆孔到了左视图要画成虚线？",
+    "孔的两条虚线在左视图中的位置从哪个视图确定？",
+    "圆通孔沿哪个方向贯穿？"
+  ]
+}

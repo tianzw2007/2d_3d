@@ -1,0 +1,154 @@
+{
+  "schema_version": "1.0",
+  "question_id": "Q003",
+  "highlight_groups": [
+    {
+      "id": "hg-q003-front-feature-base",
+      "label": "底座",
+      "feature_id": "feature-base",
+      "view": "front",
+      "entity_ids": [
+        "F-V01",
+        "F-V02",
+        "F-V03",
+        "F-V07",
+        "F-V08"
+      ],
+      "model_node_ids": [
+        "base_top",
+        "base_bottom",
+        "base_side_neg_x",
+        "base_side_pos_x",
+        "base_side_neg_z",
+        "base_side_pos_z"
+      ]
+    },
+    {
+      "id": "hg-q003-front-feature-top",
+      "label": "上层",
+      "feature_id": "feature-top",
+      "view": "front",
+      "entity_ids": [
+        "F-V04",
+        "F-V05",
+        "F-V06"
+      ],
+      "model_node_ids": [
+        "top_top",
+        "top_bottom",
+        "top_side_neg_x",
+        "top_side_pos_x",
+        "top_side_neg_z",
+        "top_side_pos_z"
+      ]
+    },
+    {
+      "id": "hg-q003-front-feature-junction",
+      "label": "底座—上层交界边",
+      "feature_id": "feature-junction",
+      "view": "front",
+      "entity_ids": [
+        "F-V09"
+      ],
+      "model_node_ids": [
+        "base_top",
+        "top_side_neg_x",
+        "top_side_neg_z"
+      ]
+    },
+    {
+      "id": "hg-q003-top-feature-base",
+      "label": "底座",
+      "feature_id": "feature-base",
+      "view": "top",
+      "entity_ids": [
+        "T-V01",
+        "T-V02",
+        "T-V03",
+        "T-V04"
+      ],
+      "model_node_ids": [
+        "base_top",
+        "base_bottom",
+        "base_side_neg_x",
+        "base_side_pos_x",
+        "base_side_neg_z",
+        "base_side_pos_z"
+      ]
+    },
+    {
+      "id": "hg-q003-top-feature-top",
+      "label": "上层",
+      "feature_id": "feature-top",
+      "view": "top",
+      "entity_ids": [
+        "T-V05",
+        "T-V06",
+        "T-V07",
+        "T-V08"
+      ],
+      "model_node_ids": [
+        "top_top",
+        "top_bottom",
+        "top_side_neg_x",
+        "top_side_pos_x",
+        "top_side_neg_z",
+        "top_side_pos_z"
+      ]
+    },
+    {
+      "id": "hg-q003-left-feature-base",
+      "label": "底座",
+      "feature_id": "feature-base",
+      "view": "left",
+      "entity_ids": [
+        "L-V01",
+        "L-V02",
+        "L-V03",
+        "L-V07",
+        "L-V08"
+      ],
+      "model_node_ids": [
+        "base_top",
+        "base_bottom",
+        "base_side_neg_x",
+        "base_side_pos_x",
+        "base_side_neg_z",
+        "base_side_pos_z"
+      ]
+    },
+    {
+      "id": "hg-q003-left-feature-top",
+      "label": "上层",
+      "feature_id": "feature-top",
+      "view": "left",
+      "entity_ids": [
+        "L-V04",
+        "L-V05",
+        "L-V06"
+      ],
+      "model_node_ids": [
+        "top_top",
+        "top_bottom",
+        "top_side_neg_x",
+        "top_side_pos_x",
+        "top_side_neg_z",
+        "top_side_pos_z"
+      ]
+    },
+    {
+      "id": "hg-q003-left-feature-junction",
+      "label": "底座—上层交界边",
+      "feature_id": "feature-junction",
+      "view": "left",
+      "entity_ids": [
+        "L-V09"
+      ],
+      "model_node_ids": [
+        "base_top",
+        "top_side_neg_x",
+        "top_side_neg_z"
+      ]
+    }
+  ]
+}

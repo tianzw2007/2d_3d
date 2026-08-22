@@ -1,0 +1,48 @@
+{
+  "schema_version": "1.0",
+  "question_id": "Q005",
+  "highlight_groups": [
+    {
+      "id": "hg-front-slot",
+      "label": "槽口截面",
+      "feature_id": "feature-slot",
+      "view": "front",
+      "entity_ids": [
+        "F-V06",
+        "F-V07",
+        "F-V08"
+      ],
+      "model_node_ids": [
+        "slot_wall_pos_z",
+        "slot_wall_neg_z",
+        "slot_bottom"
+      ]
+    },
+    {
+      "id": "hg-top-slot",
+      "label": "槽两侧边界",
+      "feature_id": "feature-slot",
+      "view": "top",
+      "entity_ids": [
+        "T-V05",
+        "T-V06"
+      ],
+      "model_node_ids": [
+        "slot_wall_pos_z",
+        "slot_wall_neg_z"
+      ]
+    },
+    {
+      "id": "hg-left-slot",
+      "label": "不可见槽底",
+      "feature_id": "feature-slot",
+      "view": "left",
+      "entity_ids": [
+        "L-H01"
+      ],
+      "model_node_ids": [
+        "slot_bottom"
+      ]
+    }
+  ]
+}

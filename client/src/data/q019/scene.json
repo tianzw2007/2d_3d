@@ -1,0 +1,17 @@
+{
+  "schema_version": "scene.v1",
+  "nodes": [
+    {
+      "id": "q019-half-ring",
+      "primitive": {
+        "type": "torus_segment",
+        "major_radius": 42,
+        "tube_radius": 14,
+        "start_deg": 0,
+        "end_deg": 180,
+        "major_segments": 48,
+        "tube_segments": 32
+      }
+    }
+  ]
+}

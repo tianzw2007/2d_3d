@@ -1,0 +1,67 @@
+{
+  "schema_version": "2.0",
+  "question_id": "Q015",
+  "view": "left",
+  "role": "target_answer",
+  "coordinate_axes": {
+    "u": "X",
+    "v": "Y"
+  },
+  "view_direction": "+Z",
+  "bounds_mm": {
+    "min_x": -55,
+    "min_y": -50,
+    "max_x": 35,
+    "max_y": 50
+  },
+  "entities": [
+    {
+      "id": "L-V001",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        -40,
+        -35
+      ],
+      "end": [
+        0,
+        35
+      ],
+      "feature_id": "q015-pyramid:side-2",
+      "label": "q015-pyramid:side-2",
+      "score_weight": 34
+    },
+    {
+      "id": "L-V002",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        -40,
+        -35
+      ],
+      "end": [
+        20,
+        -35
+      ],
+      "feature_id": "q015-pyramid:base",
+      "label": "q015-pyramid:base",
+      "score_weight": 33
+    },
+    {
+      "id": "L-V003",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        0,
+        35
+      ],
+      "end": [
+        20,
+        -35
+      ],
+      "feature_id": "q015-pyramid:side-2",
+      "label": "q015-pyramid:side-2",
+      "score_weight": 33
+    }
+  ]
+}

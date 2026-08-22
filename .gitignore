@@ -1,1 +1,10 @@
-mechanical_drawing_agent_1784701423.tar_b2ba432b
+node_modules/
+.python-packages/
+__pycache__/
+tmp/
+output/
+dist/
+.env
+*.local
+.DS_Store
+npm-debug.log*

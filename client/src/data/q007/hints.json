@@ -1,0 +1,33 @@
+{
+  "schema_version": "1.0",
+  "question_id": "Q007",
+  "hints": [
+    {
+      "level": 1,
+      "title": "先画圆柱外轮廓",
+      "text": "从俯视图读取圆柱长度，从主视图读取圆柱直径，先画出左视图的矩形轮廓。",
+      "highlight_features": [
+        "feature-cylinder"
+      ]
+    },
+    {
+      "level": 2,
+      "title": "确认轮廓尺寸",
+      "text": "圆柱在左视图中是矩形，宽度等于直径，长度等于轴向长度。",
+      "highlight_features": [
+        "feature-cylinder"
+      ]
+    }
+  ],
+  "local_demo_explanations": {
+    "missing_line": "你已经画出了部分轮廓，请检查矩形四条边是否完整。",
+    "wrong_line_type": "圆柱轮廓都是可见轮廓线，应使用实线。",
+    "wrong_position": "轮廓位置没有与已知视图对齐，请用高平齐、宽相等重新确定。",
+    "extra_line": "这条线在已知视图中找不到对应结构。",
+    "all_correct": "左视图的矩形轮廓与标准答案一致。"
+  },
+  "suggested_questions": [
+    "圆柱的三个视图中哪个是圆？",
+    "圆柱的左视图为什么是矩形？"
+  ]
+}

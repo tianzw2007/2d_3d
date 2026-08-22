@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0",
+  "question_id": "Q011",
+  "view": "left",
+  "sample_type": "correct",
+  "expected_score": 100,
+  "student_entities": [
+    {
+      "id": "S-C01",
+      "type": "circle",
+      "line_type": "visible",
+      "center": [
+        0,
+        0
+      ],
+      "radius": 25
+    },
+    {
+      "id": "S-C02",
+      "type": "circle",
+      "line_type": "visible",
+      "center": [
+        0,
+        0
+      ],
+      "radius": 15
+    }
+  ],
+  "expected_diagnostics": []
+}

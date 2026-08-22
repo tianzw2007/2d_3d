@@ -1,0 +1,49 @@
+{
+  "schema_version": "scene.v1",
+  "nodes": [
+    {
+      "id": "q014-body",
+      "primitive": {
+        "type": "polygon_prism",
+        "length_x": 100,
+        "profile": [
+          [
+            -30,
+            -25
+          ],
+          [
+            -30,
+            25
+          ],
+          [
+            -15,
+            25
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            15,
+            25
+          ],
+          [
+            30,
+            25
+          ],
+          [
+            30,
+            -25
+          ]
+        ]
+      },
+      "transform": {
+        "rotationDeg": [
+          0,
+          90,
+          0
+        ]
+      }
+    }
+  ]
+}

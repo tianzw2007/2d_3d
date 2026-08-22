@@ -1,0 +1,107 @@
+{
+  "schema_version": "1.0",
+  "question_id": "Q015",
+  "highlight_groups": [
+    {
+      "id": "hg-q015-front-q015-pyramid-side-2",
+      "label": "第3侧面",
+      "feature_id": "q015-pyramid:side-2",
+      "view": "front",
+      "entity_ids": [
+        "F-V001",
+        "F-V004"
+      ],
+      "model_node_ids": [
+        "q015-pyramid:side-2"
+      ]
+    },
+    {
+      "id": "hg-q015-front-q015-pyramid-base",
+      "label": "底面",
+      "feature_id": "q015-pyramid:base",
+      "view": "front",
+      "entity_ids": [
+        "F-V002"
+      ],
+      "model_node_ids": [
+        "q015-pyramid:base"
+      ]
+    },
+    {
+      "id": "hg-q015-front-q015-pyramid-side-1",
+      "label": "第2侧面",
+      "feature_id": "q015-pyramid:side-1",
+      "view": "front",
+      "entity_ids": [
+        "F-V003"
+      ],
+      "model_node_ids": [
+        "q015-pyramid:side-1"
+      ]
+    },
+    {
+      "id": "hg-q015-top-q015-pyramid-side-2",
+      "label": "第3侧面",
+      "feature_id": "q015-pyramid:side-2",
+      "view": "top",
+      "entity_ids": [
+        "T-V001",
+        "T-V005"
+      ],
+      "model_node_ids": [
+        "q015-pyramid:side-2"
+      ]
+    },
+    {
+      "id": "hg-q015-top-q015-pyramid-base",
+      "label": "底面",
+      "feature_id": "q015-pyramid:base",
+      "view": "top",
+      "entity_ids": [
+        "T-V002",
+        "T-V004",
+        "T-V006"
+      ],
+      "model_node_ids": [
+        "q015-pyramid:base"
+      ]
+    },
+    {
+      "id": "hg-q015-top-q015-pyramid-side-1",
+      "label": "第2侧面",
+      "feature_id": "q015-pyramid:side-1",
+      "view": "top",
+      "entity_ids": [
+        "T-V003"
+      ],
+      "model_node_ids": [
+        "q015-pyramid:side-1"
+      ]
+    },
+    {
+      "id": "hg-q015-left-q015-pyramid-side-2",
+      "label": "第3侧面",
+      "feature_id": "q015-pyramid:side-2",
+      "view": "left",
+      "entity_ids": [
+        "L-V001",
+        "L-V003"
+      ],
+      "model_node_ids": [
+        "q015-pyramid:side-2"
+      ]
+    },
+    {
+      "id": "hg-q015-left-q015-pyramid-base",
+      "label": "底面",
+      "feature_id": "q015-pyramid:base",
+      "view": "left",
+      "entity_ids": [
+        "L-V002"
+      ],
+      "model_node_ids": [
+        "q015-pyramid:base"
+      ]
+    }
+  ]
+}

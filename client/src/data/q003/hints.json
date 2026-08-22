@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.0",
+  "question_id": "Q003",
+  "hints": [
+    {
+      "level": 1,
+      "title": "先画底座外轮廓",
+      "text": "从俯视图读取底座的长和宽，从主视图读取底座高度，先画出左视图底座的矩形轮廓。",
+      "highlight_features": [
+        "feature-base"
+      ]
+    },
+    {
+      "level": 2,
+      "title": "叠加上层",
+      "text": "从俯视图读取上层的位置和尺寸，从主视图读取上层高度，把上层矩形叠加到底座顶面上方。",
+      "highlight_features": [
+        "feature-top"
+      ],
+      "highlight_entities": [
+        "T-V05",
+        "T-V06",
+        "T-V07",
+        "T-V08"
+      ]
+    },
+    {
+      "level": 3,
+      "title": "显示上层关键位置",
+      "text": "上层在左视图中对应 X=-30 mm 到 X=30 mm，高度从 Y=15 mm 到 Y=45 mm。",
+      "reveal_answer_entities": [
+        "L-V04",
+        "L-V05",
+        "L-V06"
+      ]
+    }
+  ],
+  "local_demo_explanations": {
+    "missing_line": "你已经画出了底座，但还缺少上层。请从俯视图的上层矩形向左视图投影。",
+    "wrong_line_type": "阶梯块的轮廓都是可见轮廓线，应使用实线。",
+    "wrong_position": "上层的位置没有与俯视图对齐。请根据上层的长和偏移确定其 X 坐标。",
+    "extra_line": "这条线在已知视图中找不到对应结构，可能是多画的轮廓。",
+    "all_correct": "左视图的底座和上层轮廓都与标准答案一致。"
+  },
+  "suggested_questions": [
+    "上层在左视图中的宽度从哪个视图确定？",
+    "底座顶边在上层两侧的部分为什么是实线？",
+    "阶梯块和叠加块在投影上有什么区别？"
+  ]
+}

@@ -1,0 +1,115 @@
+{
+  "schema_version": "1.0",
+  "question_id": "Q008",
+  "view": "top",
+  "role": "given",
+  "coordinate_axes": {
+    "u": "Z",
+    "v": "X"
+  },
+  "view_direction": "-Y",
+  "bounds_mm": {
+    "min_x": -45,
+    "min_y": -40,
+    "max_x": 45,
+    "max_y": 40
+  },
+  "entities": [
+    {
+      "id": "T-V01",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        35,
+        0
+      ],
+      "end": [
+        -20,
+        -30
+      ],
+      "feature_id": "feature-pyramid",
+      "label": "底边AB",
+      "score_weight": 0
+    },
+    {
+      "id": "T-V02",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        -20,
+        -30
+      ],
+      "end": [
+        -20,
+        30
+      ],
+      "feature_id": "feature-pyramid",
+      "label": "底边BC",
+      "score_weight": 0
+    },
+    {
+      "id": "T-V03",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        -20,
+        30
+      ],
+      "end": [
+        35,
+        0
+      ],
+      "feature_id": "feature-pyramid",
+      "label": "底边CA",
+      "score_weight": 0
+    },
+    {
+      "id": "T-V04",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        0,
+        0
+      ],
+      "end": [
+        35,
+        0
+      ],
+      "feature_id": "feature-pyramid",
+      "label": "棱PA",
+      "score_weight": 0
+    },
+    {
+      "id": "T-V05",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        0,
+        0
+      ],
+      "end": [
+        -20,
+        -30
+      ],
+      "feature_id": "feature-pyramid",
+      "label": "棱PB",
+      "score_weight": 0
+    },
+    {
+      "id": "T-V06",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        0,
+        0
+      ],
+      "end": [
+        -20,
+        30
+      ],
+      "feature_id": "feature-pyramid",
+      "label": "棱PC",
+      "score_weight": 0
+    }
+  ]
+}

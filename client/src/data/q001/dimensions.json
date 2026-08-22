@@ -1,0 +1,58 @@
+{
+  "schema_version": "1.0",
+  "unit": "mm",
+  "coordinate_system": {
+    "handedness": "right",
+    "origin": "cylinder_center",
+    "x_axis": "cylinder_axis_right",
+    "y_axis": "vertical_up",
+    "z_axis": "depth_toward_front",
+    "front_view_direction": "+X",
+    "top_view_direction": "-Y",
+    "left_view_direction": "-Z"
+  },
+  "cylinder": {
+    "length_x": 170,
+    "outer_diameter": 100,
+    "outer_radius": 50,
+    "inner_diameter": 70,
+    "inner_radius": 35,
+    "center": [0, 0, 0],
+    "x_min": -85,
+    "x_max": 85
+  },
+  "square_boss": {
+    "outer_size_x": 100,
+    "outer_size_z": 80,
+    "x_min": -50,
+    "x_max": 50,
+    "z_min": -40,
+    "z_max": 40,
+    "bottom_y": 30,
+    "top_y": 70,
+    "height": 40,
+    "cylinder_join_rule": "bottom_y^2 + (outer_size_z/2)^2 = cylinder.outer_radius^2"
+  },
+  "square_recess": {
+    "size_x": 50,
+    "size_z": 50,
+    "x_min": -25,
+    "x_max": 25,
+    "z_min": -25,
+    "z_max": 25,
+    "projected_bottom_y": 20,
+    "top_y": 70,
+    "depth_to_bore": 50,
+    "through_boss": true,
+    "opens_into_cylinder_bore": true,
+    "minimum_wall_to_cylinder_bore": 10
+  },
+  "drawing": {
+    "grid_mm": 5,
+    "view_margin_mm": 10,
+    "render_unit": "px",
+    "line_width_visible_px": 2.2,
+    "line_width_hidden_px": 1.4,
+    "line_width_center_px": 1.0
+  }
+}

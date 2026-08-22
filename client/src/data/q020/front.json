@@ -1,0 +1,225 @@
+{
+  "schema_version": "2.0",
+  "question_id": "Q020",
+  "view": "front",
+  "role": "given",
+  "coordinate_axes": {
+    "u": "Z",
+    "v": "Y"
+  },
+  "view_direction": "+X",
+  "bounds_mm": {
+    "min_x": -70,
+    "min_y": -60,
+    "max_x": 50,
+    "max_y": 60
+  },
+  "entities": [
+    {
+      "id": "F-V001",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        -45,
+        -18
+      ],
+      "end": [
+        -45,
+        18
+      ],
+      "feature_id": "q020-body:cap-start",
+      "label": "q020-body:cap-start",
+      "score_weight": 0
+    },
+    {
+      "id": "P-001",
+      "type": "polyline",
+      "points": [
+        [
+          -45,
+          18
+        ],
+        [
+          -35,
+          18
+        ],
+        [
+          -31.5,
+          18.1875
+        ],
+        [
+          -28,
+          18.75
+        ],
+        [
+          -24.5,
+          19.6875
+        ],
+        [
+          -21,
+          21
+        ],
+        [
+          -17.5,
+          22.6875
+        ],
+        [
+          -14,
+          24.75
+        ],
+        [
+          -10.5,
+          27.1875
+        ],
+        [
+          -7,
+          30
+        ],
+        [
+          -3.5,
+          33.1875
+        ],
+        [
+          0,
+          36.75
+        ],
+        [
+          3.5,
+          40.6875
+        ],
+        [
+          7,
+          45
+        ]
+      ],
+      "line_type": "visible",
+      "feature_id": "q020-body:outer",
+      "label": "q020-body:outer",
+      "score_weight": 0
+    },
+    {
+      "id": "P-002",
+      "type": "polyline",
+      "points": [
+        [
+          -45,
+          -18
+        ],
+        [
+          -35,
+          -18
+        ],
+        [
+          -31.5,
+          -18.1875
+        ],
+        [
+          -28,
+          -18.75
+        ],
+        [
+          -24.5,
+          -19.6875
+        ],
+        [
+          -21,
+          -21
+        ],
+        [
+          -17.5,
+          -22.6875
+        ],
+        [
+          -14,
+          -24.75
+        ],
+        [
+          -10.5,
+          -27.1875
+        ],
+        [
+          -7,
+          -30
+        ],
+        [
+          -3.5,
+          -33.1875
+        ],
+        [
+          0,
+          -36.75
+        ],
+        [
+          3.5,
+          -40.6875
+        ],
+        [
+          7,
+          -45
+        ]
+      ],
+      "line_type": "visible",
+      "feature_id": "q020-body:outer",
+      "label": "q020-body:outer",
+      "score_weight": 0
+    },
+    {
+      "id": "P-003",
+      "type": "polyline",
+      "points": [
+        [
+          25,
+          -45
+        ],
+        [
+          7,
+          -45
+        ],
+        [
+          7,
+          45
+        ],
+        [
+          25,
+          45
+        ]
+      ],
+      "line_type": "visible",
+      "feature_id": "q020-body:flange",
+      "label": "q020-body:flange",
+      "score_weight": 0
+    },
+    {
+      "id": "F-V029",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        25,
+        -45
+      ],
+      "end": [
+        25,
+        45
+      ],
+      "feature_id": "q020-body:cap-end",
+      "label": "q020-body:cap-end",
+      "score_weight": 0
+    },
+    {
+      "id": "F-C01",
+      "type": "line",
+      "line_type": "center",
+      "start": [
+        -55,
+        0
+      ],
+      "end": [
+        35,
+        0
+      ],
+      "feature_id": "q020-body:outer",
+      "label": "轴线",
+      "score_weight": 0
+    }
+  ]
+}

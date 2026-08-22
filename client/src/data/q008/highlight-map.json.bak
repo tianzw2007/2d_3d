@@ -1,0 +1,58 @@
+{
+  "schema_version": "1.0",
+  "question_id": "Q009",
+  "highlight_groups": [
+    {
+      "id": "hg-front-pyramid",
+      "label": "三棱锥主视",
+      "feature_id": "feature-pyramid",
+      "view": "front",
+      "entity_ids": [
+        "F-V01",
+        "F-V02",
+        "F-V03"
+      ],
+      "model_node_ids": [
+        "pyramid_face_a",
+        "pyramid_face_b",
+        "pyramid_face_c"
+      ]
+    },
+    {
+      "id": "hg-top-pyramid",
+      "label": "三棱锥俯视",
+      "feature_id": "feature-pyramid",
+      "view": "top",
+      "entity_ids": [
+        "T-V01",
+        "T-V02",
+        "T-V03",
+        "T-V04",
+        "T-V05",
+        "T-V06"
+      ],
+      "model_node_ids": [
+        "pyramid_face_base",
+        "pyramid_face_a",
+        "pyramid_face_b",
+        "pyramid_face_c"
+      ]
+    },
+    {
+      "id": "hg-left-pyramid",
+      "label": "三棱锥左视",
+      "feature_id": "feature-pyramid",
+      "view": "left",
+      "entity_ids": [
+        "L-V01",
+        "L-V02",
+        "L-V03"
+      ],
+      "model_node_ids": [
+        "pyramid_face_a",
+        "pyramid_face_b",
+        "pyramid_face_c"
+      ]
+    }
+  ]
+}

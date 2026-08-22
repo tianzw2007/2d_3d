@@ -1,0 +1,163 @@
+{
+  "schema_version": "1.0",
+  "question_id": "Q003",
+  "view": "left",
+  "role": "target_answer",
+  "coordinate_axes": {
+    "u": "X",
+    "v": "Y"
+  },
+  "view_direction": "-Z",
+  "bounds_mm": {
+    "min_x": -65,
+    "min_y": -25,
+    "max_x": 65,
+    "max_y": 55
+  },
+  "entities": [
+    {
+      "id": "L-V01",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        -50,
+        -15
+      ],
+      "end": [
+        50,
+        -15
+      ],
+      "feature_id": "feature-base",
+      "label": "底座下边",
+      "score_weight": 10
+    },
+    {
+      "id": "L-V02",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        -50,
+        -15
+      ],
+      "end": [
+        -50,
+        15
+      ],
+      "feature_id": "feature-base",
+      "label": "底座左边",
+      "score_weight": 10
+    },
+    {
+      "id": "L-V03",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        -50,
+        15
+      ],
+      "end": [
+        -30,
+        15
+      ],
+      "feature_id": "feature-base",
+      "label": "底座顶边左段",
+      "score_weight": 5
+    },
+    {
+      "id": "L-V04",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        -30,
+        15
+      ],
+      "end": [
+        -30,
+        45
+      ],
+      "feature_id": "feature-top",
+      "label": "上层左边",
+      "score_weight": 20
+    },
+    {
+      "id": "L-V05",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        -30,
+        45
+      ],
+      "end": [
+        30,
+        45
+      ],
+      "feature_id": "feature-top",
+      "label": "上层顶边",
+      "score_weight": 20
+    },
+    {
+      "id": "L-V06",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        30,
+        15
+      ],
+      "end": [
+        30,
+        45
+      ],
+      "feature_id": "feature-top",
+      "label": "上层右边",
+      "score_weight": 20
+    },
+    {
+      "id": "L-V07",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        30,
+        15
+      ],
+      "end": [
+        50,
+        15
+      ],
+      "feature_id": "feature-base",
+      "label": "底座顶边右段",
+      "score_weight": 5
+    },
+    {
+      "id": "L-V08",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        50,
+        -15
+      ],
+      "end": [
+        50,
+        15
+      ],
+      "feature_id": "feature-base",
+      "label": "底座右边",
+      "score_weight": 10
+    },
+    {
+      "id": "L-V09",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        -30,
+        15
+      ],
+      "end": [
+        30,
+        15
+      ],
+      "feature_id": "feature-junction",
+      "label": "底座与上层交界线",
+      "score_weight": 10
+    }
+  ]
+}

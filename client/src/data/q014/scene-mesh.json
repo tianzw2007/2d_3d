@@ -1,0 +1,274 @@
+{
+  "schema_version": "scene-mesh.v1",
+  "meshes": [
+    {
+      "id": "q014-body",
+      "vertices": [
+        [
+          -30.000000000000004,
+          -25,
+          50
+        ],
+        [
+          -30.000000000000004,
+          25,
+          50
+        ],
+        [
+          -15.000000000000004,
+          25,
+          50
+        ],
+        [
+          -3.061616997868383e-15,
+          5,
+          50
+        ],
+        [
+          14.999999999999996,
+          25,
+          50
+        ],
+        [
+          29.999999999999996,
+          25,
+          50
+        ],
+        [
+          29.999999999999996,
+          -25,
+          50
+        ],
+        [
+          -29.999999999999996,
+          -25,
+          -50
+        ],
+        [
+          -29.999999999999996,
+          25,
+          -50
+        ],
+        [
+          -14.999999999999996,
+          25,
+          -50
+        ],
+        [
+          3.061616997868383e-15,
+          5,
+          -50
+        ],
+        [
+          15.000000000000004,
+          25,
+          -50
+        ],
+        [
+          30.000000000000004,
+          25,
+          -50
+        ],
+        [
+          30.000000000000004,
+          -25,
+          -50
+        ]
+      ],
+      "faces": [
+        {
+          "vertices": [
+            0,
+            5,
+            6
+          ],
+          "featureId": "q014-body:x-"
+        },
+        {
+          "vertices": [
+            7,
+            13,
+            12
+          ],
+          "featureId": "q014-body:x+"
+        },
+        {
+          "vertices": [
+            5,
+            3,
+            4
+          ],
+          "featureId": "q014-body:x-"
+        },
+        {
+          "vertices": [
+            12,
+            11,
+            10
+          ],
+          "featureId": "q014-body:x+"
+        },
+        {
+          "vertices": [
+            0,
+            3,
+            5
+          ],
+          "featureId": "q014-body:x-"
+        },
+        {
+          "vertices": [
+            7,
+            12,
+            10
+          ],
+          "featureId": "q014-body:x+"
+        },
+        {
+          "vertices": [
+            0,
+            2,
+            3
+          ],
+          "featureId": "q014-body:x-"
+        },
+        {
+          "vertices": [
+            7,
+            10,
+            9
+          ],
+          "featureId": "q014-body:x+"
+        },
+        {
+          "vertices": [
+            2,
+            0,
+            1
+          ],
+          "featureId": "q014-body:x-"
+        },
+        {
+          "vertices": [
+            9,
+            8,
+            7
+          ],
+          "featureId": "q014-body:x+"
+        },
+        {
+          "vertices": [
+            0,
+            1,
+            8
+          ],
+          "featureId": "q014-body:side-0"
+        },
+        {
+          "vertices": [
+            0,
+            8,
+            7
+          ],
+          "featureId": "q014-body:side-0"
+        },
+        {
+          "vertices": [
+            1,
+            2,
+            9
+          ],
+          "featureId": "q014-body:side-1"
+        },
+        {
+          "vertices": [
+            1,
+            9,
+            8
+          ],
+          "featureId": "q014-body:side-1"
+        },
+        {
+          "vertices": [
+            2,
+            3,
+            10
+          ],
+          "featureId": "q014-body:side-2"
+        },
+        {
+          "vertices": [
+            2,
+            10,
+            9
+          ],
+          "featureId": "q014-body:side-2"
+        },
+        {
+          "vertices": [
+            3,
+            4,
+            11
+          ],
+          "featureId": "q014-body:side-3"
+        },
+        {
+          "vertices": [
+            3,
+            11,
+            10
+          ],
+          "featureId": "q014-body:side-3"
+        },
+        {
+          "vertices": [
+            4,
+            5,
+            12
+          ],
+          "featureId": "q014-body:side-4"
+        },
+        {
+          "vertices": [
+            4,
+            12,
+            11
+          ],
+          "featureId": "q014-body:side-4"
+        },
+        {
+          "vertices": [
+            5,
+            6,
+            13
+          ],
+          "featureId": "q014-body:side-5"
+        },
+        {
+          "vertices": [
+            5,
+            13,
+            12
+          ],
+          "featureId": "q014-body:side-5"
+        },
+        {
+          "vertices": [
+            6,
+            0,
+            7
+          ],
+          "featureId": "q014-body:side-6"
+        },
+        {
+          "vertices": [
+            6,
+            7,
+            13
+          ],
+          "featureId": "q014-body:side-6"
+        }
+      ]
+    }
+  ]
+}

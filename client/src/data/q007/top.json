@@ -1,0 +1,83 @@
+{
+  "schema_version": "1.0",
+  "question_id": "Q007",
+  "view": "top",
+  "role": "given",
+  "coordinate_axes": {
+    "u": "Z",
+    "v": "X"
+  },
+  "view_direction": "-Y",
+  "bounds_mm": {
+    "min_x": -35,
+    "min_y": -60,
+    "max_x": 35,
+    "max_y": 60
+  },
+  "entities": [
+    {
+      "id": "T-V01",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        -25,
+        -50
+      ],
+      "end": [
+        25,
+        -50
+      ],
+      "feature_id": "feature-cylinder",
+      "label": "圆柱前轮廓",
+      "score_weight": 0
+    },
+    {
+      "id": "T-V02",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        -25,
+        50
+      ],
+      "end": [
+        25,
+        50
+      ],
+      "feature_id": "feature-cylinder",
+      "label": "圆柱后轮廓",
+      "score_weight": 0
+    },
+    {
+      "id": "T-V03",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        -25,
+        -50
+      ],
+      "end": [
+        -25,
+        50
+      ],
+      "feature_id": "feature-cylinder",
+      "label": "圆柱左轮廓",
+      "score_weight": 0
+    },
+    {
+      "id": "T-V04",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        25,
+        -50
+      ],
+      "end": [
+        25,
+        50
+      ],
+      "feature_id": "feature-cylinder",
+      "label": "圆柱右轮廓",
+      "score_weight": 0
+    }
+  ]
+}
