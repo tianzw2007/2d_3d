@@ -1,0 +1,115 @@
+{
+  "schema_version": "2.0",
+  "question_id": "Q015",
+  "view": "top",
+  "role": "given",
+  "coordinate_axes": {
+    "u": "Z",
+    "v": "X"
+  },
+  "view_direction": "-Y",
+  "bounds_mm": {
+    "min_x": -50,
+    "min_y": -55,
+    "max_x": 50,
+    "max_y": 35
+  },
+  "entities": [
+    {
+      "id": "T-V001",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        0,
+        -40
+      ],
+      "end": [
+        0,
+        0
+      ],
+      "feature_id": "q015-pyramid:side-2",
+      "label": "q015-pyramid:side-2",
+      "score_weight": 0
+    },
+    {
+      "id": "T-V002",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        0,
+        -40
+      ],
+      "end": [
+        34.641016,
+        20
+      ],
+      "feature_id": "q015-pyramid:base",
+      "label": "q015-pyramid:base",
+      "score_weight": 0
+    },
+    {
+      "id": "T-V003",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        0,
+        0
+      ],
+      "end": [
+        34.641016,
+        20
+      ],
+      "feature_id": "q015-pyramid:side-1",
+      "label": "q015-pyramid:side-1",
+      "score_weight": 0
+    },
+    {
+      "id": "T-V004",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        -34.641016,
+        20
+      ],
+      "end": [
+        34.641016,
+        20
+      ],
+      "feature_id": "q015-pyramid:base",
+      "label": "q015-pyramid:base",
+      "score_weight": 0
+    },
+    {
+      "id": "T-V005",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        -34.641016,
+        20
+      ],
+      "end": [
+        0,
+        0
+      ],
+      "feature_id": "q015-pyramid:side-2",
+      "label": "q015-pyramid:side-2",
+      "score_weight": 0
+    },
+    {
+      "id": "T-V006",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        -34.641016,
+        20
+      ],
+      "end": [
+        0,
+        -40
+      ],
+      "feature_id": "q015-pyramid:base",
+      "label": "q015-pyramid:base",
+      "score_weight": 0
+    }
+  ]
+}

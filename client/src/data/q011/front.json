@@ -1,0 +1,147 @@
+{
+  "schema_version": "1.0",
+  "question_id": "Q011",
+  "view": "front",
+  "role": "given",
+  "coordinate_axes": {
+    "u": "Z",
+    "v": "Y"
+  },
+  "view_direction": "+X",
+  "bounds_mm": {
+    "min_x": -40,
+    "min_y": -35,
+    "max_x": 50,
+    "max_y": 35
+  },
+  "entities": [
+    {
+      "id": "F-V01",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        -30,
+        -25
+      ],
+      "end": [
+        -30,
+        25
+      ],
+      "feature_id": "feature-cylinder",
+      "label": "圆柱下边",
+      "score_weight": 0
+    },
+    {
+      "id": "F-V02",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        -30,
+        -25
+      ],
+      "end": [
+        0,
+        -25
+      ],
+      "feature_id": "feature-cylinder",
+      "label": "圆柱左边",
+      "score_weight": 0
+    },
+    {
+      "id": "F-V03",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        -30,
+        25
+      ],
+      "end": [
+        0,
+        25
+      ],
+      "feature_id": "feature-cylinder",
+      "label": "圆柱右边",
+      "score_weight": 0
+    },
+    {
+      "id": "F-V04",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        0,
+        -25
+      ],
+      "end": [
+        0,
+        -15
+      ],
+      "feature_id": "feature-cylinder",
+      "label": "圆柱顶边左段",
+      "score_weight": 0
+    },
+    {
+      "id": "F-V05",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        0,
+        15
+      ],
+      "end": [
+        0,
+        25
+      ],
+      "feature_id": "feature-cylinder",
+      "label": "圆柱顶边右段",
+      "score_weight": 0
+    },
+    {
+      "id": "F-V06",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        0,
+        -15
+      ],
+      "end": [
+        40,
+        0
+      ],
+      "feature_id": "feature-cone",
+      "label": "圆锥左斜线",
+      "score_weight": 0
+    },
+    {
+      "id": "F-V07",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        0,
+        15
+      ],
+      "end": [
+        40,
+        0
+      ],
+      "feature_id": "feature-cone",
+      "label": "圆锥右斜线",
+      "score_weight": 0
+    },
+    {
+      "id": "F-V08",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        0,
+        -15
+      ],
+      "end": [
+        0,
+        15
+      ],
+      "feature_id": "feature-junction",
+      "label": "圆柱与圆锥交界线",
+      "score_weight": 0
+    }
+  ]
+}

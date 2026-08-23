@@ -1,0 +1,21 @@
+{
+  "schema_version": "scene.v1",
+  "nodes": [
+    {
+      "id": "q021-cylinder",
+      "primitive": {
+        "type": "cylinder",
+        "length": 75,
+        "radius": 30,
+        "segments": 64
+      },
+      "transform": {
+        "rotationDeg": [
+          0,
+          0,
+          55
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,99 @@
+{
+  "schema_version": "2.0",
+  "question_id": "Q014",
+  "view": "front",
+  "role": "given",
+  "coordinate_axes": {
+    "u": "Z",
+    "v": "Y"
+  },
+  "view_direction": "+X",
+  "bounds_mm": {
+    "min_x": -65,
+    "min_y": -40,
+    "max_x": 65,
+    "max_y": 40
+  },
+  "entities": [
+    {
+      "id": "F-V001",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        50,
+        -25
+      ],
+      "end": [
+        50,
+        25
+      ],
+      "feature_id": "q014-body:side-0",
+      "label": "q014-body:side-0",
+      "score_weight": 0
+    },
+    {
+      "id": "F-V002",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        -50,
+        -25
+      ],
+      "end": [
+        -50,
+        25
+      ],
+      "feature_id": "q014-body:side-0",
+      "label": "q014-body:side-0",
+      "score_weight": 0
+    },
+    {
+      "id": "F-V003",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        -50,
+        25
+      ],
+      "end": [
+        50,
+        25
+      ],
+      "feature_id": "q014-body:side-1",
+      "label": "q014-body:side-1",
+      "score_weight": 0
+    },
+    {
+      "id": "F-V004",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        -50,
+        -25
+      ],
+      "end": [
+        50,
+        -25
+      ],
+      "feature_id": "q014-body:side-6",
+      "label": "q014-body:side-6",
+      "score_weight": 0
+    },
+    {
+      "id": "F-H005",
+      "type": "line",
+      "line_type": "hidden",
+      "start": [
+        -50,
+        5
+      ],
+      "end": [
+        50,
+        5
+      ],
+      "feature_id": "q014-body:side-3",
+      "label": "q014-body:side-3",
+      "score_weight": 0
+    }
+  ]
+}

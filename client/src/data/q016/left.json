@@ -1,0 +1,64 @@
+{
+  "schema_version": "2.0",
+  "question_id": "Q016",
+  "view": "left",
+  "role": "given",
+  "coordinate_axes": {
+    "u": "X",
+    "v": "Y"
+  },
+  "view_direction": "+Z",
+  "bounds_mm": {
+    "min_x": -53,
+    "min_y": -53,
+    "max_x": 53,
+    "max_y": 53
+  },
+  "entities": [
+    {
+      "id": "L-V01",
+      "type": "circle",
+      "line_type": "visible",
+      "center": [
+        0,
+        0
+      ],
+      "radius": 30,
+      "feature_id": "q016-cylinder:cap-start",
+      "label": "圆柱端面轮廓",
+      "score_weight": 0
+    },
+    {
+      "id": "L-C01",
+      "type": "line",
+      "line_type": "center",
+      "start": [
+        -38,
+        0
+      ],
+      "end": [
+        38,
+        0
+      ],
+      "feature_id": "q016-cylinder:cap-start",
+      "label": "水平中心线",
+      "score_weight": 0
+    },
+    {
+      "id": "L-C02",
+      "type": "line",
+      "line_type": "center",
+      "start": [
+        0,
+        -38
+      ],
+      "end": [
+        0,
+        38
+      ],
+      "feature_id": "q016-cylinder:cap-start",
+      "label": "竖直中心线",
+      "score_weight": 0
+    }
+  ]
+}

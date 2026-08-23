@@ -1,0 +1,104 @@
+{
+  "schema_version": "1.0",
+  "question_id": "Q002",
+  "highlight_groups": [
+    {
+      "id": "hg-q002-front-feature-plate",
+      "label": "矩形板",
+      "feature_id": "feature-plate",
+      "view": "front",
+      "entity_ids": [
+        "F-V01",
+        "F-V02",
+        "F-V03",
+        "F-V04"
+      ],
+      "model_node_ids": [
+        "plate_top",
+        "plate_bottom",
+        "plate_side_neg_x",
+        "plate_side_pos_x",
+        "plate_side_neg_z",
+        "plate_side_pos_z"
+      ]
+    },
+    {
+      "id": "hg-q002-front-feature-hole",
+      "label": "圆通孔",
+      "feature_id": "feature-hole",
+      "view": "front",
+      "entity_ids": [
+        "F-H01",
+        "F-H02"
+      ],
+      "model_node_ids": [
+        "hole_wall"
+      ]
+    },
+    {
+      "id": "hg-q002-top-feature-plate",
+      "label": "矩形板",
+      "feature_id": "feature-plate",
+      "view": "top",
+      "entity_ids": [
+        "T-V01",
+        "T-V02",
+        "T-V03",
+        "T-V04"
+      ],
+      "model_node_ids": [
+        "plate_top",
+        "plate_bottom",
+        "plate_side_neg_x",
+        "plate_side_pos_x",
+        "plate_side_neg_z",
+        "plate_side_pos_z"
+      ]
+    },
+    {
+      "id": "hg-q002-top-feature-hole",
+      "label": "圆通孔",
+      "feature_id": "feature-hole",
+      "view": "top",
+      "entity_ids": [
+        "T-V05"
+      ],
+      "model_node_ids": [
+        "hole_wall"
+      ]
+    },
+    {
+      "id": "hg-q002-left-feature-plate",
+      "label": "矩形板",
+      "feature_id": "feature-plate",
+      "view": "left",
+      "entity_ids": [
+        "L-V01",
+        "L-V02",
+        "L-V03",
+        "L-V04"
+      ],
+      "model_node_ids": [
+        "plate_top",
+        "plate_bottom",
+        "plate_side_neg_x",
+        "plate_side_pos_x",
+        "plate_side_neg_z",
+        "plate_side_pos_z"
+      ]
+    },
+    {
+      "id": "hg-q002-left-feature-hole",
+      "label": "圆通孔",
+      "feature_id": "feature-hole",
+      "view": "left",
+      "entity_ids": [
+        "L-H01",
+        "L-H02"
+      ],
+      "model_node_ids": [
+        "hole_wall"
+      ]
+    }
+  ]
+}

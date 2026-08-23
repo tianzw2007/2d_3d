@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "question_id": "Q202",
+  "highlight_groups": [
+    {
+      "id": "hg-slot-front",
+      "label": "主视图中的槽口",
+      "feature_id": "feature-slot",
+      "view": "front",
+      "entity_ids": ["F-V02","F-V03","F-V04"],
+      "model_node_ids": ["q202-body:side-3","q202-body:side-4","q202-body:side-5"]
+    },
+    {
+      "id": "hg-slot-left",
+      "label": "左视图中被遮挡的槽底",
+      "feature_id": "feature-slot",
+      "view": "left",
+      "entity_ids": ["L-H01"],
+      "model_node_ids": ["q202-body:side-4"]
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "schema_version": "1.0",
+  "question_id": "Q012",
+  "highlight_groups": [
+    {
+      "id": "hg-front-hex",
+      "label": "六棱柱端面",
+      "feature_id": "feature-hex-prism",
+      "view": "front",
+      "entity_ids": [
+        "F-V01",
+        "F-V02",
+        "F-V03",
+        "F-V04",
+        "F-V05",
+        "F-V06"
+      ],
+      "model_node_ids": [
+        "hex_prism_end_left"
+      ]
+    },
+    {
+      "id": "hg-top-hex",
+      "label": "六棱柱侧面",
+      "feature_id": "feature-hex-prism",
+      "view": "top",
+      "entity_ids": [
+        "T-V01",
+        "T-V02",
+        "T-V03",
+        "T-V04",
+        "T-V05",
+        "T-V06"
+      ],
+      "model_node_ids": [
+        "hex_prism_side"
+      ]
+    },
+    {
+      "id": "hg-left-hex",
+      "label": "六棱柱左视",
+      "feature_id": "feature-hex-prism",
+      "view": "left",
+      "entity_ids": [
+        "L-V01",
+        "L-V02",
+        "L-V03",
+        "L-V04",
+        "L-V05"
+      ],
+      "model_node_ids": [
+        "hex_prism_side",
+        "hex_prism_end_left",
+        "hex_prism_end_right"
+      ]
+    }
+  ]
+}

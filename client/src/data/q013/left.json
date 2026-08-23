@@ -1,0 +1,18 @@
+{
+  "schema_version": "2.0",
+  "question_id": "Q013",
+  "view": "left",
+  "role": "target_answer",
+  "coordinate_axes": { "u": "X", "v": "Y" },
+  "view_direction": "-Z",
+  "bounds_mm": { "min_x": -65, "min_y": -35, "max_x": 65, "max_y": 40 },
+  "entities": [],
+  "given_entities": [],
+  "expected_entities": [
+    { "id": "L-V01", "type": "line", "line_type": "visible", "start": [-50,-25], "end": [50,-25], "feature_id": "q013-body:side-0", "label": "下轮廓", "score_weight": 20 },
+    { "id": "L-V02", "type": "line", "line_type": "visible", "start": [-50,-25], "end": [-50,25], "feature_id": "q013-body:x-", "label": "左轮廓", "score_weight": 20 },
+    { "id": "L-V03", "type": "line", "line_type": "visible", "start": [50,-25], "end": [50,25], "feature_id": "q013-body:x+", "label": "右轮廓", "score_weight": 20 },
+    { "id": "L-V04", "type": "line", "line_type": "visible", "start": [-50,25], "end": [50,25], "feature_id": "q013-body:side-0", "label": "上轮廓", "score_weight": 20 },
+    { "id": "L-H01", "type": "line", "line_type": "hidden", "start": [-50,-5], "end": [50,-5], "feature_id": "q013-body:side-4", "label": "被遮挡的槽底棱边", "score_weight": 20 }
+  ]
+}

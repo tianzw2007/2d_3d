@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "question_id": "Q013",
+  "features": [
+    {
+      "feature_id": "feature-body",
+      "label": "带通槽块体",
+      "model_node_ids": ["q013-body:x-","q013-body:x+","q013-body:side-0","q013-body:side-1","q013-body:side-2","q013-body:side-3","q013-body:side-4","q013-body:side-5","q013-body:side-6","q013-body:side-7"],
+      "view_entities": {
+        "front": ["F-V01","F-V02","F-V03","F-V04","F-V05","F-V06","F-V07","F-V08"],
+        "top": ["T-V01","T-V02","T-V03","T-V04","T-H01","T-H02"],
+        "left": ["L-V01","L-V02","L-V03","L-V04","L-H01"]
+      },
+      "teaching_note": "同一截面沿 X 方向拉伸；三视图中的外轮廓、槽壁和槽底均由同一场景自动投影核对。"
+    },
+    {
+      "feature_id": "feature-slot",
+      "label": "向下开口通槽",
+      "model_node_ids": ["q013-body:side-3","q013-body:side-4","q013-body:side-5"],
+      "view_entities": {
+        "front": ["F-V02","F-V03","F-V04"],
+        "top": ["T-H01","T-H02"],
+        "left": ["L-H01"]
+      },
+      "teaching_note": "槽在主视图可见；从上方和左方观察时，相应槽壁或槽底被实体遮挡，因此必须画虚线。"
+    }
+  ]
+}

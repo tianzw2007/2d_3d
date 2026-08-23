@@ -1,0 +1,131 @@
+{
+  "schema_version": "2.0",
+  "question_id": "Q014",
+  "view": "top",
+  "role": "target_answer",
+  "coordinate_axes": {
+    "u": "Z",
+    "v": "X"
+  },
+  "view_direction": "-Y",
+  "bounds_mm": {
+    "min_x": -65,
+    "min_y": -45,
+    "max_x": 65,
+    "max_y": 45
+  },
+  "entities": [
+    {
+      "id": "T-V001",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        50,
+        -30
+      ],
+      "end": [
+        50,
+        30
+      ],
+      "feature_id": "q014-body:side-1",
+      "label": "q014-body:side-1",
+      "score_weight": 15
+    },
+    {
+      "id": "T-V002",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        -50,
+        -30
+      ],
+      "end": [
+        -50,
+        30
+      ],
+      "feature_id": "q014-body:side-1",
+      "label": "q014-body:side-1",
+      "score_weight": 15
+    },
+    {
+      "id": "T-V003",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        -50,
+        -30
+      ],
+      "end": [
+        50,
+        -30
+      ],
+      "feature_id": "q014-body:side-1",
+      "label": "q014-body:side-1",
+      "score_weight": 14
+    },
+    {
+      "id": "T-V004",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        -50,
+        -15
+      ],
+      "end": [
+        50,
+        -15
+      ],
+      "feature_id": "q014-body:side-2",
+      "label": "q014-body:side-2",
+      "score_weight": 14
+    },
+    {
+      "id": "T-V005",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        -50,
+        0
+      ],
+      "end": [
+        50,
+        0
+      ],
+      "feature_id": "q014-body:side-3",
+      "label": "q014-body:side-3",
+      "score_weight": 14
+    },
+    {
+      "id": "T-V006",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        -50,
+        15
+      ],
+      "end": [
+        50,
+        15
+      ],
+      "feature_id": "q014-body:side-4",
+      "label": "q014-body:side-4",
+      "score_weight": 14
+    },
+    {
+      "id": "T-V007",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        -50,
+        30
+      ],
+      "end": [
+        50,
+        30
+      ],
+      "feature_id": "q014-body:side-5",
+      "label": "q014-body:side-5",
+      "score_weight": 14
+    }
+  ]
+}

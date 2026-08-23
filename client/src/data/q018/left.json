@@ -1,0 +1,64 @@
+{
+  "schema_version": "2.0",
+  "question_id": "Q018",
+  "view": "left",
+  "role": "target_answer",
+  "coordinate_axes": {
+    "u": "X",
+    "v": "Y"
+  },
+  "view_direction": "+Z",
+  "bounds_mm": {
+    "min_x": -58,
+    "min_y": -58,
+    "max_x": 58,
+    "max_y": 58
+  },
+  "entities": [
+    {
+      "id": "L-V01",
+      "type": "circle",
+      "line_type": "visible",
+      "center": [
+        0,
+        0
+      ],
+      "radius": 35,
+      "feature_id": "q018-sphere:surface",
+      "label": "球面轮廓",
+      "score_weight": 34
+    },
+    {
+      "id": "L-C01",
+      "type": "line",
+      "line_type": "center",
+      "start": [
+        -43,
+        0
+      ],
+      "end": [
+        43,
+        0
+      ],
+      "feature_id": "q018-sphere:surface",
+      "label": "水平中心线",
+      "score_weight": 33
+    },
+    {
+      "id": "L-C02",
+      "type": "line",
+      "line_type": "center",
+      "start": [
+        0,
+        -43
+      ],
+      "end": [
+        0,
+        43
+      ],
+      "feature_id": "q018-sphere:surface",
+      "label": "竖直中心线",
+      "score_weight": 33
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "schema_version": "1.0",
+  "question_id": "Q013",
+  "hints": [
+    {
+      "level": 1,
+      "title": "先由俯视图和主视图定外轮廓",
+      "text": "左视图的宽取俯视图中的长度，高取主视图中的高度，先画矩形外轮廓。",
+      "highlight_features": ["feature-body"]
+    },
+    {
+      "level": 2,
+      "title": "判断槽底的可见性",
+      "text": "槽向下开口并沿 X 方向贯通；从左侧观察时，槽底棱被端面遮挡，应画成水平虚线。",
+      "highlight_features": ["feature-slot"],
+      "highlight_entities": ["F-V02","F-V03","F-V04"]
+    },
+    {
+      "level": 3,
+      "title": "对齐槽底",
+      "text": "槽底在左视图中位于 Y=-5 mm。",
+      "reveal_answer_entities": ["L-H01"]
+    }
+  ],
+  "local_demo_explanations": {
+    "missing_line": "检查左视图四条外轮廓和槽底虚线是否齐全。",
+    "wrong_line_type": "外轮廓使用实线；被端面遮挡的槽底棱使用虚线。",
+    "wrong_position": "请按投影对应关系校准槽底高度。",
+    "extra_line": "该线在统一三维场景的投影中没有对应结构。",
+    "all_correct": "左视图轮廓和槽底虚线均正确。"
+  },
+  "suggested_questions": ["为什么俯视图中的槽壁是虚线？","左视图槽底的位置由哪个视图确定？"]
+}

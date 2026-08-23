@@ -1,0 +1,19 @@
+{
+  "schema_version": "2.0",
+  "question_id": "Q013",
+  "view": "front",
+  "role": "given",
+  "coordinate_axes": { "u": "Z", "v": "Y" },
+  "view_direction": "+X",
+  "bounds_mm": { "min_x": -45, "min_y": -35, "max_x": 45, "max_y": 40 },
+  "entities": [
+    { "id": "F-V01", "type": "line", "line_type": "visible", "start": [-30,-25], "end": [-15,-25], "feature_id": "q013-body:x+", "label": "下轮廓左段", "score_weight": 0 },
+    { "id": "F-V02", "type": "line", "line_type": "visible", "start": [-15,-25], "end": [-15,-5], "feature_id": "q013-body:x+", "label": "槽左壁", "score_weight": 0 },
+    { "id": "F-V03", "type": "line", "line_type": "visible", "start": [-15,-5], "end": [15,-5], "feature_id": "q013-body:x+", "label": "槽底", "score_weight": 0 },
+    { "id": "F-V04", "type": "line", "line_type": "visible", "start": [15,-5], "end": [15,-25], "feature_id": "q013-body:x+", "label": "槽右壁", "score_weight": 0 },
+    { "id": "F-V05", "type": "line", "line_type": "visible", "start": [15,-25], "end": [30,-25], "feature_id": "q013-body:x+", "label": "下轮廓右段", "score_weight": 0 },
+    { "id": "F-V06", "type": "line", "line_type": "visible", "start": [30,-25], "end": [30,25], "feature_id": "q013-body:x+", "label": "右轮廓", "score_weight": 0 },
+    { "id": "F-V07", "type": "line", "line_type": "visible", "start": [30,25], "end": [-30,25], "feature_id": "q013-body:x+", "label": "上轮廓", "score_weight": 0 },
+    { "id": "F-V08", "type": "line", "line_type": "visible", "start": [-30,25], "end": [-30,-25], "feature_id": "q013-body:x+", "label": "左轮廓", "score_weight": 0 }
+  ]
+}

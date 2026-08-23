@@ -1,0 +1,42 @@
+{
+  "schema_version": "1.0",
+  "question_id": "Q011",
+  "highlight_groups": [
+    {
+      "id": "hg-front-cut",
+      "label": "远侧切角棱线",
+      "feature_id": "feature-cut",
+      "view": "front",
+      "entity_ids": [
+        "F-H01"
+      ],
+      "model_node_ids": [
+        "cut_face"
+      ]
+    },
+    {
+      "id": "hg-top-cut",
+      "label": "可见切角棱线",
+      "feature_id": "feature-cut",
+      "view": "top",
+      "entity_ids": [
+        "T-V05"
+      ],
+      "model_node_ids": [
+        "cut_face"
+      ]
+    },
+    {
+      "id": "hg-left-cut",
+      "label": "可见切角棱线",
+      "feature_id": "feature-cut",
+      "view": "left",
+      "entity_ids": [
+        "L-V05"
+      ],
+      "model_node_ids": [
+        "cut_face"
+      ]
+    }
+  ]
+}

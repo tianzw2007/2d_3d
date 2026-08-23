@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0",
+  "question_id": "Q010",
+  "hints": [
+    {
+      "level": 1,
+      "title": "先画完整外轮廓",
+      "text": "只切去一个空间角，未切部分仍保持左视投影的完整矩形外包络。",
+      "highlight_features": [
+        "feature-block"
+      ]
+    },
+    {
+      "level": 2,
+      "title": "补可见切角棱线",
+      "text": "左视方向能看到近侧切角棱线，应在完整矩形内部画一条实线。",
+      "highlight_features": [
+        "feature-cut"
+      ]
+    },
+    {
+      "level": 3,
+      "title": "切角棱线位置",
+      "text": "棱线从 X=20 mm、Y=20 mm 到 X=50 mm、Y=0 mm。",
+      "reveal_answer_entities": [
+        "L-V05"
+      ]
+    }
+  ],
+  "local_demo_explanations": {
+    "missing_line": "你还缺少切角的斜线。",
+    "wrong_line_type": "左视图的近侧切角棱线可见，应使用实线；主视图远侧对应线才使用虚线。",
+    "wrong_position": "切角斜线位置没有对齐，请根据切角尺寸确定。",
+    "extra_line": "这条线在已知视图中找不到对应结构。",
+    "all_correct": "左视图的完整矩形外轮廓和内部切角实线与标准答案一致。"
+  },
+  "suggested_questions": [
+    "切角斜线在左视图中的位置从哪个视图确定？"
+  ]
+}

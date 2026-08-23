@@ -1,0 +1,68 @@
+{
+  "schema_version": "1.0",
+  "question_id": "Q017",
+  "highlight_groups": [
+    {
+      "id": "hg-q017-front-q017-cone-cap-end",
+      "label": "终止端面",
+      "feature_id": "q017-cone:cap-end",
+      "view": "front",
+      "entity_ids": [
+        "F-V001"
+      ],
+      "model_node_ids": [
+        "q017-cone:cap-end"
+      ]
+    },
+    {
+      "id": "hg-q017-front-q017-cone-surface",
+      "label": "表面",
+      "feature_id": "q017-cone:surface",
+      "view": "front",
+      "entity_ids": [
+        "F-V002",
+        "F-V003"
+      ],
+      "model_node_ids": [
+        "q017-cone:surface"
+      ]
+    },
+    {
+      "id": "hg-q017-top-q017-cone-surface",
+      "label": "表面",
+      "feature_id": "q017-cone:surface",
+      "view": "top",
+      "entity_ids": [
+        "T-V001",
+        "T-V003"
+      ],
+      "model_node_ids": [
+        "q017-cone:surface"
+      ]
+    },
+    {
+      "id": "hg-q017-top-q017-cone-cap-end",
+      "label": "终止端面",
+      "feature_id": "q017-cone:cap-end",
+      "view": "top",
+      "entity_ids": [
+        "T-V002"
+      ],
+      "model_node_ids": [
+        "q017-cone:cap-end"
+      ]
+    },
+    {
+      "id": "hg-q017-left-q017-cone-cap-end",
+      "label": "终止端面",
+      "feature_id": "q017-cone:cap-end",
+      "view": "left",
+      "entity_ids": [
+        "L-V01"
+      ],
+      "model_node_ids": [
+        "q017-cone:cap-end"
+      ]
+    }
+  ]
+}

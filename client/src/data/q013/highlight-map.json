@@ -1,0 +1,146 @@
+{
+  "schema_version": "1.0",
+  "question_id": "Q013",
+  "highlight_groups": [
+    {
+      "id": "hg-q013-front-q013-body-x+",
+      "label": "X+端面",
+      "feature_id": "q013-body:x+",
+      "view": "front",
+      "entity_ids": [
+        "F-V01",
+        "F-V02",
+        "F-V03",
+        "F-V04",
+        "F-V05",
+        "F-V06",
+        "F-V07",
+        "F-V08"
+      ],
+      "model_node_ids": [
+        "q013-body:x+"
+      ]
+    },
+    {
+      "id": "hg-q013-top-q013-body-x-",
+      "label": "X−端面",
+      "feature_id": "q013-body:x-",
+      "view": "top",
+      "entity_ids": [
+        "T-V01"
+      ],
+      "model_node_ids": [
+        "q013-body:x-"
+      ]
+    },
+    {
+      "id": "hg-q013-top-q013-body-x+",
+      "label": "X+端面",
+      "feature_id": "q013-body:x+",
+      "view": "top",
+      "entity_ids": [
+        "T-V02"
+      ],
+      "model_node_ids": [
+        "q013-body:x+"
+      ]
+    },
+    {
+      "id": "hg-q013-top-q013-body-side-0",
+      "label": "第1侧面",
+      "feature_id": "q013-body:side-0",
+      "view": "top",
+      "entity_ids": [
+        "T-V03"
+      ],
+      "model_node_ids": [
+        "q013-body:side-0"
+      ]
+    },
+    {
+      "id": "hg-q013-top-q013-body-side-1",
+      "label": "第2侧面",
+      "feature_id": "q013-body:side-1",
+      "view": "top",
+      "entity_ids": [
+        "T-V04"
+      ],
+      "model_node_ids": [
+        "q013-body:side-1"
+      ]
+    },
+    {
+      "id": "hg-q013-top-q013-body-side-5",
+      "label": "第6侧面",
+      "feature_id": "q013-body:side-5",
+      "view": "top",
+      "entity_ids": [
+        "T-H01"
+      ],
+      "model_node_ids": [
+        "q013-body:side-5"
+      ]
+    },
+    {
+      "id": "hg-q013-top-q013-body-side-3",
+      "label": "第4侧面",
+      "feature_id": "q013-body:side-3",
+      "view": "top",
+      "entity_ids": [
+        "T-H02"
+      ],
+      "model_node_ids": [
+        "q013-body:side-3"
+      ]
+    },
+    {
+      "id": "hg-q013-left-q013-body-side-0",
+      "label": "第1侧面",
+      "feature_id": "q013-body:side-0",
+      "view": "left",
+      "entity_ids": [
+        "L-V01",
+        "L-V04"
+      ],
+      "model_node_ids": [
+        "q013-body:side-0"
+      ]
+    },
+    {
+      "id": "hg-q013-left-q013-body-x-",
+      "label": "X−端面",
+      "feature_id": "q013-body:x-",
+      "view": "left",
+      "entity_ids": [
+        "L-V02"
+      ],
+      "model_node_ids": [
+        "q013-body:x-"
+      ]
+    },
+    {
+      "id": "hg-q013-left-q013-body-x+",
+      "label": "X+端面",
+      "feature_id": "q013-body:x+",
+      "view": "left",
+      "entity_ids": [
+        "L-V03"
+      ],
+      "model_node_ids": [
+        "q013-body:x+"
+      ]
+    },
+    {
+      "id": "hg-q013-left-q013-body-side-4",
+      "label": "第5侧面",
+      "feature_id": "q013-body:side-4",
+      "view": "left",
+      "entity_ids": [
+        "L-H01"
+      ],
+      "model_node_ids": [
+        "q013-body:side-4"
+      ]
+    }
+  ]
+}

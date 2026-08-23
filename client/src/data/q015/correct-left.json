@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "question_id": "Q015",
+  "view": "left",
+  "sample_type": "correct",
+  "expected_score": 100,
+  "student_entities": [
+    {
+      "id": "S-1",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        -40,
+        -35
+      ],
+      "end": [
+        0,
+        35
+      ]
+    },
+    {
+      "id": "S-2",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        -40,
+        -35
+      ],
+      "end": [
+        20,
+        -35
+      ]
+    },
+    {
+      "id": "S-3",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        0,
+        35
+      ],
+      "end": [
+        20,
+        -35
+      ]
+    }
+  ],
+  "expected_diagnostics": []
+}

@@ -1,0 +1,92 @@
+{
+  "schema_version": "1.0",
+  "question_id": "Q016",
+  "highlight_groups": [
+    {
+      "id": "hg-q016-front-q016-cylinder-cap-end",
+      "label": "终止端面",
+      "feature_id": "q016-cylinder:cap-end",
+      "view": "front",
+      "entity_ids": [
+        "F-V001"
+      ],
+      "model_node_ids": [
+        "q016-cylinder:cap-end"
+      ]
+    },
+    {
+      "id": "hg-q016-front-q016-cylinder-cap-start",
+      "label": "起始端面",
+      "feature_id": "q016-cylinder:cap-start",
+      "view": "front",
+      "entity_ids": [
+        "F-V002"
+      ],
+      "model_node_ids": [
+        "q016-cylinder:cap-start"
+      ]
+    },
+    {
+      "id": "hg-q016-front-q016-cylinder-surface",
+      "label": "表面",
+      "feature_id": "q016-cylinder:surface",
+      "view": "front",
+      "entity_ids": [
+        "F-V003",
+        "F-V004"
+      ],
+      "model_node_ids": [
+        "q016-cylinder:surface"
+      ]
+    },
+    {
+      "id": "hg-q016-top-q016-cylinder-surface",
+      "label": "表面",
+      "feature_id": "q016-cylinder:surface",
+      "view": "top",
+      "entity_ids": [
+        "T-V001",
+        "T-V004"
+      ],
+      "model_node_ids": [
+        "q016-cylinder:surface"
+      ]
+    },
+    {
+      "id": "hg-q016-top-q016-cylinder-cap-end",
+      "label": "终止端面",
+      "feature_id": "q016-cylinder:cap-end",
+      "view": "top",
+      "entity_ids": [
+        "T-V002"
+      ],
+      "model_node_ids": [
+        "q016-cylinder:cap-end"
+      ]
+    },
+    {
+      "id": "hg-q016-top-q016-cylinder-cap-start",
+      "label": "起始端面",
+      "feature_id": "q016-cylinder:cap-start",
+      "view": "top",
+      "entity_ids": [
+        "T-V003"
+      ],
+      "model_node_ids": [
+        "q016-cylinder:cap-start"
+      ]
+    },
+    {
+      "id": "hg-q016-left-q016-cylinder-cap-start",
+      "label": "起始端面",
+      "feature_id": "q016-cylinder:cap-start",
+      "view": "left",
+      "entity_ids": [
+        "L-V01"
+      ],
+      "model_node_ids": [
+        "q016-cylinder:cap-start"
+      ]
+    }
+  ]
+}

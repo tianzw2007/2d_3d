@@ -1,0 +1,2134 @@
+{
+  "schema_version": "scene-mesh.v1",
+  "meshes": [
+    {
+      "id": "q016-cylinder",
+      "vertices": [
+        [
+          29.999999999999996,
+          0,
+          45
+        ],
+        [
+          29.743345841214307,
+          3.915785766601547,
+          45
+        ],
+        [
+          28.977774788672047,
+          7.764571353075622,
+          45
+        ],
+        [
+          27.7163859753386,
+          11.480502970952694,
+          45
+        ],
+        [
+          25.980762113533157,
+          14.999999999999998,
+          45
+        ],
+        [
+          23.800600208737052,
+          18.26284287026162,
+          45
+        ],
+        [
+          21.213203435596423,
+          21.213203435596423,
+          45
+        ],
+        [
+          18.262842870261615,
+          23.800600208737055,
+          45
+        ],
+        [
+          15,
+          25.980762113533157,
+          45
+        ],
+        [
+          11.480502970952692,
+          27.716385975338603,
+          45
+        ],
+        [
+          7.7645713530756195,
+          28.97777478867205,
+          45
+        ],
+        [
+          3.9157857666015485,
+          29.74334584121431,
+          45
+        ],
+        [
+          -9.184850993605148e-16,
+          30,
+          45
+        ],
+        [
+          -3.9157857666015508,
+          29.74334584121431,
+          45
+        ],
+        [
+          -7.764571353075621,
+          28.97777478867205,
+          45
+        ],
+        [
+          -11.480502970952688,
+          27.716385975338607,
+          45
+        ],
+        [
+          -14.999999999999996,
+          25.98076211353316,
+          45
+        ],
+        [
+          -18.262842870261622,
+          23.800600208737055,
+          45
+        ],
+        [
+          -21.213203435596427,
+          21.213203435596427,
+          45
+        ],
+        [
+          -23.800600208737055,
+          18.262842870261625,
+          45
+        ],
+        [
+          -25.980762113533164,
+          14.999999999999998,
+          45
+        ],
+        [
+          -27.716385975338607,
+          11.480502970952697,
+          45
+        ],
+        [
+          -28.97777478867205,
+          7.76457135307563,
+          45
+        ],
+        [
+          -29.743345841214314,
+          3.9157857666015596,
+          45
+        ],
+        [
+          -30.000000000000004,
+          3.67394039744206e-15,
+          45
+        ],
+        [
+          -29.743345841214314,
+          -3.915785766601553,
+          45
+        ],
+        [
+          -28.977774788672054,
+          -7.764571353075624,
+          45
+        ],
+        [
+          -27.71638597533861,
+          -11.48050297095269,
+          45
+        ],
+        [
+          -25.980762113533167,
+          -14.999999999999991,
+          45
+        ],
+        [
+          -23.80060020873706,
+          -18.26284287026162,
+          45
+        ],
+        [
+          -21.21320343559644,
+          -21.213203435596412,
+          45
+        ],
+        [
+          -18.26284287026163,
+          -23.80060020873705,
+          45
+        ],
+        [
+          -15.000000000000018,
+          -25.980762113533153,
+          45
+        ],
+        [
+          -11.480502970952688,
+          -27.716385975338607,
+          45
+        ],
+        [
+          -7.764571353075621,
+          -28.97777478867205,
+          45
+        ],
+        [
+          -3.9157857666015516,
+          -29.74334584121431,
+          45
+        ],
+        [
+          -8.266365894244634e-15,
+          -30,
+          45
+        ],
+        [
+          3.915785766601535,
+          -29.743345841214314,
+          45
+        ],
+        [
+          7.764571353075606,
+          -28.977774788672054,
+          45
+        ],
+        [
+          11.48050297095267,
+          -27.71638597533861,
+          45
+        ],
+        [
+          15,
+          -25.980762113533157,
+          45
+        ],
+        [
+          18.262842870261593,
+          -23.800600208737073,
+          45
+        ],
+        [
+          21.213203435596416,
+          -21.21320343559643,
+          45
+        ],
+        [
+          23.800600208737045,
+          -18.262842870261625,
+          45
+        ],
+        [
+          25.98076211353315,
+          -15.000000000000014,
+          45
+        ],
+        [
+          27.716385975338603,
+          -11.480502970952687,
+          45
+        ],
+        [
+          28.97777478867204,
+          -7.764571353075647,
+          45
+        ],
+        [
+          29.743345841214307,
+          -3.9157857666015508,
+          45
+        ],
+        [
+          30.000000000000004,
+          0,
+          -45
+        ],
+        [
+          29.743345841214314,
+          3.915785766601547,
+          -45
+        ],
+        [
+          28.977774788672054,
+          7.764571353075622,
+          -45
+        ],
+        [
+          27.716385975338607,
+          11.480502970952694,
+          -45
+        ],
+        [
+          25.980762113533164,
+          14.999999999999998,
+          -45
+        ],
+        [
+          23.80060020873706,
+          18.26284287026162,
+          -45
+        ],
+        [
+          21.21320343559643,
+          21.213203435596423,
+          -45
+        ],
+        [
+          18.262842870261622,
+          23.800600208737055,
+          -45
+        ],
+        [
+          15.000000000000007,
+          25.980762113533157,
+          -45
+        ],
+        [
+          11.4805029709527,
+          27.716385975338603,
+          -45
+        ],
+        [
+          7.764571353075625,
+          28.97777478867205,
+          -45
+        ],
+        [
+          3.915785766601554,
+          29.74334584121431,
+          -45
+        ],
+        [
+          4.592425496802574e-15,
+          30,
+          -45
+        ],
+        [
+          -3.9157857666015454,
+          29.74334584121431,
+          -45
+        ],
+        [
+          -7.764571353075616,
+          28.97777478867205,
+          -45
+        ],
+        [
+          -11.480502970952681,
+          27.716385975338607,
+          -45
+        ],
+        [
+          -14.99999999999999,
+          25.98076211353316,
+          -45
+        ],
+        [
+          -18.262842870261615,
+          23.800600208737055,
+          -45
+        ],
+        [
+          -21.21320343559642,
+          21.213203435596427,
+          -45
+        ],
+        [
+          -23.80060020873705,
+          18.262842870261625,
+          -45
+        ],
+        [
+          -25.980762113533157,
+          14.999999999999998,
+          -45
+        ],
+        [
+          -27.7163859753386,
+          11.480502970952697,
+          -45
+        ],
+        [
+          -28.977774788672043,
+          7.76457135307563,
+          -45
+        ],
+        [
+          -29.743345841214307,
+          3.9157857666015596,
+          -45
+        ],
+        [
+          -29.999999999999996,
+          3.67394039744206e-15,
+          -45
+        ],
+        [
+          -29.743345841214307,
+          -3.915785766601553,
+          -45
+        ],
+        [
+          -28.977774788672047,
+          -7.764571353075624,
+          -45
+        ],
+        [
+          -27.716385975338603,
+          -11.48050297095269,
+          -45
+        ],
+        [
+          -25.98076211353316,
+          -14.999999999999991,
+          -45
+        ],
+        [
+          -23.800600208737052,
+          -18.26284287026162,
+          -45
+        ],
+        [
+          -21.213203435596434,
+          -21.213203435596412,
+          -45
+        ],
+        [
+          -18.262842870261622,
+          -23.80060020873705,
+          -45
+        ],
+        [
+          -15.00000000000001,
+          -25.980762113533153,
+          -45
+        ],
+        [
+          -11.480502970952681,
+          -27.716385975338607,
+          -45
+        ],
+        [
+          -7.764571353075616,
+          -28.97777478867205,
+          -45
+        ],
+        [
+          -3.9157857666015463,
+          -29.74334584121431,
+          -45
+        ],
+        [
+          -2.755455298081544e-15,
+          -30,
+          -45
+        ],
+        [
+          3.9157857666015405,
+          -29.743345841214314,
+          -45
+        ],
+        [
+          7.7645713530756115,
+          -28.977774788672054,
+          -45
+        ],
+        [
+          11.480502970952678,
+          -27.71638597533861,
+          -45
+        ],
+        [
+          15.000000000000007,
+          -25.980762113533157,
+          -45
+        ],
+        [
+          18.2628428702616,
+          -23.800600208737073,
+          -45
+        ],
+        [
+          21.213203435596423,
+          -21.21320343559643,
+          -45
+        ],
+        [
+          23.800600208737052,
+          -18.262842870261625,
+          -45
+        ],
+        [
+          25.980762113533157,
+          -15.000000000000014,
+          -45
+        ],
+        [
+          27.71638597533861,
+          -11.480502970952687,
+          -45
+        ],
+        [
+          28.977774788672047,
+          -7.764571353075647,
+          -45
+        ],
+        [
+          29.743345841214314,
+          -3.9157857666015508,
+          -45
+        ],
+        [
+          -2.7554552980815448e-15,
+          0,
+          45
+        ],
+        [
+          2.7554552980815448e-15,
+          0,
+          -45
+        ]
+      ],
+      "faces": [
+        {
+          "vertices": [
+            0,
+            48,
+            49
+          ],
+          "featureId": "q016-cylinder:surface",
+          "smoothGroup": "q016-cylinder:revolved-surface"
+        },
+        {
+          "vertices": [
+            0,
+            49,
+            1
+          ],
+          "featureId": "q016-cylinder:surface",
+          "smoothGroup": "q016-cylinder:revolved-surface"
+        },
+        {
+          "vertices": [
+            1,
+            49,
+            50
+          ],
+          "featureId": "q016-cylinder:surface",
+          "smoothGroup": "q016-cylinder:revolved-surface"
+        },
+        {
+          "vertices": [
+            1,
+            50,
+            2
+          ],
+          "featureId": "q016-cylinder:surface",
+          "smoothGroup": "q016-cylinder:revolved-surface"
+        },
+        {
+          "vertices": [
+            2,
+            50,
+            51
+          ],
+          "featureId": "q016-cylinder:surface",
+          "smoothGroup": "q016-cylinder:revolved-surface"
+        },
+        {
+          "vertices": [
+            2,
+            51,
+            3
+          ],
+          "featureId": "q016-cylinder:surface",
+          "smoothGroup": "q016-cylinder:revolved-surface"
+        },
+        {
+          "vertices": [
+            3,
+            51,
+            52
+          ],
+          "featureId": "q016-cylinder:surface",
+          "smoothGroup": "q016-cylinder:revolved-surface"
+        },
+        {
+          "vertices": [
+            3,
+            52,
+            4
+          ],
+          "featureId": "q016-cylinder:surface",
+          "smoothGroup": "q016-cylinder:revolved-surface"
+        },
+        {
+          "vertices": [
+            4,
+            52,
+            53
+          ],
+          "featureId": "q016-cylinder:surface",
+          "smoothGroup": "q016-cylinder:revolved-surface"
+        },
+        {
+          "vertices": [
+            4,
+            53,
+            5
+          ],
+          "featureId": "q016-cylinder:surface",
+          "smoothGroup": "q016-cylinder:revolved-surface"
+        },
+        {
+          "vertices": [
+            5,
+            53,
+            54
+          ],
+          "featureId": "q016-cylinder:surface",
+          "smoothGroup": "q016-cylinder:revolved-surface"
+        },
+        {
+          "vertices": [
+            5,
+            54,
+            6
+          ],
+          "featureId": "q016-cylinder:surface",
+          "smoothGroup": "q016-cylinder:revolved-surface"
+        },
+        {
+          "vertices": [
+            6,
+            54,
+            55
+          ],
+          "featureId": "q016-cylinder:surface",
+          "smoothGroup": "q016-cylinder:revolved-surface"
+        },
+        {
+          "vertices": [
+            6,
+            55,
+            7
+          ],
+          "featureId": "q016-cylinder:surface",
+          "smoothGroup": "q016-cylinder:revolved-surface"
+        },
+        {
+          "vertices": [
+            7,
+            55,
+            56
+          ],
+          "featureId": "q016-cylinder:surface",
+          "smoothGroup": "q016-cylinder:revolved-surface"
+        },
+        {
+          "vertices": [
+            7,
+            56,
+            8
+          ],
+          "featureId": "q016-cylinder:surface",
+          "smoothGroup": "q016-cylinder:revolved-surface"
+        },
+        {
+          "vertices": [
+            8,
+            56,
+            57
+          ],
+          "featureId": "q016-cylinder:surface",
+          "smoothGroup": "q016-cylinder:revolved-surface"
+        },
+        {
+          "vertices": [
+            8,
+            57,
+            9
+          ],
+          "featureId": "q016-cylinder:surface",
+          "smoothGroup": "q016-cylinder:revolved-surface"
+        },
+        {
+          "vertices": [
+            9,
+            57,
+            58
+          ],
+          "featureId": "q016-cylinder:surface",
+          "smoothGroup": "q016-cylinder:revolved-surface"
+        },
+        {
+          "vertices": [
+            9,
+            58,
+            10
+          ],
+          "featureId": "q016-cylinder:surface",
+          "smoothGroup": "q016-cylinder:revolved-surface"
+        },
+        {
+          "vertices": [
+            10,
+            58,
+            59
+          ],
+          "featureId": "q016-cylinder:surface",
+          "smoothGroup": "q016-cylinder:revolved-surface"
+        },
+        {
+          "vertices": [
+            10,
+            59,
+            11
+          ],
+          "featureId": "q016-cylinder:surface",
+          "smoothGroup": "q016-cylinder:revolved-surface"
+        },
+        {
+          "vertices": [
+            11,
+            59,
+            60
+          ],
+          "featureId": "q016-cylinder:surface",
+          "smoothGroup": "q016-cylinder:revolved-surface"
+        },
+        {
+          "vertices": [
+            11,
+            60,
+            12
+          ],
+          "featureId": "q016-cylinder:surface",
+          "smoothGroup": "q016-cylinder:revolved-surface"
+        },
+        {
+          "vertices": [
+            12,
+            60,
+            61
+          ],
+          "featureId": "q016-cylinder:surface",
+          "smoothGroup": "q016-cylinder:revolved-surface"
+        },
+        {
+          "vertices": [
+            12,
+            61,
+            13
+          ],
+          "featureId": "q016-cylinder:surface",
+          "smoothGroup": "q016-cylinder:revolved-surface"
+        },
+        {
+          "vertices": [
+            13,
+            61,
+            62
+          ],
+          "featureId": "q016-cylinder:surface",
+          "smoothGroup": "q016-cylinder:revolved-surface"
+        },
+        {
+          "vertices": [
+            13,
+            62,
+            14
+          ],
+          "featureId": "q016-cylinder:surface",
+          "smoothGroup": "q016-cylinder:revolved-surface"
+        },
+        {
+          "vertices": [
+            14,
+            62,
+            63
+          ],
+          "featureId": "q016-cylinder:surface",
+          "smoothGroup": "q016-cylinder:revolved-surface"
+        },
+        {
+          "vertices": [
+            14,
+            63,
+            15
+          ],
+          "featureId": "q016-cylinder:surface",
+          "smoothGroup": "q016-cylinder:revolved-surface"
+        },
+        {
+          "vertices": [
+            15,
+            63,
+            64
+          ],
+          "featureId": "q016-cylinder:surface",
+          "smoothGroup": "q016-cylinder:revolved-surface"
+        },
+        {
+          "vertices": [
+            15,
+            64,
+            16
+          ],
+          "featureId": "q016-cylinder:surface",
+          "smoothGroup": "q016-cylinder:revolved-surface"
+        },
+        {
+          "vertices": [
+            16,
+            64,
+            65
+          ],
+          "featureId": "q016-cylinder:surface",
+          "smoothGroup": "q016-cylinder:revolved-surface"
+        },
+        {
+          "vertices": [
+            16,
+            65,
+            17
+          ],
+          "featureId": "q016-cylinder:surface",
+          "smoothGroup": "q016-cylinder:revolved-surface"
+        },
+        {
+          "vertices": [
+            17,
+            65,
+            66
+          ],
+          "featureId": "q016-cylinder:surface",
+          "smoothGroup": "q016-cylinder:revolved-surface"
+        },
+        {
+          "vertices": [
+            17,
+            66,
+            18
+          ],
+          "featureId": "q016-cylinder:surface",
+          "smoothGroup": "q016-cylinder:revolved-surface"
+        },
+        {
+          "vertices": [
+            18,
+            66,
+            67
+          ],
+          "featureId": "q016-cylinder:surface",
+          "smoothGroup": "q016-cylinder:revolved-surface"
+        },
+        {
+          "vertices": [
+            18,
+            67,
+            19
+          ],
+          "featureId": "q016-cylinder:surface",
+          "smoothGroup": "q016-cylinder:revolved-surface"
+        },
+        {
+          "vertices": [
+            19,
+            67,
+            68
+          ],
+          "featureId": "q016-cylinder:surface",
+          "smoothGroup": "q016-cylinder:revolved-surface"
+        },
+        {
+          "vertices": [
+            19,
+            68,
+            20
+          ],
+          "featureId": "q016-cylinder:surface",
+          "smoothGroup": "q016-cylinder:revolved-surface"
+        },
+        {
+          "vertices": [
+            20,
+            68,
+            69
+          ],
+          "featureId": "q016-cylinder:surface",
+          "smoothGroup": "q016-cylinder:revolved-surface"
+        },
+        {
+          "vertices": [
+            20,
+            69,
+            21
+          ],
+          "featureId": "q016-cylinder:surface",
+          "smoothGroup": "q016-cylinder:revolved-surface"
+        },
+        {
+          "vertices": [
+            21,
+            69,
+            70
+          ],
+          "featureId": "q016-cylinder:surface",
+          "smoothGroup": "q016-cylinder:revolved-surface"
+        },
+        {
+          "vertices": [
+            21,
+            70,
+            22
+          ],
+          "featureId": "q016-cylinder:surface",
+          "smoothGroup": "q016-cylinder:revolved-surface"
+        },
+        {
+          "vertices": [
+            22,
+            70,
+            71
+          ],
+          "featureId": "q016-cylinder:surface",
+          "smoothGroup": "q016-cylinder:revolved-surface"
+        },
+        {
+          "vertices": [
+            22,
+            71,
+            23
+          ],
+          "featureId": "q016-cylinder:surface",
+          "smoothGroup": "q016-cylinder:revolved-surface"
+        },
+        {
+          "vertices": [
+            23,
+            71,
+            72
+          ],
+          "featureId": "q016-cylinder:surface",
+          "smoothGroup": "q016-cylinder:revolved-surface"
+        },
+        {
+          "vertices": [
+            23,
+            72,
+            24
+          ],
+          "featureId": "q016-cylinder:surface",
+          "smoothGroup": "q016-cylinder:revolved-surface"
+        },
+        {
+          "vertices": [
+            24,
+            72,
+            73
+          ],
+          "featureId": "q016-cylinder:surface",
+          "smoothGroup": "q016-cylinder:revolved-surface"
+        },
+        {
+          "vertices": [
+            24,
+            73,
+            25
+          ],
+          "featureId": "q016-cylinder:surface",
+          "smoothGroup": "q016-cylinder:revolved-surface"
+        },
+        {
+          "vertices": [
+            25,
+            73,
+            74
+          ],
+          "featureId": "q016-cylinder:surface",
+          "smoothGroup": "q016-cylinder:revolved-surface"
+        },
+        {
+          "vertices": [
+            25,
+            74,
+            26
+          ],
+          "featureId": "q016-cylinder:surface",
+          "smoothGroup": "q016-cylinder:revolved-surface"
+        },
+        {
+          "vertices": [
+            26,
+            74,
+            75
+          ],
+          "featureId": "q016-cylinder:surface",
+          "smoothGroup": "q016-cylinder:revolved-surface"
+        },
+        {
+          "vertices": [
+            26,
+            75,
+            27
+          ],
+          "featureId": "q016-cylinder:surface",
+          "smoothGroup": "q016-cylinder:revolved-surface"
+        },
+        {
+          "vertices": [
+            27,
+            75,
+            76
+          ],
+          "featureId": "q016-cylinder:surface",
+          "smoothGroup": "q016-cylinder:revolved-surface"
+        },
+        {
+          "vertices": [
+            27,
+            76,
+            28
+          ],
+          "featureId": "q016-cylinder:surface",
+          "smoothGroup": "q016-cylinder:revolved-surface"
+        },
+        {
+          "vertices": [
+            28,
+            76,
+            77
+          ],
+          "featureId": "q016-cylinder:surface",
+          "smoothGroup": "q016-cylinder:revolved-surface"
+        },
+        {
+          "vertices": [
+            28,
+            77,
+            29
+          ],
+          "featureId": "q016-cylinder:surface",
+          "smoothGroup": "q016-cylinder:revolved-surface"
+        },
+        {
+          "vertices": [
+            29,
+            77,
+            78
+          ],
+          "featureId": "q016-cylinder:surface",
+          "smoothGroup": "q016-cylinder:revolved-surface"
+        },
+        {
+          "vertices": [
+            29,
+            78,
+            30
+          ],
+          "featureId": "q016-cylinder:surface",
+          "smoothGroup": "q016-cylinder:revolved-surface"
+        },
+        {
+          "vertices": [
+            30,
+            78,
+            79
+          ],
+          "featureId": "q016-cylinder:surface",
+          "smoothGroup": "q016-cylinder:revolved-surface"
+        },
+        {
+          "vertices": [
+            30,
+            79,
+            31
+          ],
+          "featureId": "q016-cylinder:surface",
+          "smoothGroup": "q016-cylinder:revolved-surface"
+        },
+        {
+          "vertices": [
+            31,
+            79,
+            80
+          ],
+          "featureId": "q016-cylinder:surface",
+          "smoothGroup": "q016-cylinder:revolved-surface"
+        },
+        {
+          "vertices": [
+            31,
+            80,
+            32
+          ],
+          "featureId": "q016-cylinder:surface",
+          "smoothGroup": "q016-cylinder:revolved-surface"
+        },
+        {
+          "vertices": [
+            32,
+            80,
+            81
+          ],
+          "featureId": "q016-cylinder:surface",
+          "smoothGroup": "q016-cylinder:revolved-surface"
+        },
+        {
+          "vertices": [
+            32,
+            81,
+            33
+          ],
+          "featureId": "q016-cylinder:surface",
+          "smoothGroup": "q016-cylinder:revolved-surface"
+        },
+        {
+          "vertices": [
+            33,
+            81,
+            82
+          ],
+          "featureId": "q016-cylinder:surface",
+          "smoothGroup": "q016-cylinder:revolved-surface"
+        },
+        {
+          "vertices": [
+            33,
+            82,
+            34
+          ],
+          "featureId": "q016-cylinder:surface",
+          "smoothGroup": "q016-cylinder:revolved-surface"
+        },
+        {
+          "vertices": [
+            34,
+            82,
+            83
+          ],
+          "featureId": "q016-cylinder:surface",
+          "smoothGroup": "q016-cylinder:revolved-surface"
+        },
+        {
+          "vertices": [
+            34,
+            83,
+            35
+          ],
+          "featureId": "q016-cylinder:surface",
+          "smoothGroup": "q016-cylinder:revolved-surface"
+        },
+        {
+          "vertices": [
+            35,
+            83,
+            84
+          ],
+          "featureId": "q016-cylinder:surface",
+          "smoothGroup": "q016-cylinder:revolved-surface"
+        },
+        {
+          "vertices": [
+            35,
+            84,
+            36
+          ],
+          "featureId": "q016-cylinder:surface",
+          "smoothGroup": "q016-cylinder:revolved-surface"
+        },
+        {
+          "vertices": [
+            36,
+            84,
+            85
+          ],
+          "featureId": "q016-cylinder:surface",
+          "smoothGroup": "q016-cylinder:revolved-surface"
+        },
+        {
+          "vertices": [
+            36,
+            85,
+            37
+          ],
+          "featureId": "q016-cylinder:surface",
+          "smoothGroup": "q016-cylinder:revolved-surface"
+        },
+        {
+          "vertices": [
+            37,
+            85,
+            86
+          ],
+          "featureId": "q016-cylinder:surface",
+          "smoothGroup": "q016-cylinder:revolved-surface"
+        },
+        {
+          "vertices": [
+            37,
+            86,
+            38
+          ],
+          "featureId": "q016-cylinder:surface",
+          "smoothGroup": "q016-cylinder:revolved-surface"
+        },
+        {
+          "vertices": [
+            38,
+            86,
+            87
+          ],
+          "featureId": "q016-cylinder:surface",
+          "smoothGroup": "q016-cylinder:revolved-surface"
+        },
+        {
+          "vertices": [
+            38,
+            87,
+            39
+          ],
+          "featureId": "q016-cylinder:surface",
+          "smoothGroup": "q016-cylinder:revolved-surface"
+        },
+        {
+          "vertices": [
+            39,
+            87,
+            88
+          ],
+          "featureId": "q016-cylinder:surface",
+          "smoothGroup": "q016-cylinder:revolved-surface"
+        },
+        {
+          "vertices": [
+            39,
+            88,
+            40
+          ],
+          "featureId": "q016-cylinder:surface",
+          "smoothGroup": "q016-cylinder:revolved-surface"
+        },
+        {
+          "vertices": [
+            40,
+            88,
+            89
+          ],
+          "featureId": "q016-cylinder:surface",
+          "smoothGroup": "q016-cylinder:revolved-surface"
+        },
+        {
+          "vertices": [
+            40,
+            89,
+            41
+          ],
+          "featureId": "q016-cylinder:surface",
+          "smoothGroup": "q016-cylinder:revolved-surface"
+        },
+        {
+          "vertices": [
+            41,
+            89,
+            90
+          ],
+          "featureId": "q016-cylinder:surface",
+          "smoothGroup": "q016-cylinder:revolved-surface"
+        },
+        {
+          "vertices": [
+            41,
+            90,
+            42
+          ],
+          "featureId": "q016-cylinder:surface",
+          "smoothGroup": "q016-cylinder:revolved-surface"
+        },
+        {
+          "vertices": [
+            42,
+            90,
+            91
+          ],
+          "featureId": "q016-cylinder:surface",
+          "smoothGroup": "q016-cylinder:revolved-surface"
+        },
+        {
+          "vertices": [
+            42,
+            91,
+            43
+          ],
+          "featureId": "q016-cylinder:surface",
+          "smoothGroup": "q016-cylinder:revolved-surface"
+        },
+        {
+          "vertices": [
+            43,
+            91,
+            92
+          ],
+          "featureId": "q016-cylinder:surface",
+          "smoothGroup": "q016-cylinder:revolved-surface"
+        },
+        {
+          "vertices": [
+            43,
+            92,
+            44
+          ],
+          "featureId": "q016-cylinder:surface",
+          "smoothGroup": "q016-cylinder:revolved-surface"
+        },
+        {
+          "vertices": [
+            44,
+            92,
+            93
+          ],
+          "featureId": "q016-cylinder:surface",
+          "smoothGroup": "q016-cylinder:revolved-surface"
+        },
+        {
+          "vertices": [
+            44,
+            93,
+            45
+          ],
+          "featureId": "q016-cylinder:surface",
+          "smoothGroup": "q016-cylinder:revolved-surface"
+        },
+        {
+          "vertices": [
+            45,
+            93,
+            94
+          ],
+          "featureId": "q016-cylinder:surface",
+          "smoothGroup": "q016-cylinder:revolved-surface"
+        },
+        {
+          "vertices": [
+            45,
+            94,
+            46
+          ],
+          "featureId": "q016-cylinder:surface",
+          "smoothGroup": "q016-cylinder:revolved-surface"
+        },
+        {
+          "vertices": [
+            46,
+            94,
+            95
+          ],
+          "featureId": "q016-cylinder:surface",
+          "smoothGroup": "q016-cylinder:revolved-surface"
+        },
+        {
+          "vertices": [
+            46,
+            95,
+            47
+          ],
+          "featureId": "q016-cylinder:surface",
+          "smoothGroup": "q016-cylinder:revolved-surface"
+        },
+        {
+          "vertices": [
+            47,
+            95,
+            48
+          ],
+          "featureId": "q016-cylinder:surface",
+          "smoothGroup": "q016-cylinder:revolved-surface"
+        },
+        {
+          "vertices": [
+            47,
+            48,
+            0
+          ],
+          "featureId": "q016-cylinder:surface",
+          "smoothGroup": "q016-cylinder:revolved-surface"
+        },
+        {
+          "vertices": [
+            96,
+            1,
+            0
+          ],
+          "featureId": "q016-cylinder:cap-start"
+        },
+        {
+          "vertices": [
+            96,
+            2,
+            1
+          ],
+          "featureId": "q016-cylinder:cap-start"
+        },
+        {
+          "vertices": [
+            96,
+            3,
+            2
+          ],
+          "featureId": "q016-cylinder:cap-start"
+        },
+        {
+          "vertices": [
+            96,
+            4,
+            3
+          ],
+          "featureId": "q016-cylinder:cap-start"
+        },
+        {
+          "vertices": [
+            96,
+            5,
+            4
+          ],
+          "featureId": "q016-cylinder:cap-start"
+        },
+        {
+          "vertices": [
+            96,
+            6,
+            5
+          ],
+          "featureId": "q016-cylinder:cap-start"
+        },
+        {
+          "vertices": [
+            96,
+            7,
+            6
+          ],
+          "featureId": "q016-cylinder:cap-start"
+        },
+        {
+          "vertices": [
+            96,
+            8,
+            7
+          ],
+          "featureId": "q016-cylinder:cap-start"
+        },
+        {
+          "vertices": [
+            96,
+            9,
+            8
+          ],
+          "featureId": "q016-cylinder:cap-start"
+        },
+        {
+          "vertices": [
+            96,
+            10,
+            9
+          ],
+          "featureId": "q016-cylinder:cap-start"
+        },
+        {
+          "vertices": [
+            96,
+            11,
+            10
+          ],
+          "featureId": "q016-cylinder:cap-start"
+        },
+        {
+          "vertices": [
+            96,
+            12,
+            11
+          ],
+          "featureId": "q016-cylinder:cap-start"
+        },
+        {
+          "vertices": [
+            96,
+            13,
+            12
+          ],
+          "featureId": "q016-cylinder:cap-start"
+        },
+        {
+          "vertices": [
+            96,
+            14,
+            13
+          ],
+          "featureId": "q016-cylinder:cap-start"
+        },
+        {
+          "vertices": [
+            96,
+            15,
+            14
+          ],
+          "featureId": "q016-cylinder:cap-start"
+        },
+        {
+          "vertices": [
+            96,
+            16,
+            15
+          ],
+          "featureId": "q016-cylinder:cap-start"
+        },
+        {
+          "vertices": [
+            96,
+            17,
+            16
+          ],
+          "featureId": "q016-cylinder:cap-start"
+        },
+        {
+          "vertices": [
+            96,
+            18,
+            17
+          ],
+          "featureId": "q016-cylinder:cap-start"
+        },
+        {
+          "vertices": [
+            96,
+            19,
+            18
+          ],
+          "featureId": "q016-cylinder:cap-start"
+        },
+        {
+          "vertices": [
+            96,
+            20,
+            19
+          ],
+          "featureId": "q016-cylinder:cap-start"
+        },
+        {
+          "vertices": [
+            96,
+            21,
+            20
+          ],
+          "featureId": "q016-cylinder:cap-start"
+        },
+        {
+          "vertices": [
+            96,
+            22,
+            21
+          ],
+          "featureId": "q016-cylinder:cap-start"
+        },
+        {
+          "vertices": [
+            96,
+            23,
+            22
+          ],
+          "featureId": "q016-cylinder:cap-start"
+        },
+        {
+          "vertices": [
+            96,
+            24,
+            23
+          ],
+          "featureId": "q016-cylinder:cap-start"
+        },
+        {
+          "vertices": [
+            96,
+            25,
+            24
+          ],
+          "featureId": "q016-cylinder:cap-start"
+        },
+        {
+          "vertices": [
+            96,
+            26,
+            25
+          ],
+          "featureId": "q016-cylinder:cap-start"
+        },
+        {
+          "vertices": [
+            96,
+            27,
+            26
+          ],
+          "featureId": "q016-cylinder:cap-start"
+        },
+        {
+          "vertices": [
+            96,
+            28,
+            27
+          ],
+          "featureId": "q016-cylinder:cap-start"
+        },
+        {
+          "vertices": [
+            96,
+            29,
+            28
+          ],
+          "featureId": "q016-cylinder:cap-start"
+        },
+        {
+          "vertices": [
+            96,
+            30,
+            29
+          ],
+          "featureId": "q016-cylinder:cap-start"
+        },
+        {
+          "vertices": [
+            96,
+            31,
+            30
+          ],
+          "featureId": "q016-cylinder:cap-start"
+        },
+        {
+          "vertices": [
+            96,
+            32,
+            31
+          ],
+          "featureId": "q016-cylinder:cap-start"
+        },
+        {
+          "vertices": [
+            96,
+            33,
+            32
+          ],
+          "featureId": "q016-cylinder:cap-start"
+        },
+        {
+          "vertices": [
+            96,
+            34,
+            33
+          ],
+          "featureId": "q016-cylinder:cap-start"
+        },
+        {
+          "vertices": [
+            96,
+            35,
+            34
+          ],
+          "featureId": "q016-cylinder:cap-start"
+        },
+        {
+          "vertices": [
+            96,
+            36,
+            35
+          ],
+          "featureId": "q016-cylinder:cap-start"
+        },
+        {
+          "vertices": [
+            96,
+            37,
+            36
+          ],
+          "featureId": "q016-cylinder:cap-start"
+        },
+        {
+          "vertices": [
+            96,
+            38,
+            37
+          ],
+          "featureId": "q016-cylinder:cap-start"
+        },
+        {
+          "vertices": [
+            96,
+            39,
+            38
+          ],
+          "featureId": "q016-cylinder:cap-start"
+        },
+        {
+          "vertices": [
+            96,
+            40,
+            39
+          ],
+          "featureId": "q016-cylinder:cap-start"
+        },
+        {
+          "vertices": [
+            96,
+            41,
+            40
+          ],
+          "featureId": "q016-cylinder:cap-start"
+        },
+        {
+          "vertices": [
+            96,
+            42,
+            41
+          ],
+          "featureId": "q016-cylinder:cap-start"
+        },
+        {
+          "vertices": [
+            96,
+            43,
+            42
+          ],
+          "featureId": "q016-cylinder:cap-start"
+        },
+        {
+          "vertices": [
+            96,
+            44,
+            43
+          ],
+          "featureId": "q016-cylinder:cap-start"
+        },
+        {
+          "vertices": [
+            96,
+            45,
+            44
+          ],
+          "featureId": "q016-cylinder:cap-start"
+        },
+        {
+          "vertices": [
+            96,
+            46,
+            45
+          ],
+          "featureId": "q016-cylinder:cap-start"
+        },
+        {
+          "vertices": [
+            96,
+            47,
+            46
+          ],
+          "featureId": "q016-cylinder:cap-start"
+        },
+        {
+          "vertices": [
+            96,
+            0,
+            47
+          ],
+          "featureId": "q016-cylinder:cap-start"
+        },
+        {
+          "vertices": [
+            97,
+            48,
+            49
+          ],
+          "featureId": "q016-cylinder:cap-end"
+        },
+        {
+          "vertices": [
+            97,
+            49,
+            50
+          ],
+          "featureId": "q016-cylinder:cap-end"
+        },
+        {
+          "vertices": [
+            97,
+            50,
+            51
+          ],
+          "featureId": "q016-cylinder:cap-end"
+        },
+        {
+          "vertices": [
+            97,
+            51,
+            52
+          ],
+          "featureId": "q016-cylinder:cap-end"
+        },
+        {
+          "vertices": [
+            97,
+            52,
+            53
+          ],
+          "featureId": "q016-cylinder:cap-end"
+        },
+        {
+          "vertices": [
+            97,
+            53,
+            54
+          ],
+          "featureId": "q016-cylinder:cap-end"
+        },
+        {
+          "vertices": [
+            97,
+            54,
+            55
+          ],
+          "featureId": "q016-cylinder:cap-end"
+        },
+        {
+          "vertices": [
+            97,
+            55,
+            56
+          ],
+          "featureId": "q016-cylinder:cap-end"
+        },
+        {
+          "vertices": [
+            97,
+            56,
+            57
+          ],
+          "featureId": "q016-cylinder:cap-end"
+        },
+        {
+          "vertices": [
+            97,
+            57,
+            58
+          ],
+          "featureId": "q016-cylinder:cap-end"
+        },
+        {
+          "vertices": [
+            97,
+            58,
+            59
+          ],
+          "featureId": "q016-cylinder:cap-end"
+        },
+        {
+          "vertices": [
+            97,
+            59,
+            60
+          ],
+          "featureId": "q016-cylinder:cap-end"
+        },
+        {
+          "vertices": [
+            97,
+            60,
+            61
+          ],
+          "featureId": "q016-cylinder:cap-end"
+        },
+        {
+          "vertices": [
+            97,
+            61,
+            62
+          ],
+          "featureId": "q016-cylinder:cap-end"
+        },
+        {
+          "vertices": [
+            97,
+            62,
+            63
+          ],
+          "featureId": "q016-cylinder:cap-end"
+        },
+        {
+          "vertices": [
+            97,
+            63,
+            64
+          ],
+          "featureId": "q016-cylinder:cap-end"
+        },
+        {
+          "vertices": [
+            97,
+            64,
+            65
+          ],
+          "featureId": "q016-cylinder:cap-end"
+        },
+        {
+          "vertices": [
+            97,
+            65,
+            66
+          ],
+          "featureId": "q016-cylinder:cap-end"
+        },
+        {
+          "vertices": [
+            97,
+            66,
+            67
+          ],
+          "featureId": "q016-cylinder:cap-end"
+        },
+        {
+          "vertices": [
+            97,
+            67,
+            68
+          ],
+          "featureId": "q016-cylinder:cap-end"
+        },
+        {
+          "vertices": [
+            97,
+            68,
+            69
+          ],
+          "featureId": "q016-cylinder:cap-end"
+        },
+        {
+          "vertices": [
+            97,
+            69,
+            70
+          ],
+          "featureId": "q016-cylinder:cap-end"
+        },
+        {
+          "vertices": [
+            97,
+            70,
+            71
+          ],
+          "featureId": "q016-cylinder:cap-end"
+        },
+        {
+          "vertices": [
+            97,
+            71,
+            72
+          ],
+          "featureId": "q016-cylinder:cap-end"
+        },
+        {
+          "vertices": [
+            97,
+            72,
+            73
+          ],
+          "featureId": "q016-cylinder:cap-end"
+        },
+        {
+          "vertices": [
+            97,
+            73,
+            74
+          ],
+          "featureId": "q016-cylinder:cap-end"
+        },
+        {
+          "vertices": [
+            97,
+            74,
+            75
+          ],
+          "featureId": "q016-cylinder:cap-end"
+        },
+        {
+          "vertices": [
+            97,
+            75,
+            76
+          ],
+          "featureId": "q016-cylinder:cap-end"
+        },
+        {
+          "vertices": [
+            97,
+            76,
+            77
+          ],
+          "featureId": "q016-cylinder:cap-end"
+        },
+        {
+          "vertices": [
+            97,
+            77,
+            78
+          ],
+          "featureId": "q016-cylinder:cap-end"
+        },
+        {
+          "vertices": [
+            97,
+            78,
+            79
+          ],
+          "featureId": "q016-cylinder:cap-end"
+        },
+        {
+          "vertices": [
+            97,
+            79,
+            80
+          ],
+          "featureId": "q016-cylinder:cap-end"
+        },
+        {
+          "vertices": [
+            97,
+            80,
+            81
+          ],
+          "featureId": "q016-cylinder:cap-end"
+        },
+        {
+          "vertices": [
+            97,
+            81,
+            82
+          ],
+          "featureId": "q016-cylinder:cap-end"
+        },
+        {
+          "vertices": [
+            97,
+            82,
+            83
+          ],
+          "featureId": "q016-cylinder:cap-end"
+        },
+        {
+          "vertices": [
+            97,
+            83,
+            84
+          ],
+          "featureId": "q016-cylinder:cap-end"
+        },
+        {
+          "vertices": [
+            97,
+            84,
+            85
+          ],
+          "featureId": "q016-cylinder:cap-end"
+        },
+        {
+          "vertices": [
+            97,
+            85,
+            86
+          ],
+          "featureId": "q016-cylinder:cap-end"
+        },
+        {
+          "vertices": [
+            97,
+            86,
+            87
+          ],
+          "featureId": "q016-cylinder:cap-end"
+        },
+        {
+          "vertices": [
+            97,
+            87,
+            88
+          ],
+          "featureId": "q016-cylinder:cap-end"
+        },
+        {
+          "vertices": [
+            97,
+            88,
+            89
+          ],
+          "featureId": "q016-cylinder:cap-end"
+        },
+        {
+          "vertices": [
+            97,
+            89,
+            90
+          ],
+          "featureId": "q016-cylinder:cap-end"
+        },
+        {
+          "vertices": [
+            97,
+            90,
+            91
+          ],
+          "featureId": "q016-cylinder:cap-end"
+        },
+        {
+          "vertices": [
+            97,
+            91,
+            92
+          ],
+          "featureId": "q016-cylinder:cap-end"
+        },
+        {
+          "vertices": [
+            97,
+            92,
+            93
+          ],
+          "featureId": "q016-cylinder:cap-end"
+        },
+        {
+          "vertices": [
+            97,
+            93,
+            94
+          ],
+          "featureId": "q016-cylinder:cap-end"
+        },
+        {
+          "vertices": [
+            97,
+            94,
+            95
+          ],
+          "featureId": "q016-cylinder:cap-end"
+        },
+        {
+          "vertices": [
+            97,
+            95,
+            48
+          ],
+          "featureId": "q016-cylinder:cap-end"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "schema_version": "1.0",
+  "unit": "mm",
+  "drawing": {
+    "grid_mm": 5
+  },
+  "coordinate_system": {
+    "handedness": "right",
+    "front_view_direction": "+X",
+    "top_view_direction": "-Y",
+    "left_view_direction": "+Z"
+  }
+}

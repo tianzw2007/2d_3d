@@ -1,0 +1,83 @@
+{
+  "schema_version": "1.0",
+  "question_id": "Q203",
+  "highlight_groups": [
+    {
+      "id": "hg-front",
+      "label": "front 投影",
+      "feature_id": "q203-solid",
+      "view": "front",
+      "entity_ids": [
+        "F-V001",
+        "F-V002",
+        "F-V003",
+        "F-V004",
+        "F-H005"
+      ],
+      "model_node_ids": [
+        "q203-body:x-",
+        "q203-body:x+",
+        "q203-body:side-0",
+        "q203-body:side-1",
+        "q203-body:side-2",
+        "q203-body:side-3",
+        "q203-body:side-4",
+        "q203-body:side-5",
+        "q203-body:side-6"
+      ]
+    },
+    {
+      "id": "hg-top",
+      "label": "top 投影",
+      "feature_id": "q203-solid",
+      "view": "top",
+      "entity_ids": [
+        "T-V001",
+        "T-V002",
+        "T-V003",
+        "T-V004",
+        "T-V005",
+        "T-V006",
+        "T-V007"
+      ],
+      "model_node_ids": [
+        "q203-body:x-",
+        "q203-body:x+",
+        "q203-body:side-0",
+        "q203-body:side-1",
+        "q203-body:side-2",
+        "q203-body:side-3",
+        "q203-body:side-4",
+        "q203-body:side-5",
+        "q203-body:side-6"
+      ]
+    },
+    {
+      "id": "hg-left",
+      "label": "left 投影",
+      "feature_id": "q203-solid",
+      "view": "left",
+      "entity_ids": [
+        "L-V001",
+        "L-V002",
+        "L-V003",
+        "L-V004",
+        "L-V005",
+        "L-V006",
+        "L-V007",
+        "L-C01"
+      ],
+      "model_node_ids": [
+        "q203-body:x-",
+        "q203-body:x+",
+        "q203-body:side-0",
+        "q203-body:side-1",
+        "q203-body:side-2",
+        "q203-body:side-3",
+        "q203-body:side-4",
+        "q203-body:side-5",
+        "q203-body:side-6"
+      ]
+    }
+  ]
+}

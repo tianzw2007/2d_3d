@@ -1,0 +1,48 @@
+{
+  "schema_version": "1.0",
+  "question_id": "Q207",
+  "highlight_groups": [
+    {
+      "id": "hg-front",
+      "label": "front 投影",
+      "feature_id": "q207-solid",
+      "view": "front",
+      "entity_ids": [
+        "F-V01",
+        "F-C01",
+        "F-C02"
+      ],
+      "model_node_ids": [
+        "q207-sphere:surface"
+      ]
+    },
+    {
+      "id": "hg-top",
+      "label": "top 投影",
+      "feature_id": "q207-solid",
+      "view": "top",
+      "entity_ids": [
+        "T-V01",
+        "T-C01",
+        "T-C02"
+      ],
+      "model_node_ids": [
+        "q207-sphere:surface"
+      ]
+    },
+    {
+      "id": "hg-left",
+      "label": "left 投影",
+      "feature_id": "q207-solid",
+      "view": "left",
+      "entity_ids": [
+        "L-V01",
+        "L-C01",
+        "L-C02"
+      ],
+      "model_node_ids": [
+        "q207-sphere:surface"
+      ]
+    }
+  ]
+}

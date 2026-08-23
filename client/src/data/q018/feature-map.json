@@ -1,0 +1,31 @@
+{
+  "schema_version": "1.0",
+  "question_id": "Q018",
+  "features": [
+    {
+      "feature_id": "q018-solid",
+      "label": "题目实体",
+      "model_node_ids": [
+        "q018-sphere:surface"
+      ],
+      "view_entities": {
+        "front": [
+          "F-V01",
+          "F-C01",
+          "F-C02"
+        ],
+        "top": [
+          "T-V01",
+          "T-C01",
+          "T-C02"
+        ],
+        "left": [
+          "L-V01",
+          "L-C01",
+          "L-C02"
+        ]
+      },
+      "teaching_note": "三维实体与三视图由同一 scene.v1 场景生成。"
+    }
+  ]
+}

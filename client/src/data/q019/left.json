@@ -1,0 +1,129 @@
+{
+  "schema_version": "2.0",
+  "question_id": "Q019",
+  "view": "left",
+  "role": "target_answer",
+  "coordinate_axes": {
+    "u": "X",
+    "v": "Y"
+  },
+  "view_direction": "+Z",
+  "bounds_mm": {
+    "min_x": -37,
+    "min_y": -25,
+    "max_x": 37,
+    "max_y": 79
+  },
+  "entities": [
+    {
+      "id": "L-V01",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        -14,
+        0
+      ],
+      "end": [
+        14,
+        0
+      ],
+      "feature_id": "q019-half-ring:end-start",
+      "label": "底边",
+      "score_weight": 15
+    },
+    {
+      "id": "L-V02",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        -14,
+        0
+      ],
+      "end": [
+        -14,
+        42
+      ],
+      "feature_id": "q019-half-ring:surface",
+      "label": "左轮廓",
+      "score_weight": 15
+    },
+    {
+      "id": "L-V03",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        14,
+        0
+      ],
+      "end": [
+        14,
+        42
+      ],
+      "feature_id": "q019-half-ring:surface",
+      "label": "右轮廓",
+      "score_weight": 14
+    },
+    {
+      "id": "L-A01",
+      "type": "arc",
+      "line_type": "visible",
+      "center": [
+        0,
+        42
+      ],
+      "radius": 14,
+      "start_angle_deg": 0,
+      "end_angle_deg": 180,
+      "feature_id": "q019-half-ring:surface",
+      "label": "上部可见圆弧",
+      "score_weight": 14
+    },
+    {
+      "id": "L-A02",
+      "type": "arc",
+      "line_type": "hidden",
+      "center": [
+        0,
+        42
+      ],
+      "radius": 14,
+      "start_angle_deg": 180,
+      "end_angle_deg": 360,
+      "feature_id": "q019-half-ring:surface",
+      "label": "下部不可见圆弧",
+      "score_weight": 14
+    },
+    {
+      "id": "L-C01",
+      "type": "line",
+      "line_type": "center",
+      "start": [
+        -22,
+        42
+      ],
+      "end": [
+        22,
+        42
+      ],
+      "feature_id": "q019-half-ring:surface",
+      "label": "圆心水平中心线",
+      "score_weight": 14
+    },
+    {
+      "id": "L-C02",
+      "type": "line",
+      "line_type": "center",
+      "start": [
+        0,
+        -8
+      ],
+      "end": [
+        0,
+        64
+      ],
+      "feature_id": "q019-half-ring:surface",
+      "label": "对称中心线",
+      "score_weight": 14
+    }
+  ]
+}

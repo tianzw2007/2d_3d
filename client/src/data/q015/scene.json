@@ -1,0 +1,22 @@
+{
+  "schema_version": "scene.v1",
+  "nodes": [
+    {
+      "id": "q015-pyramid",
+      "primitive": {
+        "type": "pyramid",
+        "length": 70,
+        "radius": 40,
+        "sides": 3,
+        "phase_deg": 0
+      },
+      "transform": {
+        "rotationDeg": [
+          90,
+          0,
+          -90
+        ]
+      }
+    }
+  ]
+}

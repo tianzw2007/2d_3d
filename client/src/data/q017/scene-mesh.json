@@ -1,0 +1,1078 @@
+{
+  "schema_version": "scene-mesh.v1",
+  "meshes": [
+    {
+      "id": "q017-cone",
+      "vertices": [
+        [
+          -2.7554552980815448e-15,
+          0,
+          -45
+        ],
+        [
+          -35,
+          0,
+          45
+        ],
+        [
+          -34.700570148083365,
+          4.5684167277018055,
+          45
+        ],
+        [
+          -33.80740392011739,
+          9.058666578588227,
+          45
+        ],
+        [
+          -32.335783637895034,
+          13.393920132778142,
+          45
+        ],
+        [
+          -30.31088913245535,
+          17.499999999999996,
+          45
+        ],
+        [
+          -27.76736691019323,
+          21.306650015305223,
+          45
+        ],
+        [
+          -24.74873734152916,
+          24.74873734152916,
+          45
+        ],
+        [
+          -21.30665001530522,
+          27.767366910193232,
+          45
+        ],
+        [
+          -17.5,
+          30.31088913245535,
+          45
+        ],
+        [
+          -13.39392013277814,
+          32.335783637895034,
+          45
+        ],
+        [
+          -9.058666578588223,
+          33.80740392011739,
+          45
+        ],
+        [
+          -4.568416727701807,
+          34.700570148083365,
+          45
+        ],
+        [
+          6.123233995736765e-16,
+          35,
+          45
+        ],
+        [
+          4.568416727701809,
+          34.700570148083365,
+          45
+        ],
+        [
+          9.058666578588225,
+          33.80740392011739,
+          45
+        ],
+        [
+          13.393920132778137,
+          32.33578363789504,
+          45
+        ],
+        [
+          17.499999999999996,
+          30.310889132455355,
+          45
+        ],
+        [
+          21.306650015305227,
+          27.767366910193232,
+          45
+        ],
+        [
+          24.748737341529164,
+          24.748737341529164,
+          45
+        ],
+        [
+          27.767366910193232,
+          21.30665001530523,
+          45
+        ],
+        [
+          30.310889132455358,
+          17.499999999999996,
+          45
+        ],
+        [
+          32.335783637895034,
+          13.393920132778145,
+          45
+        ],
+        [
+          33.80740392011739,
+          9.058666578588236,
+          45
+        ],
+        [
+          34.700570148083365,
+          4.56841672770182,
+          45
+        ],
+        [
+          35,
+          4.2862637970157365e-15,
+          45
+        ],
+        [
+          34.700570148083365,
+          -4.568416727701812,
+          45
+        ],
+        [
+          33.80740392011739,
+          -9.058666578588229,
+          45
+        ],
+        [
+          32.33578363789504,
+          -13.393920132778138,
+          45
+        ],
+        [
+          30.31088913245536,
+          -17.49999999999999,
+          45
+        ],
+        [
+          27.767366910193235,
+          -21.306650015305223,
+          45
+        ],
+        [
+          24.748737341529182,
+          -24.74873734152915,
+          45
+        ],
+        [
+          21.306650015305234,
+          -27.767366910193225,
+          45
+        ],
+        [
+          17.500000000000018,
+          -30.310889132455348,
+          45
+        ],
+        [
+          13.393920132778137,
+          -32.33578363789504,
+          45
+        ],
+        [
+          9.058666578588225,
+          -33.80740392011739,
+          45
+        ],
+        [
+          4.56841672770181,
+          -34.700570148083365,
+          45
+        ],
+        [
+          9.184850993605149e-15,
+          -35,
+          45
+        ],
+        [
+          -4.568416727701791,
+          -34.700570148083365,
+          45
+        ],
+        [
+          -9.058666578588207,
+          -33.807403920117395,
+          45
+        ],
+        [
+          -13.393920132778117,
+          -32.33578363789504,
+          45
+        ],
+        [
+          -17.5,
+          -30.31088913245535,
+          45
+        ],
+        [
+          -21.30665001530519,
+          -27.76736691019325,
+          45
+        ],
+        [
+          -24.748737341529154,
+          -24.748737341529168,
+          45
+        ],
+        [
+          -27.76736691019322,
+          -21.30665001530523,
+          45
+        ],
+        [
+          -30.31088913245534,
+          -17.500000000000014,
+          45
+        ],
+        [
+          -32.33578363789504,
+          -13.393920132778135,
+          45
+        ],
+        [
+          -33.80740392011738,
+          -9.058666578588255,
+          45
+        ],
+        [
+          -34.700570148083365,
+          -4.568416727701809,
+          45
+        ],
+        [
+          2.7554552980815448e-15,
+          0,
+          45
+        ]
+      ],
+      "faces": [
+        {
+          "vertices": [
+            0,
+            1,
+            2
+          ],
+          "featureId": "q017-cone:surface",
+          "smoothGroup": "q017-cone:revolved-surface"
+        },
+        {
+          "vertices": [
+            0,
+            2,
+            3
+          ],
+          "featureId": "q017-cone:surface",
+          "smoothGroup": "q017-cone:revolved-surface"
+        },
+        {
+          "vertices": [
+            0,
+            3,
+            4
+          ],
+          "featureId": "q017-cone:surface",
+          "smoothGroup": "q017-cone:revolved-surface"
+        },
+        {
+          "vertices": [
+            0,
+            4,
+            5
+          ],
+          "featureId": "q017-cone:surface",
+          "smoothGroup": "q017-cone:revolved-surface"
+        },
+        {
+          "vertices": [
+            0,
+            5,
+            6
+          ],
+          "featureId": "q017-cone:surface",
+          "smoothGroup": "q017-cone:revolved-surface"
+        },
+        {
+          "vertices": [
+            0,
+            6,
+            7
+          ],
+          "featureId": "q017-cone:surface",
+          "smoothGroup": "q017-cone:revolved-surface"
+        },
+        {
+          "vertices": [
+            0,
+            7,
+            8
+          ],
+          "featureId": "q017-cone:surface",
+          "smoothGroup": "q017-cone:revolved-surface"
+        },
+        {
+          "vertices": [
+            0,
+            8,
+            9
+          ],
+          "featureId": "q017-cone:surface",
+          "smoothGroup": "q017-cone:revolved-surface"
+        },
+        {
+          "vertices": [
+            0,
+            9,
+            10
+          ],
+          "featureId": "q017-cone:surface",
+          "smoothGroup": "q017-cone:revolved-surface"
+        },
+        {
+          "vertices": [
+            0,
+            10,
+            11
+          ],
+          "featureId": "q017-cone:surface",
+          "smoothGroup": "q017-cone:revolved-surface"
+        },
+        {
+          "vertices": [
+            0,
+            11,
+            12
+          ],
+          "featureId": "q017-cone:surface",
+          "smoothGroup": "q017-cone:revolved-surface"
+        },
+        {
+          "vertices": [
+            0,
+            12,
+            13
+          ],
+          "featureId": "q017-cone:surface",
+          "smoothGroup": "q017-cone:revolved-surface"
+        },
+        {
+          "vertices": [
+            0,
+            13,
+            14
+          ],
+          "featureId": "q017-cone:surface",
+          "smoothGroup": "q017-cone:revolved-surface"
+        },
+        {
+          "vertices": [
+            0,
+            14,
+            15
+          ],
+          "featureId": "q017-cone:surface",
+          "smoothGroup": "q017-cone:revolved-surface"
+        },
+        {
+          "vertices": [
+            0,
+            15,
+            16
+          ],
+          "featureId": "q017-cone:surface",
+          "smoothGroup": "q017-cone:revolved-surface"
+        },
+        {
+          "vertices": [
+            0,
+            16,
+            17
+          ],
+          "featureId": "q017-cone:surface",
+          "smoothGroup": "q017-cone:revolved-surface"
+        },
+        {
+          "vertices": [
+            0,
+            17,
+            18
+          ],
+          "featureId": "q017-cone:surface",
+          "smoothGroup": "q017-cone:revolved-surface"
+        },
+        {
+          "vertices": [
+            0,
+            18,
+            19
+          ],
+          "featureId": "q017-cone:surface",
+          "smoothGroup": "q017-cone:revolved-surface"
+        },
+        {
+          "vertices": [
+            0,
+            19,
+            20
+          ],
+          "featureId": "q017-cone:surface",
+          "smoothGroup": "q017-cone:revolved-surface"
+        },
+        {
+          "vertices": [
+            0,
+            20,
+            21
+          ],
+          "featureId": "q017-cone:surface",
+          "smoothGroup": "q017-cone:revolved-surface"
+        },
+        {
+          "vertices": [
+            0,
+            21,
+            22
+          ],
+          "featureId": "q017-cone:surface",
+          "smoothGroup": "q017-cone:revolved-surface"
+        },
+        {
+          "vertices": [
+            0,
+            22,
+            23
+          ],
+          "featureId": "q017-cone:surface",
+          "smoothGroup": "q017-cone:revolved-surface"
+        },
+        {
+          "vertices": [
+            0,
+            23,
+            24
+          ],
+          "featureId": "q017-cone:surface",
+          "smoothGroup": "q017-cone:revolved-surface"
+        },
+        {
+          "vertices": [
+            0,
+            24,
+            25
+          ],
+          "featureId": "q017-cone:surface",
+          "smoothGroup": "q017-cone:revolved-surface"
+        },
+        {
+          "vertices": [
+            0,
+            25,
+            26
+          ],
+          "featureId": "q017-cone:surface",
+          "smoothGroup": "q017-cone:revolved-surface"
+        },
+        {
+          "vertices": [
+            0,
+            26,
+            27
+          ],
+          "featureId": "q017-cone:surface",
+          "smoothGroup": "q017-cone:revolved-surface"
+        },
+        {
+          "vertices": [
+            0,
+            27,
+            28
+          ],
+          "featureId": "q017-cone:surface",
+          "smoothGroup": "q017-cone:revolved-surface"
+        },
+        {
+          "vertices": [
+            0,
+            28,
+            29
+          ],
+          "featureId": "q017-cone:surface",
+          "smoothGroup": "q017-cone:revolved-surface"
+        },
+        {
+          "vertices": [
+            0,
+            29,
+            30
+          ],
+          "featureId": "q017-cone:surface",
+          "smoothGroup": "q017-cone:revolved-surface"
+        },
+        {
+          "vertices": [
+            0,
+            30,
+            31
+          ],
+          "featureId": "q017-cone:surface",
+          "smoothGroup": "q017-cone:revolved-surface"
+        },
+        {
+          "vertices": [
+            0,
+            31,
+            32
+          ],
+          "featureId": "q017-cone:surface",
+          "smoothGroup": "q017-cone:revolved-surface"
+        },
+        {
+          "vertices": [
+            0,
+            32,
+            33
+          ],
+          "featureId": "q017-cone:surface",
+          "smoothGroup": "q017-cone:revolved-surface"
+        },
+        {
+          "vertices": [
+            0,
+            33,
+            34
+          ],
+          "featureId": "q017-cone:surface",
+          "smoothGroup": "q017-cone:revolved-surface"
+        },
+        {
+          "vertices": [
+            0,
+            34,
+            35
+          ],
+          "featureId": "q017-cone:surface",
+          "smoothGroup": "q017-cone:revolved-surface"
+        },
+        {
+          "vertices": [
+            0,
+            35,
+            36
+          ],
+          "featureId": "q017-cone:surface",
+          "smoothGroup": "q017-cone:revolved-surface"
+        },
+        {
+          "vertices": [
+            0,
+            36,
+            37
+          ],
+          "featureId": "q017-cone:surface",
+          "smoothGroup": "q017-cone:revolved-surface"
+        },
+        {
+          "vertices": [
+            0,
+            37,
+            38
+          ],
+          "featureId": "q017-cone:surface",
+          "smoothGroup": "q017-cone:revolved-surface"
+        },
+        {
+          "vertices": [
+            0,
+            38,
+            39
+          ],
+          "featureId": "q017-cone:surface",
+          "smoothGroup": "q017-cone:revolved-surface"
+        },
+        {
+          "vertices": [
+            0,
+            39,
+            40
+          ],
+          "featureId": "q017-cone:surface",
+          "smoothGroup": "q017-cone:revolved-surface"
+        },
+        {
+          "vertices": [
+            0,
+            40,
+            41
+          ],
+          "featureId": "q017-cone:surface",
+          "smoothGroup": "q017-cone:revolved-surface"
+        },
+        {
+          "vertices": [
+            0,
+            41,
+            42
+          ],
+          "featureId": "q017-cone:surface",
+          "smoothGroup": "q017-cone:revolved-surface"
+        },
+        {
+          "vertices": [
+            0,
+            42,
+            43
+          ],
+          "featureId": "q017-cone:surface",
+          "smoothGroup": "q017-cone:revolved-surface"
+        },
+        {
+          "vertices": [
+            0,
+            43,
+            44
+          ],
+          "featureId": "q017-cone:surface",
+          "smoothGroup": "q017-cone:revolved-surface"
+        },
+        {
+          "vertices": [
+            0,
+            44,
+            45
+          ],
+          "featureId": "q017-cone:surface",
+          "smoothGroup": "q017-cone:revolved-surface"
+        },
+        {
+          "vertices": [
+            0,
+            45,
+            46
+          ],
+          "featureId": "q017-cone:surface",
+          "smoothGroup": "q017-cone:revolved-surface"
+        },
+        {
+          "vertices": [
+            0,
+            46,
+            47
+          ],
+          "featureId": "q017-cone:surface",
+          "smoothGroup": "q017-cone:revolved-surface"
+        },
+        {
+          "vertices": [
+            0,
+            47,
+            48
+          ],
+          "featureId": "q017-cone:surface",
+          "smoothGroup": "q017-cone:revolved-surface"
+        },
+        {
+          "vertices": [
+            0,
+            48,
+            1
+          ],
+          "featureId": "q017-cone:surface",
+          "smoothGroup": "q017-cone:revolved-surface"
+        },
+        {
+          "vertices": [
+            49,
+            1,
+            2
+          ],
+          "featureId": "q017-cone:cap-end"
+        },
+        {
+          "vertices": [
+            49,
+            2,
+            3
+          ],
+          "featureId": "q017-cone:cap-end"
+        },
+        {
+          "vertices": [
+            49,
+            3,
+            4
+          ],
+          "featureId": "q017-cone:cap-end"
+        },
+        {
+          "vertices": [
+            49,
+            4,
+            5
+          ],
+          "featureId": "q017-cone:cap-end"
+        },
+        {
+          "vertices": [
+            49,
+            5,
+            6
+          ],
+          "featureId": "q017-cone:cap-end"
+        },
+        {
+          "vertices": [
+            49,
+            6,
+            7
+          ],
+          "featureId": "q017-cone:cap-end"
+        },
+        {
+          "vertices": [
+            49,
+            7,
+            8
+          ],
+          "featureId": "q017-cone:cap-end"
+        },
+        {
+          "vertices": [
+            49,
+            8,
+            9
+          ],
+          "featureId": "q017-cone:cap-end"
+        },
+        {
+          "vertices": [
+            49,
+            9,
+            10
+          ],
+          "featureId": "q017-cone:cap-end"
+        },
+        {
+          "vertices": [
+            49,
+            10,
+            11
+          ],
+          "featureId": "q017-cone:cap-end"
+        },
+        {
+          "vertices": [
+            49,
+            11,
+            12
+          ],
+          "featureId": "q017-cone:cap-end"
+        },
+        {
+          "vertices": [
+            49,
+            12,
+            13
+          ],
+          "featureId": "q017-cone:cap-end"
+        },
+        {
+          "vertices": [
+            49,
+            13,
+            14
+          ],
+          "featureId": "q017-cone:cap-end"
+        },
+        {
+          "vertices": [
+            49,
+            14,
+            15
+          ],
+          "featureId": "q017-cone:cap-end"
+        },
+        {
+          "vertices": [
+            49,
+            15,
+            16
+          ],
+          "featureId": "q017-cone:cap-end"
+        },
+        {
+          "vertices": [
+            49,
+            16,
+            17
+          ],
+          "featureId": "q017-cone:cap-end"
+        },
+        {
+          "vertices": [
+            49,
+            17,
+            18
+          ],
+          "featureId": "q017-cone:cap-end"
+        },
+        {
+          "vertices": [
+            49,
+            18,
+            19
+          ],
+          "featureId": "q017-cone:cap-end"
+        },
+        {
+          "vertices": [
+            49,
+            19,
+            20
+          ],
+          "featureId": "q017-cone:cap-end"
+        },
+        {
+          "vertices": [
+            49,
+            20,
+            21
+          ],
+          "featureId": "q017-cone:cap-end"
+        },
+        {
+          "vertices": [
+            49,
+            21,
+            22
+          ],
+          "featureId": "q017-cone:cap-end"
+        },
+        {
+          "vertices": [
+            49,
+            22,
+            23
+          ],
+          "featureId": "q017-cone:cap-end"
+        },
+        {
+          "vertices": [
+            49,
+            23,
+            24
+          ],
+          "featureId": "q017-cone:cap-end"
+        },
+        {
+          "vertices": [
+            49,
+            24,
+            25
+          ],
+          "featureId": "q017-cone:cap-end"
+        },
+        {
+          "vertices": [
+            49,
+            25,
+            26
+          ],
+          "featureId": "q017-cone:cap-end"
+        },
+        {
+          "vertices": [
+            49,
+            26,
+            27
+          ],
+          "featureId": "q017-cone:cap-end"
+        },
+        {
+          "vertices": [
+            49,
+            27,
+            28
+          ],
+          "featureId": "q017-cone:cap-end"
+        },
+        {
+          "vertices": [
+            49,
+            28,
+            29
+          ],
+          "featureId": "q017-cone:cap-end"
+        },
+        {
+          "vertices": [
+            49,
+            29,
+            30
+          ],
+          "featureId": "q017-cone:cap-end"
+        },
+        {
+          "vertices": [
+            49,
+            30,
+            31
+          ],
+          "featureId": "q017-cone:cap-end"
+        },
+        {
+          "vertices": [
+            49,
+            31,
+            32
+          ],
+          "featureId": "q017-cone:cap-end"
+        },
+        {
+          "vertices": [
+            49,
+            32,
+            33
+          ],
+          "featureId": "q017-cone:cap-end"
+        },
+        {
+          "vertices": [
+            49,
+            33,
+            34
+          ],
+          "featureId": "q017-cone:cap-end"
+        },
+        {
+          "vertices": [
+            49,
+            34,
+            35
+          ],
+          "featureId": "q017-cone:cap-end"
+        },
+        {
+          "vertices": [
+            49,
+            35,
+            36
+          ],
+          "featureId": "q017-cone:cap-end"
+        },
+        {
+          "vertices": [
+            49,
+            36,
+            37
+          ],
+          "featureId": "q017-cone:cap-end"
+        },
+        {
+          "vertices": [
+            49,
+            37,
+            38
+          ],
+          "featureId": "q017-cone:cap-end"
+        },
+        {
+          "vertices": [
+            49,
+            38,
+            39
+          ],
+          "featureId": "q017-cone:cap-end"
+        },
+        {
+          "vertices": [
+            49,
+            39,
+            40
+          ],
+          "featureId": "q017-cone:cap-end"
+        },
+        {
+          "vertices": [
+            49,
+            40,
+            41
+          ],
+          "featureId": "q017-cone:cap-end"
+        },
+        {
+          "vertices": [
+            49,
+            41,
+            42
+          ],
+          "featureId": "q017-cone:cap-end"
+        },
+        {
+          "vertices": [
+            49,
+            42,
+            43
+          ],
+          "featureId": "q017-cone:cap-end"
+        },
+        {
+          "vertices": [
+            49,
+            43,
+            44
+          ],
+          "featureId": "q017-cone:cap-end"
+        },
+        {
+          "vertices": [
+            49,
+            44,
+            45
+          ],
+          "featureId": "q017-cone:cap-end"
+        },
+        {
+          "vertices": [
+            49,
+            45,
+            46
+          ],
+          "featureId": "q017-cone:cap-end"
+        },
+        {
+          "vertices": [
+            49,
+            46,
+            47
+          ],
+          "featureId": "q017-cone:cap-end"
+        },
+        {
+          "vertices": [
+            49,
+            47,
+            48
+          ],
+          "featureId": "q017-cone:cap-end"
+        },
+        {
+          "vertices": [
+            49,
+            48,
+            1
+          ],
+          "featureId": "q017-cone:cap-end"
+        }
+      ]
+    }
+  ]
+}

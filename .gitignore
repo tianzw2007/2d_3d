@@ -1,0 +1,11 @@
+node_modules/
+.python-packages/
+__pycache__/
+tmp/
+output/
+dist/
+.env
+*.local
+.DS_Store
+npm-debug.log*
+server-runtime*.log

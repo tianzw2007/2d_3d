@@ -1,0 +1,37 @@
+{
+  "schema_version": "1.0",
+  "question_id": "Q016",
+  "features": [
+    {
+      "feature_id": "q016-solid",
+      "label": "题目实体",
+      "model_node_ids": [
+        "q016-cylinder:surface",
+        "q016-cylinder:cap-start",
+        "q016-cylinder:cap-end"
+      ],
+      "view_entities": {
+        "front": [
+          "F-V001",
+          "F-V002",
+          "F-V003",
+          "F-V004",
+          "F-C01"
+        ],
+        "top": [
+          "T-V001",
+          "T-V002",
+          "T-V003",
+          "T-V004",
+          "T-C01"
+        ],
+        "left": [
+          "L-V01",
+          "L-C01",
+          "L-C02"
+        ]
+      },
+      "teaching_note": "三维实体与三视图由同一 scene.v1 场景生成。"
+    }
+  ]
+}

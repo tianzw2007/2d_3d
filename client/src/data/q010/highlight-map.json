@@ -1,0 +1,87 @@
+{
+  "schema_version": "1.0",
+  "question_id": "Q010",
+  "highlight_groups": [
+    {
+      "id": "hg-q010-front-feature-block",
+      "label": "长方体",
+      "feature_id": "feature-block",
+      "view": "front",
+      "entity_ids": [
+        "F-V01",
+        "F-V02",
+        "F-V03",
+        "F-V04"
+      ],
+      "model_node_ids": [
+        "block"
+      ]
+    },
+    {
+      "id": "hg-q010-front-feature-cut",
+      "label": "切角斜面",
+      "feature_id": "feature-cut",
+      "view": "front",
+      "entity_ids": [
+        "F-H01"
+      ],
+      "model_node_ids": [
+        "cut_face"
+      ]
+    },
+    {
+      "id": "hg-q010-top-feature-block",
+      "label": "长方体",
+      "feature_id": "feature-block",
+      "view": "top",
+      "entity_ids": [
+        "T-V01",
+        "T-V02",
+        "T-V03",
+        "T-V04"
+      ],
+      "model_node_ids": [
+        "block"
+      ]
+    },
+    {
+      "id": "hg-q010-top-feature-cut",
+      "label": "切角斜面",
+      "feature_id": "feature-cut",
+      "view": "top",
+      "entity_ids": [
+        "T-V05"
+      ],
+      "model_node_ids": [
+        "cut_face"
+      ]
+    },
+    {
+      "id": "hg-q010-left-feature-block",
+      "label": "长方体",
+      "feature_id": "feature-block",
+      "view": "left",
+      "entity_ids": [
+        "L-V01",
+        "L-V02",
+        "L-V03",
+        "L-V04"
+      ],
+      "model_node_ids": [
+        "block"
+      ]
+    },
+    {
+      "id": "hg-q010-left-feature-cut",
+      "label": "切角斜面",
+      "feature_id": "feature-cut",
+      "view": "left",
+      "entity_ids": [
+        "L-V05"
+      ],
+      "model_node_ids": [
+        "cut_face"
+      ]
+    }
+  ]
+}

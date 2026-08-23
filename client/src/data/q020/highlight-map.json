@@ -1,0 +1,128 @@
+{
+  "schema_version": "1.0",
+  "question_id": "Q020",
+  "highlight_groups": [
+    {
+      "id": "hg-q020-front-q020-body-cap-start",
+      "label": "起始端面",
+      "feature_id": "q020-body:cap-start",
+      "view": "front",
+      "entity_ids": [
+        "F-V001"
+      ],
+      "model_node_ids": [
+        "q020-body:cap-start"
+      ]
+    },
+    {
+      "id": "hg-q020-front-q020-body-outer",
+      "label": "外轮廓面",
+      "feature_id": "q020-body:outer",
+      "view": "front",
+      "entity_ids": [
+        "P-001",
+        "P-002"
+      ],
+      "model_node_ids": [
+        "q020-body:outer"
+      ]
+    },
+    {
+      "id": "hg-q020-front-q020-body-flange",
+      "label": "凸缘面",
+      "feature_id": "q020-body:flange",
+      "view": "front",
+      "entity_ids": [
+        "P-003"
+      ],
+      "model_node_ids": [
+        "q020-body:flange"
+      ]
+    },
+    {
+      "id": "hg-q020-front-q020-body-cap-end",
+      "label": "终止端面",
+      "feature_id": "q020-body:cap-end",
+      "view": "front",
+      "entity_ids": [
+        "F-V029"
+      ],
+      "model_node_ids": [
+        "q020-body:cap-end"
+      ]
+    },
+    {
+      "id": "hg-q020-top-q020-body-outer",
+      "label": "外轮廓面",
+      "feature_id": "q020-body:outer",
+      "view": "top",
+      "entity_ids": [
+        "P-001",
+        "P-002"
+      ],
+      "model_node_ids": [
+        "q020-body:outer"
+      ]
+    },
+    {
+      "id": "hg-q020-top-q020-body-cap-start",
+      "label": "起始端面",
+      "feature_id": "q020-body:cap-start",
+      "view": "top",
+      "entity_ids": [
+        "T-V002"
+      ],
+      "model_node_ids": [
+        "q020-body:cap-start"
+      ]
+    },
+    {
+      "id": "hg-q020-top-q020-body-flange",
+      "label": "凸缘面",
+      "feature_id": "q020-body:flange",
+      "view": "top",
+      "entity_ids": [
+        "P-003"
+      ],
+      "model_node_ids": [
+        "q020-body:flange"
+      ]
+    },
+    {
+      "id": "hg-q020-top-q020-body-cap-end",
+      "label": "终止端面",
+      "feature_id": "q020-body:cap-end",
+      "view": "top",
+      "entity_ids": [
+        "T-V030"
+      ],
+      "model_node_ids": [
+        "q020-body:cap-end"
+      ]
+    },
+    {
+      "id": "hg-q020-left-q020-body-flange",
+      "label": "凸缘面",
+      "feature_id": "q020-body:flange",
+      "view": "left",
+      "entity_ids": [
+        "L-V01"
+      ],
+      "model_node_ids": [
+        "q020-body:flange"
+      ]
+    },
+    {
+      "id": "hg-q020-left-q020-body-cap-start",
+      "label": "起始端面",
+      "feature_id": "q020-body:cap-start",
+      "view": "left",
+      "entity_ids": [
+        "L-V02"
+      ],
+      "model_node_ids": [
+        "q020-body:cap-start"
+      ]
+    }
+  ]
+}

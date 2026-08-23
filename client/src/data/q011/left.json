@@ -1,0 +1,45 @@
+{
+  "schema_version": "1.0",
+  "question_id": "Q011",
+  "view": "left",
+  "role": "target_answer",
+  "coordinate_axes": {
+    "u": "X",
+    "v": "Y"
+  },
+  "view_direction": "-Z",
+  "bounds_mm": {
+    "min_x": -40,
+    "min_y": -35,
+    "max_x": 40,
+    "max_y": 35
+  },
+  "entities": [
+    {
+      "id": "L-V01",
+      "type": "circle",
+      "line_type": "visible",
+      "center": [
+        0,
+        0
+      ],
+      "radius": 25,
+      "feature_id": "feature-cylinder",
+      "label": "圆柱外圆",
+      "score_weight": 60
+    },
+    {
+      "id": "L-V02",
+      "type": "circle",
+      "line_type": "visible",
+      "center": [
+        0,
+        0
+      ],
+      "radius": 15,
+      "feature_id": "feature-cone",
+      "label": "圆锥底面圆",
+      "score_weight": 40
+    }
+  ]
+}

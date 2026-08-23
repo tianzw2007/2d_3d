@@ -1,0 +1,33 @@
+{
+  "schema_version": "1.0",
+  "question_id": "Q012",
+  "hints": [
+    {
+      "level": 1,
+      "title": "先画矩形轮廓",
+      "text": "从俯视图读取长度，从主视图读取高度，先画出左视图的矩形轮廓。",
+      "highlight_features": [
+        "feature-hex-prism"
+      ]
+    },
+    {
+      "level": 2,
+      "title": "补中间棱",
+      "text": "正六棱柱的侧棱在左视图中是一条水平中间线。",
+      "highlight_features": [
+        "feature-hex-prism"
+      ]
+    }
+  ],
+  "local_demo_explanations": {
+    "missing_line": "左视图还缺少六棱柱的侧棱（中间水平线）。",
+    "wrong_line_type": "六棱柱轮廓都是可见线，应使用实线。",
+    "wrong_position": "轮廓位置没有对齐，请用高平齐确定高度。",
+    "extra_line": "这条线在已知视图中找不到对应结构。",
+    "all_correct": "左视图的矩形和中间棱与标准答案一致。"
+  },
+  "suggested_questions": [
+    "正六棱柱的三个视图分别是什么形状？",
+    "左视图中的中间棱对应六棱柱的哪个特征？"
+  ]
+}

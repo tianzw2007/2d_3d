@@ -1,0 +1,99 @@
+{
+  "schema_version": "1.0",
+  "question_id": "Q010",
+  "view": "front",
+  "role": "given",
+  "coordinate_axes": {
+    "u": "Z",
+    "v": "Y"
+  },
+  "view_direction": "+X",
+  "bounds_mm": {
+    "min_x": -40,
+    "min_y": -30,
+    "max_x": 40,
+    "max_y": 30
+  },
+  "entities": [
+    {
+      "id": "F-V01",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        -30,
+        -20
+      ],
+      "end": [
+        30,
+        -20
+      ],
+      "feature_id": "feature-block",
+      "label": "底边",
+      "score_weight": 0
+    },
+    {
+      "id": "F-V02",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        -30,
+        -20
+      ],
+      "end": [
+        -30,
+        20
+      ],
+      "feature_id": "feature-block",
+      "label": "左边",
+      "score_weight": 0
+    },
+    {
+      "id": "F-V03",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        -30,
+        20
+      ],
+      "end": [
+        30,
+        20
+      ],
+      "feature_id": "feature-block",
+      "label": "顶边",
+      "score_weight": 0
+    },
+    {
+      "id": "F-V04",
+      "type": "line",
+      "line_type": "visible",
+      "start": [
+        30,
+        -20
+      ],
+      "end": [
+        30,
+        20
+      ],
+      "feature_id": "feature-block",
+      "label": "右边",
+      "score_weight": 0
+    },
+    {
+      "id": "F-H01",
+      "type": "line",
+      "line_type": "hidden",
+      "start": [
+        10,
+        20
+      ],
+      "end": [
+        30,
+        0
+      ],
+      "feature_id": "feature-cut",
+      "label": "远侧切角棱线",
+      "score_weight": 0
+    }
+  ]
+}

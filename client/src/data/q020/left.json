@@ -1,0 +1,77 @@
+{
+  "schema_version": "2.0",
+  "question_id": "Q020",
+  "view": "left",
+  "role": "given",
+  "coordinate_axes": {
+    "u": "X",
+    "v": "Y"
+  },
+  "view_direction": "+Z",
+  "bounds_mm": {
+    "min_x": -70,
+    "min_y": -70,
+    "max_x": 70,
+    "max_y": 70
+  },
+  "entities": [
+    {
+      "id": "L-V01",
+      "type": "circle",
+      "line_type": "visible",
+      "center": [
+        0,
+        0
+      ],
+      "radius": 45,
+      "feature_id": "q020-body:flange",
+      "label": "法兰外轮廓",
+      "score_weight": 0
+    },
+    {
+      "id": "L-V02",
+      "type": "circle",
+      "line_type": "visible",
+      "center": [
+        0,
+        0
+      ],
+      "radius": 18,
+      "feature_id": "q020-body:cap-start",
+      "label": "小端轮廓",
+      "score_weight": 0
+    },
+    {
+      "id": "L-C01",
+      "type": "line",
+      "line_type": "center",
+      "start": [
+        -55,
+        0
+      ],
+      "end": [
+        55,
+        0
+      ],
+      "feature_id": "q020-body:cap-start",
+      "label": "水平中心线",
+      "score_weight": 0
+    },
+    {
+      "id": "L-C02",
+      "type": "line",
+      "line_type": "center",
+      "start": [
+        0,
+        -55
+      ],
+      "end": [
+        0,
+        55
+      ],
+      "feature_id": "q020-body:cap-start",
+      "label": "竖直中心线",
+      "score_weight": 0
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "schema_version": "2.0",
+  "question_id": "Q013",
+  "view": "top",
+  "role": "given",
+  "coordinate_axes": { "u": "Z", "v": "X" },
+  "view_direction": "-Y",
+  "bounds_mm": { "min_x": -45, "min_y": -65, "max_x": 45, "max_y": 65 },
+  "entities": [
+    { "id": "T-V01", "type": "line", "line_type": "visible", "start": [-30,-50], "end": [30,-50], "feature_id": "q013-body:x-", "label": "前轮廓", "score_weight": 0 },
+    { "id": "T-V02", "type": "line", "line_type": "visible", "start": [-30,50], "end": [30,50], "feature_id": "q013-body:x+", "label": "后轮廓", "score_weight": 0 },
+    { "id": "T-V03", "type": "line", "line_type": "visible", "start": [-30,-50], "end": [-30,50], "feature_id": "q013-body:side-0", "label": "左轮廓", "score_weight": 0 },
+    { "id": "T-V04", "type": "line", "line_type": "visible", "start": [30,-50], "end": [30,50], "feature_id": "q013-body:side-1", "label": "右轮廓", "score_weight": 0 },
+    { "id": "T-H01", "type": "line", "line_type": "hidden", "start": [-15,-50], "end": [-15,50], "feature_id": "q013-body:side-5", "label": "槽左壁不可见投影", "score_weight": 0 },
+    { "id": "T-H02", "type": "line", "line_type": "hidden", "start": [15,-50], "end": [15,50], "feature_id": "q013-body:side-3", "label": "槽右壁不可见投影", "score_weight": 0 }
+  ]
+}
